@@ -1,0 +1,3453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>双人心动实验室 </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // 配置高级杂志日记色彩与字体体系
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif SC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"Noto Serif SC"', 'Georgia', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            dossier: {
+              bg: '#FAF7F2',
+              cream: '#FAF5EE',
+              blush: '#F4EAE4',
+              powder: '#ECE1DC',
+              card: '#FFFDF9',
+              border: '#E8DCC4',
+              wine: '#4A1925',
+              wineDeep: '#320F18',
+              cocoa: '#3B2623',
+              muted: '#6D524C',
+              roseAsh: '#8D6B67',
+              gold: '#B88B4A',
+              goldSoft: '#E8DCC4',
+              goldLight: '#DFBE8C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-dossier: #FAF7F2;
+      --bg-cream: #FAF5EE;
+      --bg-blush: #F4EAE4;
+      --bg-powder: #ECE1DC;
+      --card-paper: #FFFDF9;
+      --wine-main: #4A1925;
+      --wine-deep: #320F18;
+      --cocoa-ink: #3B2623;
+      --muted-ink: #6D524C;
+      --rose-ash: #8D6B67;
+      --gold-accent: #B88B4A;
+      --gold-border: #E8DCC4;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-dossier);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(184, 139, 74, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(74, 25, 37, 0.05), transparent 40%),
+        linear-gradient(180deg, #FAF7F2 0%, #FAF5EE 52%, #F4EAE4 100%);
+      color: var(--cocoa-ink);
+      font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    }
+
+    /* 保障输入框与文本域完整宽度展示且无裁剪 */
+    input[type="text"],
+    textarea {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .dossier-card {
+      background-color: var(--card-paper);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 12px 28px -22px rgba(50, 15, 24, 0.25);
+    }
+
+    .dossier-gold-card {
+      background-color: var(--card-paper);
+      border: 1px solid rgba(184, 139, 74, 0.72);
+      box-shadow: 0 14px 32px -22px rgba(74, 25, 37, 0.24);
+    }
+
+    .cover-panel {
+      background: linear-gradient(145deg, #350F19 0%, #4A1925 58%, #2E0C15 100%);
+      border: 1px solid rgba(232, 220, 196, 0.55);
+      box-shadow: 0 22px 46px -22px rgba(50, 15, 24, 0.52);
+    }
+
+    .reveal-anim {
+      animation: revealSlide 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes revealSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .press-surface {
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .press-surface:active {
+      transform: scale(0.992);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-dossier-wine/15 selection:text-dossier-wineDeep">
+  <!-- 顶部栏与单行三项导航 -->
+  <header class="sticky top-0 z-30 w-full bg-dossier-bg/95 backdrop-blur border-b border-dossier-border">
+    <div class="max-w-5xl mx-auto px-3 py-2 flex flex-col gap-1.5">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <span class="font-display text-[11px] tracking-[0.14em] uppercase text-dossier-roseAsh font-semibold truncate">
+          PRIVATE COLLECTION · 001
+        </span>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="top-open-archive-btn"
+            onclick="openArchiveFromTopRight()"
+            class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-dossier-wine text-dossier-card hover:bg-dossier-wineDeep transition-all"
+          >
+            打开双人档案
+          </button>
+          <button
+            type="button"
+            onclick="openNoticeModal()"
+            class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-dossier-blush hover:bg-dossier-powder text-dossier-wine border border-dossier-border transition-all"
+          >
+            18+ 说明
+          </button>
+        </div>
+      </div>
+
+      <h1 class="font-serif text-base sm:text-xl font-bold text-dossier-wine leading-snug">
+        双人心动实验室
+      </h1>
+
+      <nav aria-label="主导航" class="grid grid-cols-3 gap-1.5 bg-dossier-blush/90 p-1 rounded-2xl border border-dossier-border w-full">
+        <button
+          type="button"
+          id="tab-survey"
+          onclick="switchView('survey')"
+          class="min-w-0 px-2 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center justify-center text-center leading-tight whitespace-nowrap"
+        >
+          <span>问卷填写</span>
+        </button>
+        <button
+          type="button"
+          id="tab-merge"
+          onclick="switchView('merge')"
+          class="min-w-0 px-2 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center justify-center text-center leading-tight whitespace-nowrap"
+        >
+          <span>密钥与合档</span>
+        </button>
+        <button
+          type="button"
+          id="tab-report"
+          onclick="switchView('report')"
+          class="min-w-0 px-2 py-1.5 rounded-xl text-xs font-medium transition-all flex items-center justify-center text-center leading-tight whitespace-nowrap"
+        >
+          <span>双人私密档案</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 首访自动弹出的 18+ 成年伴侣档案说明模态框 -->
+  <div
+    id="noticeModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="noticeModalHeading"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-dossier-wineDeep/60 backdrop-blur-[2px]"
+  >
+    <div class="dossier-gold-card rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 reveal-anim max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-dossier-border pb-3">
+        <div>
+          <span class="font-display text-[11px] tracking-[0.2em] uppercase text-dossier-roseAsh font-semibold block">
+            PRIVATE COLLECTION · 001
+          </span>
+          <h2 id="noticeModalHeading" class="font-serif text-lg sm:text-xl font-bold text-dossier-wine mt-0.5">
+            18+ 成年伴侣档案说明
+          </h2>
+        </div>
+        <button
+          type="button"
+          onclick="acknowledgeNoticeModal()"
+          aria-label="关闭说明"
+          class="w-8 h-8 rounded-xl bg-dossier-blush hover:bg-dossier-powder text-dossier-wine text-sm font-bold flex items-center justify-center shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-2.5 text-xs sm:text-sm text-dossier-cocoa leading-relaxed">
+        <p>
+          <strong>18+ 成年伴侣使用 · 三阶段 12 题必答：</strong>本档案仅限年满 18 岁伴侣使用。全卷共三阶段 12 题，<strong>不设跳过按钮</strong>，需认真作答（可使用“看状态型 / 看情况 / 随缘就好 / 暂时不确定”等真实表达犹豫，不视为跳过，也不作评判）。
+        </p>
+        <p>
+          <strong>同意与边界原则：</strong><strong>幻想感兴趣 ≠ 现实愿意尝试 ≠ 实际发生时一定喜欢</strong>；问卷作答不是默认许可，任何一方的兴趣都不是另一方的配合义务，实际互动须当下双方均愿意。
+        </p>
+        <p>
+          <strong>蒙眼、束缚与私密影像：</strong>涉及蒙眼、束缚或私密照片/视频时，须双方明确同意；同意拍摄不等于同意保存、转发或公开，任何一方可随时拒绝或要求删除。安全词具即时暂停效力，暂停后须重新确认双方意愿，不得默认继续。
+        </p>
+        <p class="text-xs text-dossier-muted">
+          密钥仅用于双方合档交换，并非加密保护，请仅与信任的伴侣共享；本档案为本地存储，请勿在公共设备填写。
+        </p>
+      </div>
+
+      <div class="pt-1 flex justify-end">
+        <button
+          type="button"
+          onclick="acknowledgeNoticeModal()"
+          class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-dossier-wineDeep hover:bg-dossier-wine text-dossier-card font-serif text-xs sm:text-sm font-semibold shadow-md transition-all"
+        >
+          我已年满 18 岁，知悉并确认以上说明
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 个人档案详情弹窗（点击“查看个人档案”时展示） -->
+  <div
+    id="personalProfileModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="personalProfileTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-dossier-wineDeep/60 backdrop-blur-[2px]"
+  >
+    <div id="personalProfileModalBody" class="dossier-gold-card rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-4 reveal-anim max-h-[88vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- 站内轻量提示条 -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%]">
+    <div class="px-4 py-3 rounded-2xl shadow-xl border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 bg-dossier-wineDeep text-dossier-cream border-dossier-gold/60">
+      <span id="toastBannerText" class="break-words"></span>
+      <button type="button" onclick="hideToast()" class="text-dossier-goldLight hover:text-white text-xs px-1.5 shrink-0">关闭</button>
+    </div>
+  </div>
+
+  <!-- 三大视图容器 -->
+  <main class="max-w-5xl mx-auto w-full px-3 sm:px-4 py-4 sm:py-6 space-y-5">
+    <section id="view-survey" class="space-y-4 w-full min-w-0"></section>
+    <section id="view-merge" class="hidden space-y-5 w-full min-w-0"></section>
+    <section id="view-report" class="hidden space-y-6 w-full min-w-0"></section>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 pb-8 pt-2 text-center text-xs text-dossier-muted">
+    <p>双人心动实验室 ·  PRIVATE COLLECTION · 001 · 安全词具即时暂停效力，暂停后须重新确认双方意愿。</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 题库与统一底层枚举（三阶段 12 题 · 男女双版本）
+    // =========================================================================
+    const STORAGE_KEY = 'heartbeat_lab_v1';
+    const NOTICE_KEY = 'heartbeat_lab_18_notice_ack_v1';
+
+    // Q5 男女版严格 1:1 对齐的 6 个底层枚举 key
+    const Q5_ENUMS = [
+      {
+        id: 'active_lead',
+        label: '主动主导型',
+        mText: '喜欢掌控节奏与方向，引导她、看她顺从或依赖你',
+        fText: '喜欢掌控节奏与方向，引导他、看他顺从或依赖你'
+      },
+      {
+        id: 'passive_follow',
+        label: '被动顺从型',
+        mText: '喜欢把节奏交给她，被带领、被安排或被指挥时更放松',
+        fText: '喜欢把节奏交给他，被带领、被安排或被指挥时更放松'
+      },
+      {
+        id: 'teasing_tug',
+        label: '嘴硬互撩型',
+        mText: '喜欢互相挑衅、嘴上不认账或轮流抢主导的拉扯感',
+        fText: '喜欢互相挑衅、嘴上不认账或轮流抢主导的拉扯感'
+      },
+      {
+        id: 'role_contrast',
+        label: '角色反差型',
+        mText: '喜欢借身份、情境或平时少见的反差状态来互动',
+        fText: '喜欢借身份、情境或平时少见的反差状态来互动'
+      },
+      {
+        id: 'equal_sync',
+        label: '平等同步型',
+        mText: '不喜欢明显的高低位，双方配合、温柔同步最重要',
+        fText: '不喜欢明显的高低位，双方配合、温柔同步最重要'
+      },
+      {
+        id: 'by_state',
+        label: '看状态型',
+        mText: '视当天的情绪与氛围而定，没有固定偏好',
+        fText: '视当天的情绪与氛围而定，没有固定偏好'
+      }
+    ];
+
+    // Q7 六个互相独立的亲密偏好与反差维度
+    const Q7_DIMENSIONS = [
+      { id: 'wrap_closeness', label: '贴身包裹感', desc: '喜欢被抱紧、圈住、贴近，或皮肤接触的温度与气味' },
+      { id: 'sensitive_spots', label: '敏感部位触碰', desc: '喜欢颈侧、耳边、锁骨、腰侧等特定部位的亲密接触与呼吸声' },
+      { id: 'force_control', label: '力度与掌控动作', desc: '喜欢带点抓握、按压、轻拍或明显力度的互动' },
+      { id: 'gaze_mood_contrast', label: '眼神与情绪反差', desc: '喜欢长时间对视，或看对方害羞、克制、被撩拨/被看穿心思时的反差' },
+      { id: 'character_contrast', label: '性格反差张力', desc: '喜欢平时温柔/冷静/克制/嘴硬的对方，在亲密或独处时变得强势、黏人或坦诚' },
+      { id: 'reply_tease', label: '回应与反撩互动', desc: '喜欢对方主动迎合、给回应，或反过来逗自己、撩拨自己' }
+    ];
+
+    // Q10 六项轻度探索（每项独立五档评级）
+    const Q10_EXPLORE_ITEMS = [
+      { id: 'blindfold', name: '蒙眼', hint: '遮住视线，把注意力放在声音和触觉上' },
+      { id: 'restraint', name: '轻度束缚', hint: '用领带、丝巾等轻轻限制双手，增加一点张力' },
+      { id: 'mirror', name: '镜子前', hint: '看着镜子里两个人的倒影互动' },
+      { id: 'venue', name: '换个环境', hint: '去景观酒店、自驾途中等和日常不一样的私密空间' },
+      { id: 'memory', name: '留个纪念', hint: '拍只有你们两个人能看的私密照片或视频' },
+      { id: 'toy', name: '情趣小道具', hint: '一起尝试新鲜的小玩具或辅助道具' }
+    ];
+
+    // 五档态度定义
+    const Q10_TIERS = [
+      { id: 'very_like', label: '很想试', pill: 'bg-dossier-wine text-dossier-card border-dossier-wine' },
+      { id: 'willing', label: '愿意试', pill: 'bg-dossier-gold text-dossier-wineDeep border-dossier-gold font-semibold' },
+      { id: 'curious', label: '好奇想了解', pill: 'bg-dossier-roseAsh text-white border-dossier-roseAsh' },
+      { id: 'conditional', label: '看情况', pill: 'bg-dossier-blush text-dossier-wine border-dossier-wine/40' },
+      { id: 'refuse', label: '不接受', pill: 'bg-dossier-wineDeep text-dossier-goldLight border-dossier-wineDeep' }
+    ];
+
+    const SURVEY_SPEC = {
+      M: {
+        role: 'M',
+        roleLabel: '男朋友版',
+        keyPrefix: 'LOVE-M-',
+        q1: {
+          num: 'Q1',
+          stage: 1,
+          title: '日常心动瞬间',
+          prompt: '什么样的状态、外表或小动作，最容易让你对她产生很强的喜欢？（可多选，必答）',
+          multi: true,
+          options: [
+            { id: 'bath_scent', text: '刚洗完澡，带着水汽和沐浴露香味走近你的时候' },
+            { id: 'loose_wear', text: '穿着宽松的家居服或你的衬衫，显得很放松的时候' },
+            { id: 'dress_up', text: '认真打扮后站在你面前，问你看着怎么样的时候' },
+            { id: 'dim_eyes', text: '灯光暗下来，两个人靠得很近、眼神对上的时候' },
+            { id: 'morning_call', text: '清晨刚醒来，声音还有点沙哑或迷糊地叫你的时候' }
+          ]
+        },
+        q2: {
+          num: 'Q2',
+          stage: 1,
+          title: '暧昧触发器',
+          prompt: '哪种互动张力，最容易让你心跳加速、平时稳得住的节奏乱掉？（可多选，必答）',
+          multi: true,
+          options: [
+            { id: 'long_stare_away', text: '故意和你对视很久，却先移开目光的时候' },
+            { id: 'whisper_ear', text: '明明可以直接说，却凑到耳边低声告诉你的时候' },
+            { id: 'sudden_close_casual', text: '突然主动靠近，随后又若无其事的时候' },
+            { id: 'caught_peek_smile', text: '被你发现她在偷看，笑着问你在看什么的时候' },
+            { id: 'jealous_stubborn', text: '吃醋了，却嘴上不承认、带点别扭的时候' }
+          ]
+        },
+        q3: {
+          num: 'Q3',
+          stage: 1,
+          title: '感官偏好',
+          prompt: '在亲密相处中，哪种感觉最容易让你上头？（单选，必答）',
+          multi: false,
+          options: [
+            { id: 'visual', label: '视觉', text: '她的眼神、表情变化，或者某个不设防的瞬间' },
+            { id: 'auditory', label: '听觉', text: '她在耳边说话、呼吸声，或者某种特定的声音' },
+            { id: 'olfactory', label: '嗅觉', text: '她身上的香水味或自然的体香' },
+            { id: 'tactile', label: '触觉', text: '皮肤接触的温度，牵手或肢体贴近的感觉' }
+          ]
+        },
+        q4: {
+          num: 'Q4',
+          stage: 1,
+          title: '穿搭偏好',
+          prompt: '约会之夜，你私心最想看她穿哪种风格？（可多选，必答）',
+          multi: true,
+          options: [
+            { id: 'pure_desire', text: '白衬衫、吊带或若隐若现的蕾丝，带点纯欲感' },
+            { id: 'stocking_glasses', text: '丝袜、choker、细框眼镜这类有辨识度的搭配' },
+            { id: 'pleated_uniform', text: '百褶裙、学院风或偏制服感的打扮' },
+            { id: 'knit_home', text: '毛衣、居家服这类柔软、看起来比较乖的穿搭' },
+            { id: 'natural_state', text: '什么都不用刻意穿，自然的状态就很好' }
+          ]
+        },
+        q5: {
+          num: 'Q5',
+          stage: 2,
+          title: '主导与角色倾向',
+          prompt: '在亲密互动中，你更习惯哪种状态？（单选，必答）',
+          multi: false,
+          options: Q5_ENUMS.map(o => ({ id: o.id, label: o.label, text: o.mText }))
+        },
+        q6: {
+          num: 'Q6',
+          stage: 2,
+          title: '语言习惯',
+          prompt: '亲密时，你更喜欢怎样的交流方式？（可多选，必答）',
+          multi: true,
+          options: [
+            { id: 'direct_praise', label: '直白夸奖', text: '喜欢直接说“好喜欢你”“你好棒”这类表达' },
+            { id: 'tone_shift', label: '换个语气', text: '喜欢平时少用的称呼，或者带点支配感、撒娇感的语气' },
+            { id: 'dirty_talk', label: '挑逗直白表达', text: '喜欢带点调情、直白或露骨一点的说话方式' },
+            { id: 'role_speak', label: '设定角色', text: '喜欢偶尔带点身份设定或情境代入去说话' },
+            { id: 'less_talk', label: '少说多做', text: '眼神和动作就够了，话太多反而容易出戏' }
+          ]
+        },
+        q7: {
+          num: 'Q7',
+          stage: 2,
+          title: '具体亲密偏好与反差',
+          prompt: '下面六个互相独立的维度中，哪些戳中你的点？（可多选，必答）',
+          multi: true,
+          options: Q7_DIMENSIONS
+        },
+        q8: {
+          num: 'Q8',
+          stage: 2,
+          title: '节奏与收尾习惯',
+          prompt: '你更习惯怎样的推进速度和结束后的状态？（单选，必答）',
+          multi: false,
+          options: [
+            { id: 'gradual', label: '循序渐进型', text: '喜欢慢慢升温，不急于推进' },
+            { id: 'direct_passionate', label: '热烈直接型', text: '喜欢情绪到位时自然表达，不刻意拖延' },
+            { id: 'immersive_mood', label: '氛围沉浸型', text: '更在意整个过程的情绪、互动和仪式感' },
+            { id: 'quiet_rest', label: '安静舒缓型', text: '结束后喜欢安静休息，不需要持续交流' },
+            { id: 'by_state_rhythm', label: '看状态型', text: '每次感受不同，不固定偏好' }
+          ]
+        },
+        q9: {
+          num: 'Q9',
+          stage: 2,
+          title: '情境反应',
+          prompt: '情境：外面下着大雨，你们被困在只有一间房的酒店里，一时半会儿出不去，你会更倾向哪种反应？（单选 + 可选补充，必答）',
+          multi: false,
+          options: [
+            { id: 'tease_ambiguity', text: '故意逗她、制造暧昧，看她反应' },
+            { id: 'move_closer_hug', text: '主动靠过去，讨抱抱或亲吻' },
+            { id: 'bed_movie_chat', text: '一起窝在床上看电影、聊天，慢慢升温' },
+            { id: 'give_space_unwind', text: '留点空间，先各自缓一缓或做点自己的事' },
+            { id: 'wait_signal', text: '看她的状态来，等她给信号' }
+          ],
+          notePlaceholder: '可选补充其他想法（选填）'
+        },
+        q11: {
+          num: 'Q11',
+          stage: 3,
+          title: '日常联系与恋爱期待',
+          contactPrompt: '在对方没有提前告知忙碌的情况下，多久没有消息，你会开始有些在意？（单选，必答）',
+          contactOptions: [
+            { id: 'two_hours', label: '两小时左右就会注意' },
+            { id: 'half_day', label: '半天左右会想知道情况' },
+            { id: 'one_day', label: '一整天也能接受' },
+            { id: 'loose_freq', label: '不太在意回复频率' },
+            { id: 'miss_no_anxiety', label: '会想念，但不会因此焦虑' }
+          ],
+          wishPrompt: '心动小事：希望她多做的一件事是什么？哪怕只是某个小动作、某句顺口的话或一个日常细节，具体一点就好。（必答）',
+          wishPlaceholder: '写下你希望她多做的具体小事',
+          scenePrompt: '浪漫幻想：最想和对方复刻哪一个影视、小说、漫画中的场景？（必答）',
+          scenePlaceholder: '写下你想复刻的场景'
+        },
+        q12: {
+          num: 'Q12',
+          stage: 3,
+          title: '安全契约',
+          limitPrompt: '绝对雷区：写一件你真的接受不了的事，尽量写具体（比如不接受的动作、部位、称呼或玩笑），认真填，不要客气。（必答）',
+          limitPlaceholder: '认真写下你的绝对雷区',
+          safePrompt: '专属安全词：设一个你们平时绝对不会说出口的词（比如“菠萝”“红绿灯”），不要用“我爱你”或“不要”；一旦说出口具有即时暂停效力，立刻暂停当前动作，必须重新确认双方意愿（不得默认继续）。（必答）',
+          safePlaceholder: '输入专属安全词（如：红绿灯）'
+        }
+      },
+      F: {
+        role: 'F',
+        roleLabel: '女朋友版',
+        keyPrefix: 'LOVE-F-',
+        q1: {
+          num: 'Q1',
+          stage: 1,
+          title: '日常心动瞬间',
+          prompt: '什么样的状态、外表或小动作，最容易让你对他产生很强的喜欢？（可多选，必答）',
+          multi: true,
+          options: [
+            { id: 'bath_scent', text: '刚洗完澡，身上带着清爽的味道把你抱进怀里的时候' },
+            { id: 'loose_wear', text: '穿白T恤或衬衫，抬手或转身时露出线条的时候' },
+            { id: 'dress_up', text: '认真做某件事，突然抬头看你一眼的时候' },
+            { id: 'dim_eyes', text: '灯光暗下来，他靠在耳边说话、气息落在颈侧的时候' },
+            { id: 'morning_call', text: '清晨先醒来，声音带着沙哑把你往怀里带的时候' }
+          ]
+        },
+        q2: {
+          num: 'Q2',
+          stage: 1,
+          title: '暧昧触发器',
+          prompt: '哪种互动张力，最容易让你心跳加速、平时稳得住的节奏乱掉？（可多选，必答）',
+          multi: true,
+          options: [
+            { id: 'long_stare_away', text: '故意和你对视很久，却先移开目光的时候' },
+            { id: 'whisper_ear', text: '明明可以直接说，却凑到耳边低声告诉你的时候' },
+            { id: 'sudden_close_casual', text: '突然主动靠近，随后又若无其事的时候' },
+            { id: 'caught_peek_smile', text: '被他发现你在偷看，笑着问你在看什么的时候' },
+            { id: 'jealous_stubborn', text: '吃醋了，却嘴上不承认、带点别扭的时候' }
+          ]
+        },
+        q3: {
+          num: 'Q3',
+          stage: 1,
+          title: '感官偏好',
+          prompt: '在亲密相处中，哪种感觉最容易让你心跳加快？（单选，必答）',
+          multi: false,
+          options: [
+            { id: 'visual', label: '视觉', text: '他的眼神、神情，或者克制隐忍的样子' },
+            { id: 'auditory', label: '听觉', text: '他的声音、呼吸，或者贴在耳边说话的感觉' },
+            { id: 'olfactory', label: '嗅觉', text: '他身上的木质香、香水味或干净的气味' },
+            { id: 'tactile', label: '触觉', text: '他的手、拥抱的力度，或者皮肤贴近的温度' }
+          ]
+        },
+        q4: {
+          num: 'Q4',
+          stage: 1,
+          title: '穿搭偏好',
+          prompt: '约会之夜，你想穿给他看，还是想看他穿？（可多选，必答）',
+          multi: true,
+          options: [
+            { id: 'pure_desire', text: '【穿给他看】吊带、睡裙或带点蕾丝的纯欲风' },
+            { id: 'stocking_glasses', text: '【穿给他看】黑丝、choker、细框眼镜这类搭配' },
+            { id: 'pleated_uniform', text: '【看他穿】解开两颗扣子的白衬衫、西装或偏禁欲的打扮' },
+            { id: 'knit_home', text: '【看他穿】宽松卫衣、运动裤这类抱起来很舒服的居家风' },
+            { id: 'natural_state', text: '【随缘就好】怎么穿都行，只要是他抱我就好' }
+          ]
+        },
+        q5: {
+          num: 'Q5',
+          stage: 2,
+          title: '主导与角色倾向',
+          prompt: '在亲密互动中，你更习惯哪种状态？（单选，必答）',
+          multi: false,
+          options: Q5_ENUMS.map(o => ({ id: o.id, label: o.label, text: o.fText }))
+        },
+        q6: {
+          num: 'Q6',
+          stage: 2,
+          title: '语言习惯',
+          prompt: '亲密时，你更喜欢他怎么说话？（可多选，必答）',
+          multi: true,
+          options: [
+            { id: 'direct_praise', label: '直白夸奖', text: '喜欢听“好可爱”“好喜欢你”这类直接的表达' },
+            { id: 'tone_shift', label: '换个语气', text: '喜欢平时少用的称呼，或者带点占有欲、哄劝的语气' },
+            { id: 'dirty_talk', label: '挑逗直白表达', text: '喜欢听他用更调情、直白或露骨一点的词句' },
+            { id: 'role_speak', label: '设定角色', text: '喜欢偶尔带点身份设定或情境代入去说话' },
+            { id: 'less_talk', label: '少说多做', text: '亲吻和动作就够了，话太多反而容易断掉感觉' }
+          ]
+        },
+        q7: {
+          num: 'Q7',
+          stage: 2,
+          title: '具体亲密偏好与反差',
+          prompt: '下面六个互相独立的维度中，哪些戳中你的点？（可多选，必答）',
+          multi: true,
+          options: Q7_DIMENSIONS
+        },
+        q8: {
+          num: 'Q8',
+          stage: 2,
+          title: '节奏与收尾习惯',
+          prompt: '你更习惯怎样的推进速度和结束后的状态？（单选，必答）',
+          multi: false,
+          options: [
+            { id: 'gradual', label: '循序渐进型', text: '喜欢慢慢升温，不急于推进' },
+            { id: 'direct_passionate', label: '热烈直接型', text: '喜欢情绪到位时自然表达，不刻意拖延' },
+            { id: 'immersive_mood', label: '氛围沉浸型', text: '更在意整个过程的情绪、互动和仪式感' },
+            { id: 'quiet_rest', label: '安静舒缓型', text: '结束后喜欢安静休息，不需要持续交流' },
+            { id: 'by_state_rhythm', label: '看状态型', text: '每次感受不同，不固定偏好' }
+          ]
+        },
+        q9: {
+          num: 'Q9',
+          stage: 2,
+          title: '情境反应',
+          prompt: '情境：外面下着大雨，你们被困在只有一间房的酒店里，一时半会儿出不去，你会更倾向哪种反应？（单选 + 可选补充，必答）',
+          multi: false,
+          options: [
+            { id: 'tease_ambiguity', text: '故意逗他、制造暧昧，看他反应' },
+            { id: 'move_closer_hug', text: '主动靠过去，讨抱抱或亲吻' },
+            { id: 'bed_movie_chat', text: '一起窝在床上看电影、聊天，慢慢升温' },
+            { id: 'give_space_unwind', text: '留点空间，先各自缓一缓或做点自己的事' },
+            { id: 'wait_signal', text: '看他的状态来，等他给信号' }
+          ],
+          notePlaceholder: '可选补充其他想法（选填）'
+        },
+        q11: {
+          num: 'Q11',
+          stage: 3,
+          title: '日常联系与恋爱期待',
+          contactPrompt: '在对方没有提前告知忙碌的情况下，多久没有消息，你会开始有些在意？（单选，必答）',
+          contactOptions: [
+            { id: 'two_hours', label: '两小时左右就会注意' },
+            { id: 'half_day', label: '半天左右会想知道情况' },
+            { id: 'one_day', label: '一整天也能接受' },
+            { id: 'loose_freq', label: '不太在意回复频率' },
+            { id: 'miss_no_anxiety', label: '会想念，但不会因此焦虑' }
+          ],
+          wishPrompt: '心动小事：希望他多做的一件事是什么？哪怕只是某个小动作、某句顺口的话或一个日常细节，具体一点就好。（必答）',
+          wishPlaceholder: '写下你希望他多做的具体小事',
+          scenePrompt: '浪漫幻想：最想和对方复刻哪一个影视、小说、漫画中的场景？（必答）',
+          scenePlaceholder: '写下你想复刻的场景'
+        },
+        q12: {
+          num: 'Q12',
+          stage: 3,
+          title: '安全契约',
+          limitPrompt: '绝对雷区：写一件你真的接受不了的事，尽量写具体（比如不接受的动作、部位、称呼或玩笑），认真填，不要客气。（必答）',
+          limitPlaceholder: '认真写下你的绝对雷区',
+          safePrompt: '专属安全词：设一个你们平时绝对不会说出口的词（比如“菠萝”“红绿灯”），不要用“我爱你”或“不要”；一旦说出口具有即时暂停效力，立刻暂停当前动作，必须重新确认双方意愿（不得默认继续）。（必答）',
+          safePlaceholder: '输入专属安全词（如：菠萝）'
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. 状态管理与本地存储
+    // =========================================================================
+    function makeEmptyRecord(role) {
+      return {
+        role,
+        stage: 1,
+        q1: [],
+        q2: [],
+        q3: '',
+        q4: [],
+        q5: '',
+        q6: [],
+        q7: [],
+        q8: '',
+        q9Choice: '',
+        q9Note: '',
+        q10: {
+          blindfold: '',
+          restraint: '',
+          mirror: '',
+          venue: '',
+          memory: '',
+          toy: ''
+        },
+        q10Notes: {
+          blindfold: '',
+          restraint: '',
+          mirror: '',
+          venue: '',
+          memory: '',
+          toy: ''
+        },
+        q11Contact: '',
+        q11Wish: '',
+        q11Scene: '',
+        q12Limit: '',
+        q12Safe: '',
+        key: '',
+        profile: null
+      };
+    }
+
+    const state = {
+      view: 'survey',
+      role: 'M',
+      records: {
+        M: makeEmptyRecord('M'),
+        F: makeEmptyRecord('F')
+      },
+      keyM: '',
+      keyF: '',
+      authM: false,
+      authF: false,
+      confirmM: false,
+      confirmF: false,
+      reveal: {
+        opened: false,
+        stepByStep: true,
+        chapters: {
+          ch01: false,
+          ch02: false,
+          ch03: false,
+          ch04: false,
+          ch05: false,
+          ch06: false,
+          ch07: false
+        },
+        expandedDim: '',
+        revealedDiffs: {}
+      },
+      bundle: null,
+      reportText: ''
+    };
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          role: state.role,
+          records: state.records,
+          keyM: state.keyM,
+          keyF: state.keyF,
+          authM: state.authM,
+          authF: state.authF,
+          confirmM: state.confirmM,
+          confirmF: state.confirmF,
+          reveal: state.reveal
+        }));
+      } catch (err) {
+        // 本地存储受限时静默处理
+      }
+    }
+
+    function restoreState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.role === 'M' || parsed.role === 'F') state.role = parsed.role;
+        if (parsed.records?.M) {
+          state.records.M = Object.assign(makeEmptyRecord('M'), parsed.records.M);
+          state.records.M.q10 = Object.assign(makeEmptyRecord('M').q10, parsed.records.M.q10 || {});
+          state.records.M.q10Notes = Object.assign(makeEmptyRecord('M').q10Notes, parsed.records.M.q10Notes || {});
+        }
+        if (parsed.records?.F) {
+          state.records.F = Object.assign(makeEmptyRecord('F'), parsed.records.F);
+          state.records.F.q10 = Object.assign(makeEmptyRecord('F').q10, parsed.records.F.q10 || {});
+          state.records.F.q10Notes = Object.assign(makeEmptyRecord('F').q10Notes, parsed.records.F.q10Notes || {});
+        }
+        if (typeof parsed.keyM === 'string') state.keyM = parsed.keyM;
+        if (typeof parsed.keyF === 'string') state.keyF = parsed.keyF;
+        if (typeof parsed.authM === 'boolean') state.authM = parsed.authM;
+        if (typeof parsed.authF === 'boolean') state.authF = parsed.authF;
+        if (typeof parsed.confirmM === 'boolean') state.confirmM = parsed.confirmM;
+        if (typeof parsed.confirmF === 'boolean') state.confirmF = parsed.confirmF;
+        if (parsed.reveal) {
+          state.reveal = Object.assign(state.reveal, parsed.reveal);
+          state.reveal.chapters = Object.assign({
+            ch01: false,
+            ch02: false,
+            ch03: false,
+            ch04: false,
+            ch05: false,
+            ch06: false,
+            ch07: false
+          }, parsed.reveal.chapters || {});
+        }
+      } catch (err) {
+        // 解析异常时保持默认状态
+      }
+    }
+
+    // =========================================================================
+    // 3. 基础工具函数
+    // =========================================================================
+    function esc(v) {
+      if (v === null || v === undefined) return '';
+      return String(v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toB64Utf8(obj) {
+      return btoa(encodeURIComponent(JSON.stringify(obj)));
+    }
+
+    function fromB64Utf8(str) {
+      try {
+        return JSON.parse(decodeURIComponent(atob(str)));
+      } catch (err) {
+        return null;
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBanner');
+      document.getElementById('toastBannerText').textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    function clearLocalArchive() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        // 忽略清除限制
+      }
+      state.role = 'M';
+      state.records = {
+        M: makeEmptyRecord('M'),
+        F: makeEmptyRecord('F')
+      };
+      state.keyM = '';
+      state.keyF = '';
+      state.authM = false;
+      state.authF = false;
+      state.confirmM = false;
+      state.confirmF = false;
+      state.reveal = {
+        opened: false,
+        stepByStep: true,
+        chapters: {
+          ch01: false,
+          ch02: false,
+          ch03: false,
+          ch04: false,
+          ch05: false,
+          ch06: false,
+          ch07: false
+        },
+        expandedDim: '',
+        revealedDiffs: {}
+      };
+      state.bundle = null;
+      state.reportText = '';
+      state.view = 'merge';
+      updateNavActive();
+      renderMerge();
+      showToast('已清除当前浏览器的本地档案记录');
+    }
+
+    function copyToClipboard(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        const ok = document.execCommand('copy');
+        showToast(ok ? msg : '复制未成功，请手动长按复制');
+      } catch (err) {
+        showToast('复制未成功，请手动长按复制');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    // =========================================================================
+    // 4. 18+ 弹窗、个人档案弹窗、双人授权门禁与视图切换
+    // =========================================================================
+    function openNoticeModal() {
+      const el = document.getElementById('noticeModal');
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function acknowledgeNoticeModal() {
+      try {
+        localStorage.setItem(NOTICE_KEY, '1');
+      } catch (err) {
+        // 忽略存储限制
+      }
+      const el = document.getElementById('noticeModal');
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function initNoticeModal() {
+      let ack = false;
+      try {
+        ack = localStorage.getItem(NOTICE_KEY) === '1';
+      } catch (err) {
+        ack = false;
+      }
+      if (!ack) {
+        openNoticeModal();
+      }
+    }
+
+    function isDualAuthorized() {
+      return Boolean(state.authM && state.authF);
+    }
+
+    function openArchiveFromTopRight() {
+      if (!isDualAuthorized()) {
+        showToast('须完成双方授权后方可打开双人档案');
+        state.view = 'merge';
+        updateNavActive();
+        renderMerge();
+        return;
+      }
+      const resM = parsePartnerKey(state.keyM || state.records.M.key || '', 'M');
+      const resF = parsePartnerKey(state.keyF || state.records.F.key || '', 'F');
+      if (!resM.valid || !resF.valid) {
+        showToast('请先完成双方有效密钥合档');
+        state.view = 'merge';
+        updateNavActive();
+        renderMerge();
+        return;
+      }
+      state.bundle = buildBundleFromRecords(resM.record, resF.record);
+      state.reveal.opened = true;
+      state.reveal.chapters.ch01 = true;
+      persistState();
+      state.view = 'report';
+      updateNavActive();
+      renderReport();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavActive() {
+      const tabs = ['survey', 'merge', 'report'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (!btn) return;
+        if (t === state.view) {
+          btn.className = 'min-w-0 px-2 py-1.5 rounded-xl text-xs font-semibold bg-dossier-wineDeep text-dossier-card shadow-sm transition-all flex items-center justify-center text-center leading-tight whitespace-nowrap';
+        } else {
+          btn.className = 'min-w-0 px-2 py-1.5 rounded-xl text-xs font-medium text-dossier-muted hover:text-dossier-wineDeep hover:bg-dossier-card/80 transition-all flex items-center justify-center text-center leading-tight whitespace-nowrap';
+        }
+      });
+    }
+
+    function switchView(nextView) {
+      if (state.view === 'survey') {
+        collectInputs(state.role);
+      }
+      if (nextView === 'report' && !isDualAuthorized()) {
+        showToast('须完成双人授权后方可查看双人私密档案');
+        state.view = 'merge';
+        updateNavActive();
+        renderCurrentView();
+        return;
+      }
+      state.view = nextView;
+      updateNavActive();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentView() {
+      const views = {
+        survey: document.getElementById('view-survey'),
+        merge: document.getElementById('view-merge'),
+        report: document.getElementById('view-report')
+      };
+      Object.values(views).forEach(v => v && v.classList.add('hidden'));
+      const activeView = views[state.view] || views.survey;
+      activeView.classList.remove('hidden');
+
+      if (state.view === 'survey') renderSurvey(state.role);
+      else if (state.view === 'merge') renderMerge();
+      else if (state.view === 'report') renderReport();
+    }
+
+    // =========================================================================
+    // 5. 问卷填写（三阶段 12 题 · 无跳过 · 逐项独立五档 · 左右并排切换栏）
+    // =========================================================================
+    function collectInputs(role) {
+      const rec = state.records[role];
+      const q9n = document.getElementById(`q9-note-${role}`);
+      if (q9n) rec.q9Note = q9n.value;
+
+      Q10_EXPLORE_ITEMS.forEach(it => {
+        const inp = document.getElementById(`q10-note-${role}-${it.id}`);
+        if (inp) rec.q10Notes[it.id] = inp.value;
+      });
+
+      const wish = document.getElementById(`q11-wish-${role}`);
+      if (wish) rec.q11Wish = wish.value;
+      const scene = document.getElementById(`q11-scene-${role}`);
+      if (scene) rec.q11Scene = scene.value;
+      const limit = document.getElementById(`q12-limit-${role}`);
+      if (limit) rec.q12Limit = limit.value;
+      const safe = document.getElementById(`q12-safe-${role}`);
+      if (safe) rec.q12Safe = safe.value;
+
+      persistState();
+    }
+
+    function validateStage(role, stageNum) {
+      collectInputs(role);
+      const rec = state.records[role];
+      const missing = [];
+      if (stageNum === 1) {
+        if (!rec.q1.length) missing.push('Q1 日常心动瞬间');
+        if (!rec.q2.length) missing.push('Q2 暧昧触发器');
+        if (!rec.q3) missing.push('Q3 感官偏好');
+        if (!rec.q4.length) missing.push('Q4 穿搭偏好');
+      } else if (stageNum === 2) {
+        if (!rec.q5) missing.push('Q5 主导与角色倾向');
+        if (!rec.q6.length) missing.push('Q6 语言习惯');
+        if (!rec.q7.length) missing.push('Q7 具体亲密偏好与反差');
+        if (!rec.q8) missing.push('Q8 节奏与收尾习惯');
+        if (!rec.q9Choice) missing.push('Q9 情境反应');
+        const unrated = Q10_EXPLORE_ITEMS.filter(it => !rec.q10[it.id]).map(it => it.name);
+        if (unrated.length) missing.push(`Q10 轻度探索（${unrated.join('、')}尚未独立评级）`);
+      } else if (stageNum === 3) {
+        if (!rec.q11Contact) missing.push('Q11 联系习惯');
+        if (!rec.q11Wish.trim()) missing.push('Q11 心动小事');
+        if (!rec.q11Scene.trim()) missing.push('Q11 浪漫幻想');
+        if (!rec.q12Limit.trim()) missing.push('Q12 绝对雷区');
+        if (!rec.q12Safe.trim()) missing.push('Q12 专属安全词');
+      }
+      return missing;
+    }
+
+    function goStage(role, targetStage) {
+      collectInputs(role);
+      const rec = state.records[role];
+      if (targetStage > rec.stage) {
+        for (let s = rec.stage; s < targetStage; s++) {
+          const errs = validateStage(role, s);
+          if (errs.length) {
+            showToast(`请先完成当前阶段必答：${errs[0]}`);
+            return;
+          }
+        }
+      }
+      rec.stage = targetStage;
+      persistState();
+      renderSurvey(role);
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    function setRole(role) {
+      if (state.view === 'survey') collectInputs(state.role);
+      state.role = role;
+      persistState();
+      renderSurvey(role);
+    }
+
+    function toggleMulti(role, field, id) {
+      collectInputs(role);
+      const arr = state.records[role][field];
+      const idx = arr.indexOf(id);
+      if (idx > -1) arr.splice(idx, 1);
+      else arr.push(id);
+      persistState();
+      renderSurvey(role);
+    }
+
+    function setSingle(role, field, id) {
+      collectInputs(role);
+      state.records[role][field] = id;
+      persistState();
+      renderSurvey(role);
+    }
+
+    function setQ10Tier(role, itemId, tierId) {
+      collectInputs(role);
+      state.records[role].q10[itemId] = tierId;
+      persistState();
+      renderSurvey(role);
+    }
+
+    function renderSurvey(role) {
+      const spec = SURVEY_SPEC[role];
+      const rec = state.records[role];
+      const host = document.getElementById('view-survey');
+
+      const stageTabs = [
+        { s: 1, title: '第一阶段 · Q1–Q4' },
+        { s: 2, title: '第二阶段 · Q5–Q10' },
+        { s: 3, title: '第三阶段 · Q11–Q12' }
+      ].map(st => {
+        const active = rec.stage === st.s;
+        return `
+          <button
+            type="button"
+            onclick="goStage('${role}', ${st.s})"
+            class="px-3 py-1.5 rounded-xl text-xs border transition-all ${
+              active
+                ? 'bg-dossier-wine text-dossier-card border-dossier-wine font-semibold'
+                : 'bg-dossier-blush/75 text-dossier-cocoa border-dossier-border hover:border-dossier-gold'
+            }"
+          >
+            ${st.title}
+          </button>
+        `;
+      }).join('');
+
+      const buildMulti = (qObj, field) => `
+        <div class="dossier-card rounded-3xl p-4 sm:p-6 space-y-3 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-dossier-roseAsh">第 ${qObj.stage} 阶段 · 必答</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-dossier-blush text-dossier-wine font-medium">可多选</span>
+          </div>
+          <h3 class="font-serif text-base sm:text-lg font-bold text-dossier-wine">${qObj.num} ${esc(qObj.title)}</h3>
+          <p class="text-xs sm:text-sm text-dossier-muted">${esc(qObj.prompt)}</p>
+          <div class="space-y-2 pt-1">
+            ${qObj.options.map(opt => {
+              const checked = rec[field].includes(opt.id);
+              return `
+                <button
+                  type="button"
+                  onclick="toggleMulti('${role}', '${field}', '${opt.id}')"
+                  class="press-surface w-full text-left p-3.5 rounded-2xl border flex items-start gap-3 ${
+                    checked
+                      ? 'bg-dossier-blush border-dossier-wine text-dossier-wineDeep'
+                      : 'bg-white/95 border-dossier-border hover:border-dossier-gold text-dossier-cocoa'
+                  }"
+                >
+                  <span class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold shrink-0 ${
+                    checked ? 'bg-dossier-wine border-dossier-wine text-dossier-card' : 'border-dossier-roseAsh/50 bg-white text-transparent'
+                  }">✓</span>
+                  <span class="text-xs sm:text-sm leading-relaxed min-w-0 break-words">
+                    ${opt.label ? `<strong class="font-semibold text-dossier-wineDeep">${esc(opt.label)}：</strong>` : ''}
+                    ${esc(opt.text || opt.desc || '')}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      const buildSingle = (qObj, field) => `
+        <div class="dossier-card rounded-3xl p-4 sm:p-6 space-y-3 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-dossier-roseAsh">第 ${qObj.stage} 阶段 · 必答</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-dossier-blush text-dossier-wine font-medium">单选</span>
+          </div>
+          <h3 class="font-serif text-base sm:text-lg font-bold text-dossier-wine">${qObj.num} ${esc(qObj.title)}</h3>
+          <p class="text-xs sm:text-sm text-dossier-muted">${esc(qObj.prompt)}</p>
+          <div class="space-y-2 pt-1">
+            ${qObj.options.map(opt => {
+              const checked = rec[field] === opt.id;
+              return `
+                <button
+                  type="button"
+                  onclick="setSingle('${role}', '${field}', '${opt.id}')"
+                  class="press-surface w-full text-left p-3.5 rounded-2xl border flex items-start gap-3 ${
+                    checked
+                      ? 'bg-dossier-blush border-dossier-wine text-dossier-wineDeep'
+                      : 'bg-white/95 border-dossier-border hover:border-dossier-gold text-dossier-cocoa'
+                  }"
+                >
+                  <span class="mt-0.5 w-5 h-5 rounded-full border flex items-center justify-center text-[10px] shrink-0 ${
+                    checked ? 'bg-dossier-wine border-dossier-wine text-dossier-card' : 'border-dossier-roseAsh/50 bg-white text-transparent'
+                  }">●</span>
+                  <span class="text-xs sm:text-sm leading-relaxed min-w-0 break-words">
+                    ${opt.label ? `<strong class="font-semibold text-dossier-wineDeep">${esc(opt.label)}</strong> —— ` : ''}
+                    <span>${esc(opt.text)}</span>
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      let bodyHtml = '';
+
+      if (rec.stage === 1) {
+        bodyHtml = `
+          ${buildMulti(spec.q1, 'q1')}
+          ${buildMulti(spec.q2, 'q2')}
+          ${buildSingle(spec.q3, 'q3')}
+          ${buildMulti(spec.q4, 'q4')}
+          <div class="flex justify-end">
+            <button
+              type="button"
+              onclick="goStage('${role}', 2)"
+              class="px-6 py-3 rounded-2xl bg-dossier-wineDeep hover:bg-dossier-wine text-dossier-card text-xs sm:text-sm font-semibold shadow-sm transition-all"
+            >
+              完成第一阶段，前往第二阶段 →
+            </button>
+          </div>
+        `;
+      } else if (rec.stage === 2) {
+        const q10Html = Q10_EXPLORE_ITEMS.map(item => {
+          const curTier = rec.q10[item.id] || '';
+          const noteVal = rec.q10Notes[item.id] || '';
+          const tierBtns = Q10_TIERS.map(t => {
+            const sel = curTier === t.id;
+            return `
+              <button
+                type="button"
+                onclick="setQ10Tier('${role}', '${item.id}', '${t.id}')"
+                class="px-2.5 py-1.5 rounded-xl text-xs border transition-all ${
+                  sel ? t.pill : 'bg-white text-dossier-cocoa border-dossier-border hover:border-dossier-gold'
+                }"
+              >
+                ${esc(t.label)}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-white/95 border border-dossier-border space-y-2.5 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="text-xs sm:text-sm font-bold text-dossier-wine">${esc(item.name)}</span>
+                  <span class="text-xs text-dossier-muted ml-1.5 break-words">${esc(item.hint)}</span>
+                </div>
+                <span class="text-[11px] font-semibold shrink-0 ${curTier ? 'text-dossier-roseAsh' : 'text-dossier-wine'}">
+                  ${curTier ? `已选：${esc(Q10_TIERS.find(x => x.id === curTier)?.label || '')}` : '请单独选择'}
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${tierBtns}</div>
+              <div class="w-full min-w-0">
+                <input
+                  id="q10-note-${role}-${item.id}"
+                  type="text"
+                  value="${esc(noteVal)}"
+                  oninput="collectInputs('${role}')"
+                  placeholder="补充“看情况”或前提条件（选填）"
+                  class="w-full max-w-full min-w-0 rounded-xl border border-dossier-border bg-dossier-cream/60 px-3 py-2 text-xs text-dossier-cocoa focus:outline-none focus:border-dossier-gold"
+                />
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        bodyHtml = `
+          ${buildSingle(spec.q5, 'q5')}
+          ${buildMulti(spec.q6, 'q6')}
+          ${buildMulti(spec.q7, 'q7')}
+          ${buildSingle(spec.q8, 'q8')}
+
+          <div class="dossier-card rounded-3xl p-4 sm:p-6 space-y-3 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-dossier-roseAsh">第二阶段 · 必答</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-dossier-blush text-dossier-wine font-medium">单选 + 可选补充</span>
+            </div>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-dossier-wine">${spec.q9.num} ${esc(spec.q9.title)}</h3>
+            <p class="text-xs sm:text-sm text-dossier-muted leading-relaxed">${esc(spec.q9.prompt)}</p>
+            <div class="space-y-2 pt-1">
+              ${spec.q9.options.map(opt => {
+                const checked = rec.q9Choice === opt.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="setSingle('${role}', 'q9Choice', '${opt.id}')"
+                    class="press-surface w-full text-left p-3.5 rounded-2xl border flex items-start gap-3 ${
+                      checked
+                        ? 'bg-dossier-blush border-dossier-wine text-dossier-wineDeep'
+                        : 'bg-white/95 border-dossier-border hover:border-dossier-gold text-dossier-cocoa'
+                    }"
+                  >
+                    <span class="mt-0.5 w-5 h-5 rounded-full border flex items-center justify-center text-[10px] shrink-0 ${
+                      checked ? 'bg-dossier-wine border-dossier-wine text-dossier-card' : 'border-dossier-roseAsh/50 bg-white text-transparent'
+                    }">●</span>
+                    <span class="text-xs sm:text-sm leading-relaxed min-w-0 break-words">${esc(opt.text)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="pt-2 w-full min-w-0">
+              <label for="q9-note-${role}" class="block text-xs font-medium text-dossier-muted mb-1">其他想法补充（选填）</label>
+              <input
+                id="q9-note-${role}"
+                type="text"
+                value="${esc(rec.q9Note)}"
+                oninput="collectInputs('${role}')"
+                placeholder="${esc(spec.q9.notePlaceholder)}"
+                class="w-full max-w-full min-w-0 rounded-xl border border-dossier-border bg-white px-3.5 py-2 text-xs sm:text-sm text-dossier-cocoa focus:outline-none focus:border-dossier-gold"
+              />
+            </div>
+          </div>
+
+          <div class="dossier-card rounded-3xl p-4 sm:p-6 space-y-3 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-dossier-roseAsh">第二阶段 · 必答</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-dossier-blush text-dossier-wine font-semibold">六项逐一独立五档</span>
+            </div>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-dossier-wine">Q10 轻度探索</h3>
+            <p class="text-xs sm:text-sm text-dossier-muted">请为下面六个项目逐一单独选择五档态度：</p>
+            <div class="space-y-2.5 pt-1">${q10Html}</div>
+            <div class="p-3.5 rounded-2xl bg-dossier-blush/75 border border-dossier-border text-xs text-dossier-cocoa leading-relaxed space-y-1">
+              <p>• <strong>「看情况」说明：</strong>需结合氛围、信任程度或具体前提，<strong>不自动视为愿意尝试</strong>。</p>
+              <p>• <strong>同意与影像原则：</strong>幻想感兴趣 ≠ 现实愿意尝试 ≠ 实际发生时一定喜欢；问卷选项不代表默认许可，实际发生须当下双方同意；涉及蒙眼、束缚或私密照片/视频时，须双方明确同意，同意拍摄不等于同意保存、转发或公开，可随时拒绝或要求删除。</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="goStage('${role}', 1)"
+              class="px-5 py-3 rounded-2xl bg-dossier-blush hover:bg-dossier-powder text-dossier-cocoa text-xs sm:text-sm font-medium border border-dossier-border transition-all"
+            >
+              ← 返回第一阶段
+            </button>
+            <button
+              type="button"
+              onclick="goStage('${role}', 3)"
+              class="px-6 py-3 rounded-2xl bg-dossier-wineDeep hover:bg-dossier-wine text-dossier-card text-xs sm:text-sm font-semibold shadow-sm transition-all"
+            >
+              完成第二阶段，前往第三阶段 →
+            </button>
+          </div>
+        `;
+      } else if (rec.stage === 3) {
+        bodyHtml = `
+          <div class="dossier-card rounded-3xl p-4 sm:p-6 space-y-4 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-dossier-roseAsh">第三阶段 · 必答</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-dossier-blush text-dossier-wine font-medium">联系与期待</span>
+            </div>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-dossier-wine">${spec.q11.num} ${esc(spec.q11.title)}</h3>
+
+            <div class="space-y-2">
+              <p class="text-xs sm:text-sm font-medium text-dossier-cocoa">${esc(spec.q11.contactPrompt)}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                ${spec.q11.contactOptions.map(c => {
+                  const checked = rec.q11Contact === c.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setSingle('${role}', 'q11Contact', '${c.id}')"
+                      class="press-surface px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm text-left ${
+                        checked
+                          ? 'bg-dossier-blush border-dossier-wine text-dossier-wineDeep font-semibold'
+                          : 'bg-white/95 border-dossier-border hover:border-dossier-gold text-dossier-cocoa'
+                      }"
+                    >
+                      ${esc(c.label)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-3 border-t border-dossier-border w-full min-w-0">
+              <label for="q11-wish-${role}" class="block text-xs sm:text-sm font-medium text-dossier-cocoa leading-relaxed">
+                ${esc(spec.q11.wishPrompt)}
+              </label>
+              <textarea
+                id="q11-wish-${role}"
+                rows="2"
+                oninput="collectInputs('${role}')"
+                placeholder="${esc(spec.q11.wishPlaceholder)}"
+                class="w-full max-w-full min-w-0 rounded-2xl border border-dossier-border bg-white px-4 py-2.5 text-xs sm:text-sm text-dossier-cocoa focus:outline-none focus:border-dossier-gold"
+              >${esc(rec.q11Wish)}</textarea>
+            </div>
+
+            <div class="space-y-1.5 pt-3 border-t border-dossier-border w-full min-w-0">
+              <label for="q11-scene-${role}" class="block text-xs sm:text-sm font-medium text-dossier-cocoa leading-relaxed">
+                ${esc(spec.q11.scenePrompt)}
+              </label>
+              <textarea
+                id="q11-scene-${role}"
+                rows="2"
+                oninput="collectInputs('${role}')"
+                placeholder="${esc(spec.q11.scenePlaceholder)}"
+                class="w-full max-w-full min-w-0 rounded-2xl border border-dossier-border bg-white px-4 py-2.5 text-xs sm:text-sm text-dossier-cocoa focus:outline-none focus:border-dossier-gold"
+              >${esc(rec.q11Scene)}</textarea>
+            </div>
+          </div>
+
+          <div class="dossier-gold-card rounded-3xl p-4 sm:p-6 space-y-4 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-dossier-wine">第三阶段 · 安全契约 · 必答</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-dossier-blush text-dossier-wine font-semibold">即时暂停与二次确认</span>
+            </div>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-dossier-wine">${spec.q12.num} ${esc(spec.q12.title)}</h3>
+
+            <div class="space-y-1.5 w-full min-w-0">
+              <label for="q12-limit-${role}" class="block text-xs sm:text-sm font-medium text-dossier-cocoa leading-relaxed">
+                ${esc(spec.q12.limitPrompt)}
+              </label>
+              <textarea
+                id="q12-limit-${role}"
+                rows="2"
+                oninput="collectInputs('${role}')"
+                placeholder="${esc(spec.q12.limitPlaceholder)}"
+                class="w-full max-w-full min-w-0 rounded-2xl border border-dossier-border bg-white px-4 py-2.5 text-xs sm:text-sm text-dossier-cocoa focus:outline-none focus:border-dossier-wine"
+              >${esc(rec.q12Limit)}</textarea>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-dossier-blush/85 border border-dossier-wine/35 space-y-2 w-full min-w-0">
+              <label for="q12-safe-${role}" class="block text-xs sm:text-sm font-semibold text-dossier-wineDeep leading-relaxed">
+                ${esc(spec.q12.safePrompt)}
+              </label>
+              <input
+                id="q12-safe-${role}"
+                type="text"
+                value="${esc(rec.q12Safe)}"
+                oninput="collectInputs('${role}')"
+                placeholder="${esc(spec.q12.safePlaceholder)}"
+                class="w-full max-w-full min-w-0 rounded-xl border border-dossier-wine/40 bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-dossier-wineDeep focus:outline-none focus:border-dossier-wine"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="goStage('${role}', 2)"
+              class="px-5 py-3 rounded-2xl bg-dossier-blush hover:bg-dossier-powder text-dossier-cocoa text-xs sm:text-sm font-medium border border-dossier-border transition-all"
+            >
+              ← 返回第二阶段
+            </button>
+            <button
+              type="button"
+              onclick="generateRoleKey('${role}')"
+              class="flex-1 sm:flex-initial px-6 py-3.5 rounded-2xl bg-dossier-wineDeep hover:bg-dossier-wine text-dossier-card font-serif text-sm font-semibold shadow-md transition-all"
+            >
+              完成 12 题 · 生成 ${esc(spec.keyPrefix)} 密钥
+            </button>
+          </div>
+        `;
+      }
+
+      const generatedBox = rec.key && rec.profile ? renderGeneratedKeyCard(rec.profile, rec.key) : '';
+
+      host.innerHTML = `
+        <div class="dossier-card rounded-3xl p-4 sm:p-5 space-y-3 min-w-0">
+          <div class="grid grid-cols-2 gap-2 w-full">
+            <button
+              type="button"
+              onclick="setRole('M')"
+              class="min-w-0 px-3 py-2.5 rounded-2xl text-xs font-semibold border transition-all text-center truncate ${
+                role === 'M'
+                  ? 'bg-dossier-wine text-dossier-card border-dossier-wine'
+                  : 'bg-white text-dossier-cocoa border-dossier-border hover:border-dossier-gold'
+              }"
+            >
+              男朋友版（LOVE-M-）
+            </button>
+            <button
+              type="button"
+              onclick="setRole('F')"
+              class="min-w-0 px-3 py-2.5 rounded-2xl text-xs font-semibold border transition-all text-center truncate ${
+                role === 'F'
+                  ? 'bg-dossier-wine text-dossier-card border-dossier-wine'
+                  : 'bg-white text-dossier-cocoa border-dossier-border hover:border-dossier-gold'
+              }"
+            >
+              女朋友版（LOVE-F-）
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">${stageTabs}</div>
+        </div>
+
+        ${bodyHtml}
+
+        <div id="generated-key-slot-${role}" class="space-y-4 w-full min-w-0">${generatedBox}</div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 个人画像推导、个人档案弹窗与密钥生成
+    // =========================================================================
+    function buildProfile(role, raw) {
+      const spec = SURVEY_SPEC[role];
+      const q3 = spec.q3.options.find(o => o.id === raw.q3) || spec.q3.options[0];
+      const q5 = spec.q5.options.find(o => o.id === raw.q5) || spec.q5.options[4];
+      const q8 = spec.q8.options.find(o => o.id === raw.q8) || spec.q8.options[0];
+      const q9 = spec.q9.options.find(o => o.id === raw.q9Choice) || spec.q9.options[0];
+      const q11c = spec.q11.contactOptions.find(o => o.id === raw.q11Contact) || spec.q11.contactOptions[0];
+
+      const q1List = (raw.q1 || []).map(id => spec.q1.options.find(o => o.id === id)?.text).filter(Boolean);
+      const q2List = (raw.q2 || []).map(id => spec.q2.options.find(o => o.id === id)?.text).filter(Boolean);
+      const q4List = (raw.q4 || []).map(id => spec.q4.options.find(o => o.id === id)?.text).filter(Boolean);
+      const q6List = (raw.q6 || []).map(id => spec.q6.options.find(o => o.id === id)?.label).filter(Boolean);
+      const q7List = (raw.q7 || []).map(id => Q7_DIMENSIONS.find(d => d.id === id)?.label).filter(Boolean);
+
+      const switches = [];
+      if (q2List.length) {
+        switches.push({ weight: q2List.length + 2.5, keyword: '暧昧触发器', detail: q2List.join('；') });
+      }
+      if (q1List.length) {
+        switches.push({ weight: q1List.length + 2.0, keyword: '日常心动瞬间', detail: q1List.join('；') });
+      }
+      switches.push({ weight: 3.0, keyword: `感官 · ${q3.label}`, detail: q3.text });
+      if (q7List.length) {
+        switches.push({ weight: q7List.length + 1.5, keyword: '亲密维度', detail: q7List.join(' · ') });
+      }
+      if (q6List.length) {
+        switches.push({ weight: q6List.length + 1.0, keyword: '语言习惯', detail: q6List.join(' · ') });
+      }
+      if (q4List.length) {
+        switches.push({ weight: q4List.length + 0.5, keyword: '穿搭偏好', detail: q4List.join('；') });
+      }
+      switches.sort((a, b) => b.weight - a.weight);
+
+      const q9Text = raw.q9Note && raw.q9Note.trim()
+        ? `${q9.text}（补充：${raw.q9Note.trim()}）`
+        : q9.text;
+
+      const groupedQ10 = {
+        very_like: [],
+        willing: [],
+        curious: [],
+        conditional: [],
+        refuse: []
+      };
+      Q10_EXPLORE_ITEMS.forEach(item => {
+        const tierId = raw.q10?.[item.id];
+        const note = (raw.q10Notes?.[item.id] || '').trim();
+        const labelText = note ? `${item.name}（${note}）` : item.name;
+        if (groupedQ10[tierId]) groupedQ10[tierId].push(labelText);
+      });
+
+      return {
+        role,
+        roleLabel: spec.roleLabel,
+        q1List,
+        q2List,
+        q3Id: q3.id,
+        q3Label: q3.label,
+        q3Text: q3.text,
+        q4List,
+        q5Id: q5.id,
+        q5Label: q5.label,
+        q5Text: q5.text,
+        q6List,
+        q7List,
+        q8Id: q8.id,
+        q8Label: q8.label,
+        q8Text: q8.text,
+        q9Id: q9.id,
+        q9Text,
+        groupedQ10,
+        q11ContactId: q11c.id,
+        q11ContactLabel: q11c.label,
+        q11Wish: (raw.q11Wish || '').trim(),
+        q11Scene: (raw.q11Scene || '').trim(),
+        q12Limit: (raw.q12Limit || '').trim(),
+        q12Safe: (raw.q12Safe || '').trim(),
+        switches
+      };
+    }
+
+    function generateRoleKey(role) {
+      collectInputs(role);
+      for (let s = 1; s <= 3; s++) {
+        const errs = validateStage(role, s);
+        if (errs.length) {
+          state.records[role].stage = s;
+          renderSurvey(role);
+          showToast(`请先完成必答：${errs[0]}`);
+          return;
+        }
+      }
+
+      const rec = state.records[role];
+      const payload = {
+        r: role,
+        q1: rec.q1,
+        q2: rec.q2,
+        q3: rec.q3,
+        q4: rec.q4,
+        q5: rec.q5,
+        q6: rec.q6,
+        q7: rec.q7,
+        q8: rec.q8,
+        q9c: rec.q9Choice,
+        q9n: (rec.q9Note || '').trim(),
+        q10: rec.q10,
+        q10n: rec.q10Notes,
+        q11c: rec.q11Contact,
+        q11w: rec.q11Wish.trim(),
+        q11s: rec.q11Scene.trim(),
+        q12l: rec.q12Limit.trim(),
+        q12p: rec.q12Safe.trim()
+      };
+
+      const key = `${SURVEY_SPEC[role].keyPrefix}${toB64Utf8(payload)}`;
+      const profile = buildProfile(role, rec);
+      rec.key = key;
+      rec.profile = profile;
+
+      if (role === 'M') {
+        state.keyM = key;
+        if (!state.keyF && state.records.F.key) state.keyF = state.records.F.key;
+      } else {
+        state.keyF = key;
+        if (!state.keyM && state.records.M.key) state.keyM = state.records.M.key;
+      }
+
+      persistState();
+      renderSurvey(role);
+      showToast(`已生成${SURVEY_SPEC[role].roleLabel}专属密钥`);
+
+      setTimeout(() => {
+        document.getElementById(`generated-key-slot-${role}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+
+    function viewPersonalProfile(role) {
+      const rec = state.records[role];
+      const prof = rec.profile || buildProfile(role, rec);
+      rec.profile = prof;
+      persistState();
+
+      const modal = document.getElementById('personalProfileModal');
+      const body = document.getElementById('personalProfileModalBody');
+      if (!modal || !body) return;
+
+      const tierRows = [
+        { key: 'very_like', label: '很想试' },
+        { key: 'willing', label: '愿意试' },
+        { key: 'curious', label: '好奇想了解（≠愿意实践）' },
+        { key: 'conditional', label: '看情况（不自动视为愿意尝试）' },
+        { key: 'refuse', label: '不接受（明确边界）' }
+      ].map(tr => {
+        const items = prof.groupedQ10[tr.key] || [];
+        return `
+          <div class="p-3 rounded-xl bg-white border border-dossier-border text-xs sm:text-sm break-words">
+            <strong class="text-dossier-wine">${esc(tr.label)}：</strong>
+            <span class="text-dossier-cocoa">${items.length ? esc(items.join('、')) : '无'}</span>
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="flex items-start justify-between gap-3 border-b border-dossier-border pb-3">
+          <div>
+            <span class="font-display text-[11px] tracking-[0.2em] uppercase text-dossier-roseAsh font-semibold block">
+              PERSONAL DOSSIER · 个人档案
+            </span>
+            <h2 id="personalProfileTitle" class="font-serif text-lg sm:text-xl font-bold text-dossier-wine mt-0.5">
+              ${esc(prof.roleLabel)} · 个人档案
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="closePersonalProfileModal()"
+            aria-label="关闭个人档案"
+            class="w-8 h-8 rounded-xl bg-dossier-blush hover:bg-dossier-powder text-dossier-wine text-sm font-bold flex items-center justify-center shrink-0"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm text-dossier-cocoa leading-relaxed">
+          <div class="p-3.5 rounded-2xl bg-dossier-blush/60 border border-dossier-border space-y-1 break-words">
+            <div class="font-bold text-dossier-wine">核心风格与节奏</div>
+            <div>主导与角色：<strong>${esc(prof.q5Label)}</strong>（${esc(prof.q5Text)}）</div>
+            <div>感官偏好：<strong>${esc(prof.q3Label)}</strong>（${esc(prof.q3Text)}）</div>
+            <div>节奏与收尾：<strong>${esc(prof.q8Label)}</strong>（${esc(prof.q8Text)}）</div>
+            <div>联系习惯：<strong>${esc(prof.q11ContactLabel)}</strong> ｜ 雨夜情境：${esc(prof.q9Text)}</div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-white/95 border border-dossier-border space-y-2 break-words">
+            <div class="font-bold text-dossier-wine">心动开关排序</div>
+            ${prof.switches.map((sw, idx) => `
+              <div><strong>${idx + 1}. ${esc(sw.keyword)}：</strong>${esc(sw.detail)}</div>
+            `).join('')}
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-dossier-cream border border-dossier-border space-y-1.5 break-words">
+            <div class="font-bold text-dossier-wine">日常期待与浪漫幻想</div>
+            <div><strong>心动小事：</strong>${esc(prof.q11Wish)}</div>
+            <div><strong>浪漫幻想：</strong>${esc(prof.q11Scene)}</div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-bold text-dossier-wine">Q10 六项探索五档梳理</div>
+            ${tierRows}
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-dossier-blush/80 border border-dossier-wine/35 space-y-1 break-words">
+            <div class="font-bold text-dossier-wine">边界与安全词</div>
+            <div><strong>绝对雷区：</strong>${esc(prof.q12Limit)}</div>
+            <div><strong>专属安全词：</strong><strong class="text-dossier-wineDeep">${esc(prof.q12Safe)}</strong></div>
+            <p class="text-xs text-dossier-muted pt-1">
+              幻想感兴趣 ≠ 现实愿意尝试 ≠ 实际发生时一定喜欢；安全词具有即时暂停效力，暂停后须重新确认双方意愿，不得默认继续。
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-1 flex justify-end">
+          <button
+            type="button"
+            onclick="closePersonalProfileModal()"
+            class="px-5 py-2.5 rounded-2xl bg-dossier-wineDeep hover:bg-dossier-wine text-dossier-card text-xs sm:text-sm font-semibold transition-all"
+          >
+            完成查看
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePersonalProfileModal() {
+      const modal = document.getElementById('personalProfileModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderGeneratedKeyCard(profile, key) {
+      return `
+        <div class="dossier-gold-card rounded-3xl p-5 sm:p-6 space-y-4 reveal-anim min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dossier-border pb-3">
+            <div>
+              <span class="text-xs font-semibold text-dossier-roseAsh block">个人档案已生成</span>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-dossier-wine mt-0.5">
+                ${esc(profile.roleLabel)} · ${esc(profile.q5Label)} · ${esc(profile.q3Label)}偏好
+              </h3>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-dossier-blush text-dossier-wine font-semibold">节奏：${esc(profile.q8Label)}</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-dossier-cream border border-dossier-border space-y-2.5 min-w-0">
+            <div class="text-xs font-semibold text-dossier-wineDeep">专属合档密钥（仅用于双方合档交换，非加密保护，请妥善分享）</div>
+            <textarea
+              readonly
+              rows="3"
+              aria-label="生成的密钥"
+              class="w-full max-w-full min-w-0 rounded-xl border border-dossier-border bg-white p-3 font-mono text-xs text-dossier-cocoa focus:outline-none"
+            >${esc(key)}</textarea>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="copyToClipboard('${esc(key)}', '已复制${esc(profile.roleLabel)}密钥')"
+                class="px-4 py-2 rounded-xl bg-dossier-wineDeep hover:bg-dossier-wine text-dossier-card text-xs font-medium transition-all"
+              >
+                复制密钥
+              </button>
+              <button
+                type="button"
+                onclick="viewPersonalProfile('${esc(profile.role)}')"
+                class="px-4 py-2 rounded-xl bg-dossier-gold hover:opacity-95 text-dossier-wineDeep text-xs font-semibold transition-all"
+              >
+                查看个人档案
+              </button>
+              <button
+                type="button"
+                onclick="switchView('merge')"
+                class="px-4 py-2 rounded-xl bg-dossier-blush hover:bg-dossier-powder text-dossier-wine text-xs font-semibold border border-dossier-wine/30 transition-all"
+              >
+                前往密钥与合档
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. 密钥解析、五档配对与六维重合度计算
+    // =========================================================================
+    function parsePartnerKey(inputStr, expectedRole) {
+      if (!inputStr || typeof inputStr !== 'string') {
+        return { valid: false, error: '密钥为空' };
+      }
+      const trimmed = inputStr.trim();
+      const expectedPrefix = SURVEY_SPEC[expectedRole].keyPrefix;
+      const wrongPrefix = expectedRole === 'M' ? 'LOVE-F-' : 'LOVE-M-';
+
+      if (trimmed.startsWith(wrongPrefix)) {
+        return { valid: false, error: `角色不匹配：此处需要 ${expectedPrefix}，但收到 ${wrongPrefix}` };
+      }
+      if (!trimmed.startsWith(expectedPrefix)) {
+        return { valid: false, error: `格式错误：密钥须以 ${expectedPrefix} 开头` };
+      }
+
+      const encoded = trimmed.slice(expectedPrefix.length);
+      if (!encoded || /[^A-Za-z0-9+/=]/.test(encoded)) {
+        return { valid: false, error: '密钥内容损坏或包含非法字符' };
+      }
+
+      const obj = fromB64Utf8(encoded);
+      if (!obj || typeof obj !== 'object' || obj.r !== expectedRole) {
+        return { valid: false, error: '密钥解码失败或角色标识无效' };
+      }
+
+      const complete =
+        Array.isArray(obj.q1) && obj.q1.length > 0 &&
+        Array.isArray(obj.q2) && obj.q2.length > 0 &&
+        typeof obj.q3 === 'string' && obj.q3.length > 0 &&
+        Array.isArray(obj.q4) && obj.q4.length > 0 &&
+        typeof obj.q5 === 'string' && obj.q5.length > 0 &&
+        Array.isArray(obj.q6) && obj.q6.length > 0 &&
+        Array.isArray(obj.q7) && obj.q7.length > 0 &&
+        typeof obj.q8 === 'string' && obj.q8.length > 0 &&
+        typeof obj.q9c === 'string' && obj.q9c.length > 0 &&
+        obj.q10 && typeof obj.q10 === 'object' &&
+        Q10_EXPLORE_ITEMS.every(it => typeof obj.q10[it.id] === 'string' && obj.q10[it.id].length > 0) &&
+        typeof obj.q11c === 'string' && obj.q11c.length > 0 &&
+        typeof obj.q11w === 'string' && obj.q11w.trim().length > 0 &&
+        typeof obj.q11s === 'string' && obj.q11s.trim().length > 0 &&
+        typeof obj.q12l === 'string' && obj.q12l.trim().length > 0 &&
+        typeof obj.q12p === 'string' && obj.q12p.trim().length > 0;
+
+      if (!complete) {
+        return { valid: false, error: '密钥字段缺失或不完整' };
+      }
+
+      return {
+        valid: true,
+        record: {
+          role: expectedRole,
+          q1: obj.q1,
+          q2: obj.q2,
+          q3: obj.q3,
+          q4: obj.q4,
+          q5: obj.q5,
+          q6: obj.q6,
+          q7: obj.q7,
+          q8: obj.q8,
+          q9Choice: obj.q9c,
+          q9Note: obj.q9n || '',
+          q10: obj.q10,
+          q10Notes: obj.q10n || {},
+          q11Contact: obj.q11c,
+          q11Wish: obj.q11w.trim(),
+          q11Scene: obj.q11s.trim(),
+          q12Limit: obj.q12l.trim(),
+          q12Safe: obj.q12p.trim()
+        }
+      };
+    }
+
+    function diffSets(aList, bList) {
+      const a = Array.isArray(aList) ? aList : [];
+      const b = Array.isArray(bList) ? bList : [];
+      const union = new Set([...a, ...b]);
+      if (union.size === 0) {
+        return { ratio: 0, common: [], onlyM: a, onlyF: b, unionSize: 0 };
+      }
+      const common = a.filter(x => b.includes(x));
+      const onlyM = a.filter(x => !b.includes(x));
+      const onlyF = b.filter(x => !a.includes(x));
+      return {
+        ratio: common.length / union.size,
+        common,
+        onlyM,
+        onlyF,
+        unionSize: union.size
+      };
+    }
+
+    // 五档配对规则：好奇 != 愿意实践；看情况 != 自动同意
+    function pairExploreTier(item, tierM, tierF) {
+      const labelOf = id => Q10_TIERS.find(t => t.id === id)?.label || '未选';
+      const labelM = labelOf(tierM);
+      const labelF = labelOf(tierF);
+
+      if (tierM === 'refuse' || tierF === 'refuse') {
+        return {
+          id: item.id,
+          name: item.name,
+          tierM,
+          tierF,
+          labelM,
+          labelF,
+          status: '不列入共同探索，尊重各自边界',
+          badgeClass: 'bg-dossier-blush text-dossier-wine border border-dossier-wine/35',
+          common: '双方都坦诚表达了自己的意愿与边界。',
+          diff: `男方「${labelM}」与女方「${labelF}」存在明确不接受项。`,
+          insight: '尊重各自边界，不列入共同探索；任何一方的兴趣都不是另一方的配合义务。',
+          score: 0.15
+        };
+      }
+
+      if (tierM === 'very_like' && tierF === 'very_like') {
+        return {
+          id: item.id,
+          name: item.name,
+          tierM,
+          tierF,
+          labelM,
+          labelF,
+          status: '双方都很期待',
+          badgeClass: 'bg-dossier-wine text-dossier-card',
+          common: `双方对「${item.name}」都选了“很想试”，期待方向一致。`,
+          diff: '目前态度一致，暂无明显分歧。',
+          insight: '幻想感兴趣 ≠ 现实愿意尝试 ≠ 实际发生时一定喜欢，实际体验仍需当下双方均愿意。',
+          score: 1.0
+        };
+      }
+
+      if (
+        (tierM === 'very_like' && tierF === 'willing') ||
+        (tierM === 'willing' && tierF === 'very_like')
+      ) {
+        return {
+          id: item.id,
+          name: item.name,
+          tierM,
+          tierF,
+          labelM,
+          labelF,
+          status: '期待程度很接近',
+          badgeClass: 'bg-dossier-gold text-dossier-wineDeep font-semibold',
+          common: '双方都处于愿意尝试的正向态度。',
+          diff: `期待强弱略有差异（男：${labelM} / 女：${labelF}）。`,
+          insight: '期待程度很接近；愿意尝试不等于已经确定喜欢，实际发生时按双方当下状态调整。',
+          score: 0.82
+        };
+      }
+
+      if (tierM === 'willing' && tierF === 'willing') {
+        return {
+          id: item.id,
+          name: item.name,
+          tierM,
+          tierF,
+          labelM,
+          labelF,
+          status: '期待程度很接近',
+          badgeClass: 'bg-dossier-gold text-dossier-wineDeep font-semibold',
+          common: `双方都选择了「${labelM}」，对合适时机的尝试态度接近。`,
+          diff: '目前态度平稳接近，不急于推进。',
+          insight: '愿意尝试不等于已经确定喜欢，仍需当下双方同意与随时可停的缓冲。',
+          score: 0.72
+        };
+      }
+
+      if (
+        (tierM === 'curious' && (tierF === 'willing' || tierF === 'very_like')) ||
+        (tierF === 'curious' && (tierM === 'willing' || tierM === 'very_like'))
+      ) {
+        return {
+          id: item.id,
+          name: item.name,
+          tierM,
+          tierF,
+          labelM,
+          labelF,
+          status: '可以一起慢慢探索',
+          badgeClass: 'bg-dossier-roseAsh text-white',
+          common: '双方没有排斥，对了解该项持开放态度。',
+          diff: `一方为“好奇想了解”，另一方为「${tierM === 'curious' ? labelF : labelM}」。`,
+          insight: '好奇不等于愿意实践；可以先聊清各自好奇什么、顾虑什么，一起慢慢探索。',
+          score: 0.48
+        };
+      }
+
+      if (tierM === 'curious' && tierF === 'curious') {
+        return {
+          id: item.id,
+          name: item.name,
+          tierM,
+          tierF,
+          labelM,
+          labelF,
+          status: '可以一起慢慢探索',
+          badgeClass: 'bg-dossier-roseAsh text-white',
+          common: '双方都选择了“好奇想了解”，处于同一观望起点。',
+          diff: '双方目前都只是好奇，尚未确认是否愿意在现实中实践。',
+          insight: '好奇 ≠ 愿意实践。可以先交流想法与顾虑，再决定是否慢慢探索。',
+          score: 0.38
+        };
+      }
+
+      if (tierM === 'conditional' && tierF === 'conditional') {
+        return {
+          id: item.id,
+          name: item.name,
+          tierM,
+          tierF,
+          labelM,
+          labelF,
+          status: '需要更多沟通，确认彼此的条件',
+          badgeClass: 'bg-dossier-blush text-dossier-cocoa border border-dossier-border',
+          common: '双方都选择了“看情况”，都重视前提与氛围。',
+          diff: '各自心中的“情况/条件”可能不同。',
+          insight: '需要更多沟通，确认彼此的条件；「看情况」不自动视为愿意尝试。',
+          score: 0.28
+        };
+      }
+
+      return {
+        id: item.id,
+        name: item.name,
+        tierM,
+        tierF,
+        labelM,
+        labelF,
+        status: '需要更多沟通，确认彼此的条件',
+        badgeClass: 'bg-dossier-blush text-dossier-cocoa border border-dossier-border',
+        common: '双方未直接拒绝，但所处态度层级不同。',
+        diff: `男方为「${labelM}」，女方为「${labelF}」。`,
+        insight: '「看情况」不自动视为愿意尝试；任何一方的兴趣都不是另一方的配合义务。',
+        score: 0.34
+      };
+    }
+
+    function computeSixDimensionOverlap(recM, recF, profM, profF) {
+      const s1 = diffSets(recM.q1, recF.q1);
+      const s2 = diffSets(recM.q2, recF.q2);
+      const s4 = diffSets(recM.q4, recF.q4);
+      const s6 = diffSets(recM.q6, recF.q6);
+      const s7 = diffSets(recM.q7, recF.q7);
+
+      const total1 = s1.unionSize + s4.unionSize;
+      const hit1 = s1.common.length + s4.common.length;
+      const pct1 = total1 > 0 ? Math.round((hit1 / total1) * 100) : 0;
+      const items1 = [
+        ...s1.common.map(id => SURVEY_SPEC.M.q1.options.find(o => o.id === id)?.text).filter(Boolean),
+        ...s4.common.map(id => SURVEY_SPEC.M.q4.options.find(o => o.id === id)?.text).filter(Boolean)
+      ];
+
+      const total2 = s2.unionSize + s6.unionSize;
+      const hit2 = s2.common.length + s6.common.length;
+      const pct2 = total2 > 0 ? Math.round((hit2 / total2) * 100) : 0;
+      const items2 = [
+        ...s2.common.map(id => SURVEY_SPEC.M.q2.options.find(o => o.id === id)?.text).filter(Boolean),
+        ...s6.common.map(id => SURVEY_SPEC.M.q6.options.find(o => o.id === id)?.label).filter(Boolean)
+      ];
+
+      let p3 = 0;
+      const basis3 = [];
+      if (recM.q3 && recF.q3) {
+        if (recM.q3 === recF.q3) {
+          p3 += 1;
+          basis3.push(`感官偏好相同（${profM.q3Label}）`);
+        } else {
+          p3 += 0.25;
+          basis3.push(`感官偏好不同（男：${profM.q3Label} / 女：${profF.q3Label}）`);
+        }
+      }
+      if (recM.q5 && recF.q5) {
+        const complementary =
+          (recM.q5 === 'active_lead' && recF.q5 === 'passive_follow') ||
+          (recM.q5 === 'passive_follow' && recF.q5 === 'active_lead');
+        if (recM.q5 === recF.q5) {
+          p3 += 0.85;
+          basis3.push(`主导与角色同为「${profM.q5Label}」`);
+        } else if (complementary) {
+          p3 += 0.75;
+          basis3.push(`主导与顺从呈对应状态（${profM.q5Label} × ${profF.q5Label}）`);
+        } else {
+          p3 += 0.35;
+          basis3.push(`主导与角色各有倾向（男：${profM.q5Label} / 女：${profF.q5Label}）`);
+        }
+      }
+      if (s7.unionSize > 0) {
+        p3 += s7.ratio;
+        basis3.push(`Q7 六维重合 ${s7.common.length}/${s7.unionSize} 项`);
+      }
+      if (recM.q8 && recF.q8) {
+        if (recM.q8 === recF.q8) {
+          p3 += 0.9;
+          basis3.push(`节奏习惯同为「${profM.q8Label}」`);
+        } else {
+          p3 += 0.3;
+          basis3.push(`节奏习惯不同（男：${profM.q8Label} / 女：${profF.q8Label}）`);
+        }
+      }
+      const pct3 = Math.round((p3 / 4) * 100);
+
+      const explorePairs = Q10_EXPLORE_ITEMS.map(it =>
+        pairExploreTier(it, recM.q10[it.id], recF.q10[it.id])
+      );
+      const q9Factor = recM.q9Choice === recF.q9Choice ? 0.85 : 0.3;
+      const expFactor = explorePairs.reduce((acc, item) => acc + item.score, 0) / explorePairs.length;
+      const pct4 = Math.round(((q9Factor + expFactor) / 2) * 100);
+      const items4 = explorePairs
+        .filter(ep => ep.tierM === 'very_like' && ep.tierF === 'very_like')
+        .map(ep => `${ep.name}（双方都很期待）`);
+
+      const order = ['two_hours', 'half_day', 'miss_no_anxiety', 'loose_freq', 'one_day'];
+      const iM = order.indexOf(recM.q11Contact);
+      const iF = order.indexOf(recF.q11Contact);
+      let pct5 = 45;
+      if (iM > -1 && iF > -1) {
+        const gap = Math.abs(iM - iF);
+        pct5 = gap === 0 ? 95 : gap === 1 ? 70 : gap === 2 ? 48 : 30;
+      }
+      const items5 = iM === iF && iM > -1 ? [`联系习惯同选「${profM.q11ContactLabel}」`] : [];
+
+      const completed =
+        (recM.q11Wish && recF.q11Wish ? 1 : 0) +
+        (recM.q11Scene && recF.q11Scene ? 1 : 0) +
+        (recM.q12Limit && recM.q12Limit && recM.q12Safe && recF.q12Safe ? 1 : 0);
+      const bothFilled = Boolean(
+        recM.q11Wish && recF.q11Wish &&
+        recM.q11Scene && recF.q11Scene &&
+        recM.q12Limit && recF.q12Limit &&
+        recM.q12Safe && recF.q12Safe
+      );
+
+      const wishM = (recM.q11Wish || '').trim();
+      const wishF = (recF.q11Wish || '').trim();
+      const sceneM = (recM.q11Scene || '').trim();
+      const sceneF = (recF.q11Scene || '').trim();
+      const norm = s => s.toLowerCase().replace(/[\s，。、！？,.!?～~·"'“”‘’()（）【】]/g, '');
+      const hasSharedTheme = (a, b) => {
+        const na = norm(a);
+        const nb = norm(b);
+        if (!na || !nb) return false;
+        if (na === nb || na.includes(nb) || nb.includes(na)) return true;
+        const charsA = new Set([...na]);
+        let overlapCount = 0;
+        for (const ch of new Set([...nb])) {
+          if (charsA.has(ch)) overlapCount += 1;
+        }
+        return overlapCount >= Math.min(3, Math.min(charsA.size, nb.length));
+      };
+
+      const expectationEntries = [
+        {
+          label: '心动小事',
+          valM: profM.q11Wish,
+          valF: profF.q11Wish,
+          tag: hasSharedTheme(wishM, wishF) ? '共同期待' : '不同期待'
+        },
+        {
+          label: '浪漫幻想',
+          valM: profM.q11Scene,
+          valF: profF.q11Scene,
+          tag: hasSharedTheme(sceneM, sceneF) ? '共同期待' : '不同期待'
+        },
+        {
+          label: '安全边界与沟通',
+          valM: `雷区：${profM.q12Limit} / 安全词：${profM.q12Safe}`,
+          valF: `雷区：${profF.q12Limit} / 安全词：${profF.q12Safe}`,
+          tag: '值得沟通'
+        }
+      ];
+
+      const pctDimensions = [
+        {
+          id: 'daily_heart',
+          name: '日常心动',
+          pct: pct1,
+          basis: total1 > 0 ? `这一维度的 ${total1} 项并集中，${hit1} 项相同（${pct1}%）。` : '这一维度暂无有效作答项（0%）。',
+          caution: '从回答来看，双方在日常小细节与穿搭口味上有一定交集，生活里的自然靠近可能比较容易打动彼此。',
+          matched: items1
+        },
+        {
+          id: 'romantic_expr',
+          name: '浪漫表达',
+          pct: pct2,
+          basis: total2 > 0 ? `这一维度的 ${total2} 项并集中，${hit2} 项相同（${pct2}%）。` : '这一维度暂无有效作答项（0%）。',
+          caution: '从回答来看，暧昧互动与语言习惯的默契可能取决于彼此对试探与语气的回应方式。',
+          matched: items2
+        },
+        {
+          id: 'intimate_pref',
+          name: '亲密偏好',
+          pct: pct3,
+          basis: `这一维度的 4 项亲密指标中（${basis3.join('；')}），综合重合度为 ${pct3}%。`,
+          caution: '从回答来看，亲密互动的舒服程度来自互相理解与当下沟通，不必强求每项都完全一样。',
+          matched: basis3
+        },
+        {
+          id: 'scene_explore',
+          name: '情境探索',
+          pct: pct4,
+          basis: `这一维度评估雨夜情境（${recM.q9Choice === recF.q9Choice ? '相同' : '不同'}）与六项五档探索（好奇不直接等同于愿意实践，“看情况”不自动视为愿意尝试）。`,
+          caution: '从回答来看，探索项目需区分好奇、愿意尝试与看情况，实际发生须双方当下同意。',
+          matched: items4
+        },
+        {
+          id: 'contact_habit',
+          name: '联系习惯',
+          pct: pct5,
+          basis: `这一维度对比联系习惯：男方「${profM.q11ContactLabel}」与女方「${profF.q11ContactLabel}」（${pct5}%）。`,
+          caution: '从回答来看，两人对消息频率的在意程度各有习惯，忙碌时提前说一声通常更让人安心。',
+          matched: items5
+        }
+      ];
+
+      const relationExpectation = {
+        id: 'relation_wish',
+        name: '关系期待',
+        isQualitativeOnly: true,
+        statusLabel: bothFilled ? '双方均已填写' : `已完成 ${completed}/3 项填写`,
+        basis: `双方均已填写心动小事、浪漫幻想与安全边界（${completed}/3 项完整填写）；关系期待不以填写本身计算匹配百分比。`,
+        caution: '从回答来看，双方都留下了具体的期待与边界，适合把共同期待、不同期待与值得沟通之处摊开聊聊。',
+        entries: expectationEntries
+      };
+
+      const dimensions = [...pctDimensions, relationExpectation];
+
+      const validPctDims = pctDimensions.filter(d => typeof d.pct === 'number' && !Number.isNaN(d.pct));
+      const overall = validPctDims.length
+        ? Math.round(validPctDims.reduce((sum, d) => sum + d.pct, 0) / validPctDims.length)
+        : 0;
+
+      const q7AllIds = Q7_DIMENSIONS.map(d => d.id);
+      const q7Common = Q7_DIMENSIONS.filter(d => recM.q7.includes(d.id) && recF.q7.includes(d.id)).map(d => d.label);
+      const q7OnlyM = Q7_DIMENSIONS.filter(d => recM.q7.includes(d.id) && !recF.q7.includes(d.id)).map(d => d.label);
+      const q7OnlyF = Q7_DIMENSIONS.filter(d => !recM.q7.includes(d.id) && recF.q7.includes(d.id)).map(d => d.label);
+      const q7None = q7AllIds.filter(id => !recM.q7.includes(id) && !recF.q7.includes(id)).map(id => Q7_DIMENSIONS.find(d => d.id === id)?.label).filter(Boolean);
+
+      const leftOnly = [
+        ...s1.onlyM.map(id => SURVEY_SPEC.M.q1.options.find(o => o.id === id)?.text).filter(Boolean),
+        ...s2.onlyM.map(id => SURVEY_SPEC.M.q2.options.find(o => o.id === id)?.text).filter(Boolean),
+        ...q7OnlyM
+      ];
+      const rightOnly = [
+        ...s1.onlyF.map(id => SURVEY_SPEC.F.q1.options.find(o => o.id === id)?.text).filter(Boolean),
+        ...s2.onlyF.map(id => SURVEY_SPEC.F.q2.options.find(o => o.id === id)?.text).filter(Boolean),
+        ...q7OnlyF
+      ];
+      const centerCommon = [
+        ...s1.common.map(id => SURVEY_SPEC.M.q1.options.find(o => o.id === id)?.text).filter(Boolean),
+        ...s2.common.map(id => SURVEY_SPEC.M.q2.options.find(o => o.id === id)?.text).filter(Boolean),
+        ...s4.common.map(id => SURVEY_SPEC.M.q4.options.find(o => o.id === id)?.text).filter(Boolean),
+        ...s6.common.map(id => SURVEY_SPEC.M.q6.options.find(o => o.id === id)?.label).filter(Boolean),
+        ...q7Common,
+        ...(recM.q3 === recF.q3 ? [`感官同选「${profM.q3Label}」`] : []),
+        ...(recM.q8 === recF.q8 ? [`节奏同选「${profM.q8Label}」`] : []),
+        ...(recM.q9Choice === recF.q9Choice ? [`雨夜反应同选「${profM.q9Text}」`] : []),
+        ...(recM.q11Contact === recF.q11Contact ? [`联系习惯同选「${profM.q11ContactLabel}」`] : [])
+      ];
+
+      return {
+        overall,
+        dimensions,
+        explorePairs,
+        q7TriState: { q7Common, q7OnlyM, q7OnlyF, q7None },
+        venn: { leftOnly, rightOnly, centerCommon }
+      };
+    }
+
+    // =========================================================================
+    // 8. 密钥与合档视图
+    // =========================================================================
+    function renderMerge() {
+      const host = document.getElementById('view-merge');
+      const valM = state.keyM || state.records.M.key || '';
+      const valF = state.keyF || state.records.F.key || '';
+      const resM = parsePartnerKey(valM, 'M');
+      const resF = parsePartnerKey(valF, 'F');
+      const bothKeysOk = resM.valid && resF.valid;
+      const bothAuthorized = isDualAuthorized();
+
+      host.innerHTML = `
+        <div class="dossier-card rounded-3xl p-5 sm:p-6 space-y-5 min-w-0">
+          <div class="border-b border-dossier-border pb-3">
+            <span class="font-display text-xs tracking-[0.2em] uppercase text-dossier-roseAsh font-semibold block">
+              KEY EXCHANGE & DUAL AUTHORIZATION
+            </span>
+            <h2 class="font-serif text-xl sm:text-2xl font-bold text-dossier-wine mt-0.5">
+              密钥与合档
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <label for="key-input-M" class="block text-xs sm:text-sm font-semibold text-dossier-wineDeep">
+                男朋友密钥（须以 LOVE-M- 开头）
+              </label>
+              <textarea
+                id="key-input-M"
+                rows="3"
+                oninput="onKeyFieldChange()"
+                placeholder="粘贴 LOVE-M-... 密钥"
+                class="w-full max-w-full min-w-0 rounded-2xl border border-dossier-border bg-white p-3 text-xs font-mono text-dossier-cocoa focus:outline-none focus:border-dossier-gold"
+              >${esc(valM)}</textarea>
+              <div class="text-xs break-words ${resM.valid ? 'text-dossier-wine font-medium' : 'text-dossier-muted'}">
+                ${resM.valid ? '✓ 男方密钥校验通过' : `提示：${esc(resM.error)}`}
+              </div>
+            </div>
+
+            <div class="space-y-1.5 min-w-0">
+              <label for="key-input-F" class="block text-xs sm:text-sm font-semibold text-dossier-wineDeep">
+                女朋友密钥（须以 LOVE-F- 开头）
+              </label>
+              <textarea
+                id="key-input-F"
+                rows="3"
+                oninput="onKeyFieldChange()"
+                placeholder="粘贴 LOVE-F-... 密钥"
+                class="w-full max-w-full min-w-0 rounded-2xl border border-dossier-border bg-white p-3 text-xs font-mono text-dossier-cocoa focus:outline-none focus:border-dossier-gold"
+              >${esc(valF)}</textarea>
+              <div class="text-xs break-words ${resF.valid ? 'text-dossier-wine font-medium' : 'text-dossier-muted'}">
+                ${resF.valid ? '✓ 女方密钥校验通过' : `提示：${esc(resF.error)}`}
+              </div>
+            </div>
+          </div>
+
+          <!-- 严格双人授权门禁 -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-dossier-blush/75 border border-dossier-gold/55 space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-serif text-base font-bold text-dossier-wine">
+                双人授权确认（须男方与女方均授权后，方可查看私密档案与边界内容）
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                bothAuthorized
+                  ? 'bg-dossier-wine text-dossier-card'
+                  : 'bg-white text-dossier-muted border border-dossier-border'
+              }">
+                ${bothAuthorized ? '双方均已授权' : `授权进度：${(state.authM ? 1 : 0) + (state.authF ? 1 : 0)} / 2`}
+              </span>
+            </div>
+            <label class="flex items-start gap-3 cursor-pointer text-xs sm:text-sm text-dossier-cocoa p-2.5 rounded-xl bg-white/75 border border-dossier-border/80">
+              <input
+                type="checkbox"
+                id="auth-check-M"
+                ${state.authM ? 'checked' : ''}
+                onchange="setAuth('M', this.checked)"
+                class="mt-1 w-4 h-4 accent-dossier-wine rounded shrink-0"
+              />
+              <span class="min-w-0 break-words">
+                <strong>男方授权展示私密内容（${resM.valid ? '密钥已就绪' : '待有效男方密钥'}）：</strong>
+                我同意将我的作答纳入本次双人私密档案揭晓，尊重对方边界并保留随时暂停或拒绝的权利。
+              </span>
+            </label>
+            <label class="flex items-start gap-3 cursor-pointer text-xs sm:text-sm text-dossier-cocoa p-2.5 rounded-xl bg-white/75 border border-dossier-border/80">
+              <input
+                type="checkbox"
+                id="auth-check-F"
+                ${state.authF ? 'checked' : ''}
+                onchange="setAuth('F', this.checked)"
+                class="mt-1 w-4 h-4 accent-dossier-wine rounded shrink-0"
+              />
+              <span class="min-w-0 break-words">
+                <strong>女方授权展示私密内容（${resF.valid ? '密钥已就绪' : '待有效女方密钥'}）：</strong>
+                我同意将我的作答纳入本次双人私密档案揭晓，尊重对方边界并保留随时暂停或拒绝的权利。
+              </span>
+            </label>
+          </div>
+
+          ${bothAuthorized ? `
+            <div id="merge-status-box" class="space-y-2.5">
+              <div class="w-full py-3.5 px-5 rounded-2xl bg-dossier-wineDeep text-dossier-card font-serif text-sm sm:text-base font-semibold text-center shadow-sm">
+                双方已确认授权
+              </div>
+              <p class="text-xs sm:text-sm text-dossier-cocoa text-center font-medium">
+                点击右上角按钮打开双人档案。
+              </p>
+            </div>
+          ` : `
+            <div id="merge-status-box" class="p-3.5 rounded-2xl bg-white/90 border border-dossier-border text-xs sm:text-sm text-dossier-muted space-y-1">
+              <div>
+                当前状态：男方密钥${resM.valid ? '已通过' : '未就绪'} · 女方密钥${resF.valid ? '已通过' : '未就绪'} · 男方授权${state.authM ? '已勾选' : '未勾选'} · 女方授权${state.authF ? '已勾选' : '未勾选'}。
+              </div>
+              <div class="text-xs text-dossier-roseAsh">
+                ${!bothKeysOk ? `${!resM.valid ? `男方：${esc(resM.error)} ` : ''}${!resF.valid ? `女方：${esc(resF.error)}` : ''}` : '双方均已授权后，将自动显示“双方已确认授权”，届时点击右上角按钮打开双人档案。'}
+              </div>
+            </div>
+          `}
+
+          <!-- 本地存储风险提示与清除按钮 -->
+          <div class="p-4 rounded-2xl bg-dossier-cream border border-dossier-wine/30 space-y-3 min-w-0">
+            <p class="text-xs sm:text-sm text-dossier-cocoa leading-relaxed font-medium">
+              本档案为本地存储，问卷内容与密钥不会因为本地保存而自动加密。请勿在公共设备填写，使用完毕后可清除本地档案。
+            </p>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                onclick="clearLocalArchive()"
+                class="px-4 py-2 rounded-xl bg-dossier-blush hover:bg-dossier-powder text-dossier-wine text-xs font-semibold border border-dossier-wine/35 transition-all"
+              >
+                清除本地档案
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function onKeyFieldChange() {
+      const mEl = document.getElementById('key-input-M');
+      const fEl = document.getElementById('key-input-F');
+      if (mEl) state.keyM = mEl.value;
+      if (fEl) state.keyF = fEl.value;
+      persistState();
+      renderMerge();
+    }
+
+    function setAuth(role, checked) {
+      if (role === 'M') state.authM = Boolean(checked);
+      else state.authF = Boolean(checked);
+
+      if (!isDualAuthorized()) {
+        state.reveal.opened = false;
+        state.bundle = null;
+        state.reportText = '';
+      } else {
+        const valM = state.keyM || state.records.M.key || '';
+        const valF = state.keyF || state.records.F.key || '';
+        const resM = parsePartnerKey(valM, 'M');
+        const resF = parsePartnerKey(valF, 'F');
+        if (resM.valid && resF.valid) {
+          state.bundle = buildBundleFromRecords(resM.record, resF.record);
+        }
+      }
+
+      persistState();
+      if (state.view === 'report' && !isDualAuthorized()) {
+        state.view = 'merge';
+        updateNavActive();
+        renderMerge();
+        showToast('未完成双人授权，私密档案已锁定');
+      } else if (state.view === 'merge') {
+        renderMerge();
+      }
+    }
+
+    function buildBundleFromRecords(recM, recF) {
+      const profM = buildProfile('M', recM);
+      const profF = buildProfile('F', recF);
+      const overlap = computeSixDimensionOverlap(recM, recF, profM, profF);
+
+      const diffList = [];
+      if (profM.q5Id !== profF.q5Id) {
+        diffList.push({
+          id: 'diff_q5',
+          title: '主导与角色倾向',
+          mVal: profM.q5Label,
+          fVal: profF.q5Label,
+          desc: '从回答来看，两人在主导与配合上的顺手方式不同。这只是互动张力的差异，任何一方的兴趣都不是另一方的义务。',
+          tip: '聊清楚什么时候想带节奏、什么时候想放松跟着，实际相处按双方当下意愿调整。'
+        });
+      }
+      if (profM.q8Id !== profF.q8Id) {
+        diffList.push({
+          id: 'diff_q8',
+          title: '节奏与收尾习惯',
+          mVal: profM.q8Label,
+          fVal: profF.q8Label,
+          desc: '从回答来看，两人推进速度与结束后的放松方式各有习惯，这只是相处节奏的不同。',
+          tip: '结束后一方想多抱一会儿、另一方想安静缓一缓时，直接说出来比猜心思更轻松。'
+        });
+      }
+      if (profM.q9Id !== profF.q9Id) {
+        diffList.push({
+          id: 'diff_q9',
+          title: '雨夜情境反应',
+          mVal: profM.q9Text,
+          fVal: profF.q9Text,
+          desc: '从回答来看，面对同一情境，两人第一反应不同。各自的想法都值得被听见，但不是另一方的配合义务。',
+          tip: '先看彼此当下的情绪和舒适度，再决定怎么一起度过。'
+        });
+      }
+      if (profM.q11ContactId !== profF.q11ContactId) {
+        diffList.push({
+          id: 'diff_q11c',
+          title: '日常联系习惯',
+          mVal: profM.q11ContactLabel,
+          fVal: profF.q11ContactLabel,
+          desc: '从回答来看，两人对消息回复频率的在意程度略有不同，这反映的是日常节奏习惯。',
+          tip: '进入忙碌时段前顺手发一句“今天忙，晚点回”，能减少许多不必要的牵挂。'
+        });
+      }
+      if (overlap.q7TriState.q7OnlyM.length || overlap.q7TriState.q7OnlyF.length) {
+        diffList.push({
+          id: 'diff_q7',
+          title: '亲密六维侧重',
+          mVal: overlap.q7TriState.q7OnlyM.length ? `仅男方勾选：${overlap.q7TriState.q7OnlyM.join('、')}` : '无仅男方勾选维度',
+          fVal: overlap.q7TriState.q7OnlyF.length ? `仅女方勾选：${overlap.q7TriState.q7OnlyF.join('、')}` : '无仅女方勾选维度',
+          desc: '从回答来看，双方在亲密六维上各有侧重点；单方偏好不构成另一方的义务。',
+          tip: '在尊重各自边界的前提下，把你喜欢的细节轻轻告诉对方，更容易找到默契。'
+        });
+      }
+      if (!diffList.length) {
+        diffList.push({
+          id: 'diff_sensory',
+          title: '感官细微差异',
+          mVal: `男方：${profM.q3Label}`,
+          fVal: `女方：${profF.q3Label}`,
+          desc: '从回答来看，两人整体偏好比较接近，细节上仍可保留各自的小习惯与独处空间。',
+          tip: '即便很多想法相似，也别忘了留出各自安静喘息的时间。'
+        });
+      }
+
+      const now = new Date();
+      const dateText = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+
+      return {
+        dateText,
+        recM,
+        recF,
+        profM,
+        profF,
+        overlap,
+        diffList
+      };
+    }
+
+    // =========================================================================
+    // 9. 八段式「双人私密档案」与逐步揭晓
+    // =========================================================================
+    function composeClosingLetter(recM, recF, profM, profF, overlap) {
+      const commonCount = overlap.venn.centerCommon.length;
+      const resonanceLine = commonCount > 0
+        ? `你们在日常相处里有不少能自然接住的点，比如围绕「${overlap.venn.centerCommon[0]}」这些细微默契——不需要费力解释，靠得近的时候就会心照神会。`
+        : `你们的喜欢未必处处撞在同一个点上，但这反而让每一次靠近都带着新鲜感，愿意听对方多说一点，本身就是一种温柔。`;
+
+      const styleLine = profM.q5Id === profF.q5Id
+        ? `在互动与节奏上，你们都倾向「${profM.q5Label}」与「${profF.q8Label}」的步调，熟悉彼此习惯后更容易顺着当下的心情慢慢展开。`
+        : `一个偏向「${profM.q5Label}」，一个偏向「${profF.q5Label}」，加上各自「${profM.q8Label}」与「${profF.q8Label}」的节奏，不同习惯之间留出一点呼吸空间，往往比硬要同步更自在。`;
+
+      const dailyLine =
+        `在日常与期待里，他心里记着「${profM.q11Wish}」，她也念着「${profF.q11Wish}」；联系上各有「${profM.q11ContactLabel}」和「${profF.q11ContactLabel}」的习惯。把当下的状态坦诚说出来，比在心里猜来猜去更让人踏实。`;
+
+      const boundaryLine =
+        `最重要的，始终是彼此留下的那份界限与安全感：尊重各自不愿触碰的地方，把每一次心动与尝试都交还给当下的双方同意。这份档案不是定论，只是写给你们现在的一封小信，愿你们往后每一次靠近，都轻松、安心，也真诚。`;
+
+      return [resonanceLine, styleLine, dailyLine, boundaryLine];
+    }
+
+    function ensureBundle() {
+      if (!isDualAuthorized()) return false;
+      if (state.bundle) return true;
+      const resM = parsePartnerKey(state.keyM || state.records.M.key, 'M');
+      const resF = parsePartnerKey(state.keyF || state.records.F.key, 'F');
+      if (!resM.valid || !resF.valid) return false;
+      state.bundle = buildBundleFromRecords(resM.record, resF.record);
+      return true;
+    }
+
+    function openCover() {
+      if (!isDualAuthorized()) return;
+      state.reveal.opened = true;
+      state.reveal.chapters.ch01 = true;
+      persistState();
+      renderReport();
+      setTimeout(() => {
+        document.getElementById('sec-ch01')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+
+    function revealOneChapter(chKey) {
+      state.reveal.opened = true;
+      state.reveal.chapters[chKey] = true;
+      persistState();
+      renderReport();
+    }
+
+    function revealAllChapters() {
+      state.reveal.opened = true;
+      Object.keys(state.reveal.chapters).forEach(k => {
+        state.reveal.chapters[k] = true;
+      });
+      if (state.bundle?.diffList) {
+        state.bundle.diffList.forEach(d => {
+          state.reveal.revealedDiffs[d.id] = true;
+        });
+      }
+      persistState();
+      renderReport();
+      showToast('已展开全部章节与差异卡');
+    }
+
+    function toggleStepByStep(enabled) {
+      state.reveal.stepByStep = Boolean(enabled);
+      if (!state.reveal.stepByStep) {
+        state.reveal.opened = true;
+        Object.keys(state.reveal.chapters).forEach(k => {
+          state.reveal.chapters[k] = true;
+        });
+      }
+      persistState();
+      renderReport();
+    }
+
+    function toggleDimDetail(dimId) {
+      state.reveal.expandedDim = state.reveal.expandedDim === dimId ? '' : dimId;
+      persistState();
+      renderReport();
+    }
+
+    function revealSingleDiff(diffId) {
+      state.reveal.revealedDiffs[diffId] = true;
+      persistState();
+      renderReport();
+    }
+
+    function toggleContractSign(role, checked) {
+      if (!isDualAuthorized()) {
+        showToast('需完成双人授权后方可确认契约');
+        return;
+      }
+      if (role === 'M') state.confirmM = Boolean(checked);
+      else state.confirmF = Boolean(checked);
+      persistState();
+      renderReport();
+    }
+
+    function renderReport() {
+      const host = document.getElementById('view-report');
+      if (!isDualAuthorized()) {
+        host.innerHTML = `
+          <div class="dossier-card rounded-3xl p-6 text-center space-y-2">
+            <div class="font-serif text-lg font-bold text-dossier-wine">双人私密档案尚未解锁</div>
+            <p class="text-xs sm:text-sm text-dossier-muted">须男方与女方均授权后，方可查看双人私密档案与边界内容。</p>
+            <button
+              type="button"
+              onclick="switchView('merge')"
+              class="mt-2 px-5 py-2.5 rounded-2xl bg-dossier-wine text-dossier-card text-xs sm:text-sm font-semibold"
+            >
+              前往密钥与合档
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (!ensureBundle()) {
+        host.innerHTML = `
+          <div class="dossier-card rounded-3xl p-6 text-center space-y-2">
+            <div class="font-serif text-lg font-bold text-dossier-wine">请先完成双人密钥合档</div>
+            <p class="text-xs sm:text-sm text-dossier-muted">填入有效 LOVE-M- 与 LOVE-F- 密钥后即可生成档案。</p>
+            <button
+              type="button"
+              onclick="switchView('merge')"
+              class="mt-2 px-5 py-2.5 rounded-2xl bg-dossier-wine text-dossier-card text-xs sm:text-sm font-semibold"
+            >
+              前往密钥与合档
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const { dateText, recM, recF, profM, profF, overlap, diffList } = state.bundle;
+      const rev = state.reveal;
+
+      const coverHtml = `
+        <div id="sec-cover" class="cover-panel rounded-3xl p-6 sm:p-10 text-dossier-card space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-dossier-goldLight">
+            <span class="font-display tracking-[0.22em] uppercase">PRIVATE COLLECTION · 001</span>
+            <span class="px-3 py-0.5 rounded-full bg-white/10 border border-dossier-goldLight/45 text-dossier-goldLight font-semibold">
+              双方已授权 · 完整档案已揭晓
+            </span>
+          </div>
+          <div class="h-px bg-gradient-to-r from-transparent via-dossier-gold/65 to-transparent"></div>
+          <div class="space-y-3 py-1">
+            <div class="font-display text-xs sm:text-sm tracking-[0.25em] uppercase text-dossier-goldLight">
+              TWO PERSON · SECRET ARCHIVE
+            </div>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold tracking-wide text-white">
+              你们的秘密档案
+            </h2>
+            <p class="font-serif text-sm sm:text-base text-dossier-blush leading-relaxed max-w-2xl">
+              关于我们，关于心动，关于那些还没有说出口的秘密。
+            </p>
+            <div class="text-xs text-dossier-goldLight/90 pt-1">
+              档案生成日期 · ${esc(dateText)}
+            </div>
+          </div>
+          <div class="h-px bg-gradient-to-r from-transparent via-dossier-gold/65 to-transparent"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-dossier-blush/85">像拆开一封秘密情书一样，按顺序慢慢揭晓。</span>
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onclick="openCover()"
+                class="px-6 py-3 rounded-2xl bg-dossier-gold hover:opacity-95 text-dossier-wineDeep font-serif text-sm font-bold shadow-md transition-all"
+              >
+                打开我们的档案
+              </button>
+              <button
+                type="button"
+                onclick="revealAllChapters()"
+                class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-dossier-card text-xs font-medium border border-dossier-goldLight/45 transition-all"
+              >
+                全部揭晓
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (!rev.opened) {
+        host.innerHTML = coverHtml;
+        return;
+      }
+
+      const chapterWrapper = (key, secId, code, title, subtitle, content) => {
+        const isOpen = !rev.stepByStep || Boolean(rev.chapters[key]);
+        if (!isOpen) {
+          return `
+            <section id="${secId}" class="dossier-card rounded-3xl p-6 sm:p-8 text-center space-y-3">
+              <div class="font-display text-xs tracking-[0.22em] uppercase text-dossier-roseAsh font-semibold">${esc(code)}</div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-dossier-wine">${esc(title)}</h3>
+              <p class="text-xs sm:text-sm text-dossier-muted max-w-md mx-auto">${esc(subtitle)}</p>
+              <button
+                type="button"
+                onclick="revealOneChapter('${key}')"
+                class="px-6 py-2.5 rounded-2xl bg-dossier-wine hover:bg-dossier-wineDeep text-dossier-card text-xs sm:text-sm font-semibold shadow-sm transition-all"
+              >
+                揭晓我们的答案
+              </button>
+            </section>
+          `;
+        }
+        return `
+          <section id="${secId}" class="dossier-card rounded-3xl p-5 sm:p-7 space-y-4 reveal-anim min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dossier-border pb-3">
+              <div>
+                <span class="font-display text-xs tracking-[0.22em] uppercase text-dossier-roseAsh font-semibold block">${esc(code)}</span>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-dossier-wine mt-0.5">${esc(title)}</h3>
+              </div>
+              <span class="text-xs text-dossier-muted">${esc(subtitle)}</span>
+            </div>
+            ${content}
+          </section>
+        `;
+      };
+
+      const dimsHtml = overlap.dimensions.map(dim => {
+        const open = rev.expandedDim === dim.id;
+        if (dim.isQualitativeOnly) {
+          const entryCards = dim.entries.map(ent => {
+            const tagStyle =
+              ent.tag === '共同期待'
+                ? 'bg-dossier-wine text-dossier-card'
+                : ent.tag === '不同期待'
+                  ? 'bg-dossier-blush text-dossier-wine border border-dossier-wine/35'
+                  : 'bg-dossier-gold/25 text-dossier-wineDeep border border-dossier-gold';
+            return `
+              <div class="p-3 rounded-xl bg-white border border-dossier-border space-y-1.5 text-xs break-words">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-dossier-wineDeep">${esc(ent.label)}</strong>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold shrink-0 ${tagStyle}">${esc(ent.tag)}</span>
+                </div>
+                <div><span class="text-dossier-muted">男方：</span><span class="text-dossier-cocoa">${esc(ent.valM)}</span></div>
+                <div><span class="text-dossier-muted">女方：</span><span class="text-dossier-cocoa">${esc(ent.valF)}</span></div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="rounded-2xl border border-dossier-border bg-white/95 overflow-hidden">
+              <button
+                type="button"
+                onclick="toggleDimDetail('${dim.id}')"
+                class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-dossier-blush/45 transition-all"
+              >
+                <span class="text-xs sm:text-sm font-bold text-dossier-wineDeep">${esc(dim.name)}</span>
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-dossier-blush text-dossier-wine">${esc(dim.statusLabel)}</span>
+                  <span class="text-xs text-dossier-muted">${open ? '收起 ▲' : '看详情 ▼'}</span>
+                </div>
+              </button>
+              ${open ? `
+                <div class="px-4 pb-4 pt-2.5 border-t border-dossier-border bg-dossier-blush/45 space-y-2.5 reveal-anim">
+                  <div class="text-xs font-semibold text-dossier-wine break-words">${esc(dim.basis)}</div>
+                  <p class="text-xs text-dossier-cocoa leading-relaxed">${esc(dim.caution)}</p>
+                  <div class="space-y-2">${entryCards}</div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        const matchedBullets = dim.matched.length
+          ? dim.matched.map(m => `<li class="text-xs text-dossier-wineDeep break-words">• ${esc(m)}</li>`).join('')
+          : `<li class="text-xs text-dossier-muted">从回答来看，该维度目前没有完全相同的选项。</li>`;
+
+        return `
+          <div class="rounded-2xl border border-dossier-border bg-white/95 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleDimDetail('${dim.id}')"
+              class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-dossier-blush/45 transition-all"
+            >
+              <span class="text-xs sm:text-sm font-bold text-dossier-wineDeep">${esc(dim.name)}</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="text-xs sm:text-sm font-serif font-bold text-dossier-wine">${dim.pct}%</span>
+                <span class="text-xs text-dossier-muted">${open ? '收起 ▲' : '看依据 ▼'}</span>
+              </div>
+            </button>
+            ${open ? `
+              <div class="px-4 pb-4 pt-2 border-t border-dossier-border bg-dossier-blush/45 space-y-2 reveal-anim">
+                <div class="text-xs font-semibold text-dossier-wine break-words">计算依据：${esc(dim.basis)}</div>
+                <p class="text-xs text-dossier-cocoa leading-relaxed">${esc(dim.caution)}</p>
+                <ul class="space-y-1 pt-0.5">${matchedBullets}</ul>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const q7TriHtml = `
+        <div class="p-3.5 rounded-2xl bg-dossier-cream border border-dossier-border space-y-1.5 text-xs text-dossier-cocoa">
+          <div class="font-bold text-dossier-wine">Q7 六维三态归类</div>
+          <div><strong>共同偏好：</strong>${overlap.q7TriState.q7Common.length ? esc(overlap.q7TriState.q7Common.join('、')) : '无'}</div>
+          <div><strong>单方偏好：</strong>男方仅选「${overlap.q7TriState.q7OnlyM.length ? esc(overlap.q7TriState.q7OnlyM.join('、')) : '无'}」；女方仅选「${overlap.q7TriState.q7OnlyF.length ? esc(overlap.q7TriState.q7OnlyF.join('、')) : '无'}」</div>
+          <div><strong>双方未选：</strong>${overlap.q7TriState.q7None.length ? esc(overlap.q7TriState.q7None.join('、')) : '无'}</div>
+        </div>
+      `;
+
+      const ch01 = chapterWrapper(
+        'ch01',
+        'sec-ch01',
+        'CHAPTER 01',
+        '第一章 · 心动重合度',
+        '点击任意维度查看真实计算依据与匹配项',
+        `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-5 p-4 rounded-2xl bg-dossier-blush/60 border border-dossier-border flex flex-col items-center space-y-2">
+              <svg viewBox="0 0 300 156" class="w-full max-w-[300px] h-auto" aria-label="双人偏好交叠图">
+                <circle cx="108" cy="78" r="56" fill="rgba(74, 25, 37, 0.14)" stroke="#4A1925" stroke-width="1.6" />
+                <circle cx="192" cy="78" r="56" fill="rgba(184, 139, 74, 0.25)" stroke="#B88B4A" stroke-width="1.8" />
+                <text x="76" y="74" text-anchor="middle" fill="#3B2623" font-size="12" font-weight="bold">男方偏好</text>
+                <text x="76" y="90" text-anchor="middle" fill="#6D524C" font-size="10">单方 ${overlap.venn.leftOnly.length} 项</text>
+                <text x="224" y="74" text-anchor="middle" fill="#3B2623" font-size="12" font-weight="bold">女方偏好</text>
+                <text x="224" y="90" text-anchor="middle" fill="#6D524C" font-size="10">单方 ${overlap.venn.rightOnly.length} 项</text>
+                <text x="150" y="72" text-anchor="middle" fill="#4A1925" font-size="11" font-weight="bold">共同交集</text>
+                <text x="150" y="90" text-anchor="middle" fill="#4A1925" font-size="14" font-weight="bold">${overlap.overall}%</text>
+              </svg>
+              <div class="text-center space-y-1">
+                <div class="text-xs font-semibold text-dossier-wine">心动偏好重合指数</div>
+                <div class="font-display text-3xl font-bold text-dossier-wine">${overlap.overall}%</div>
+                <p class="text-[11px] text-dossier-muted leading-relaxed max-w-[260px]">
+                  基于本次问卷回答计算，仅反映当前偏好重合程度，不代表关系质量或未来相处结果。
+                </p>
+              </div>
+            </div>
+            <div class="lg:col-span-7 space-y-2">
+              ${dimsHtml}
+            </div>
+          </div>
+          ${q7TriHtml}
+        `
+      );
+
+      const buildSwitchCard = (prof, title) => `
+        <div class="p-4 sm:p-5 rounded-2xl bg-dossier-blush/50 border border-dossier-border space-y-3 min-w-0">
+          <div class="font-serif text-base sm:text-lg font-bold text-dossier-wine">${esc(title)}</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${prof.switches.map(sw => `
+              <span class="px-2.5 py-1 rounded-full bg-white border border-dossier-gold/60 text-xs font-bold text-dossier-wineDeep">
+                ${esc(sw.keyword)}
+              </span>
+            `).join('')}
+          </div>
+          <div class="space-y-2 pt-1">
+            ${prof.switches.map((sw, idx) => `
+              <div class="p-3 rounded-xl bg-white/95 border border-dossier-border text-xs sm:text-sm break-words">
+                <strong class="font-bold text-dossier-wine">${idx + 1}. ${esc(sw.keyword)}：</strong>
+                <span class="text-dossier-cocoa leading-relaxed">${esc(sw.detail)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <p class="text-xs text-dossier-muted leading-relaxed pt-1">
+            从回答来看，${esc(title)}可能与当下的相处氛围与互动细节有关，未必在每种情境下都完全相同。
+          </p>
+        </div>
+      `;
+
+      const ch02 = chapterWrapper(
+        'ch02',
+        'sec-ch02',
+        'CHAPTER 02',
+        '第二章 · 彼此的心动开关',
+        '依据真实作答排序的个人心动说明书',
+        `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${buildSwitchCard(profM, '他的心动开关')}${buildSwitchCard(profF, '她的心动开关')}</div>`
+      );
+
+      const exploreHtml = overlap.explorePairs.map((ep, idx) => {
+        const noteM = recM.q10Notes?.[ep.id] || '';
+        const noteF = recF.q10Notes?.[ep.id] || '';
+        return `
+          <div class="p-4 rounded-2xl bg-white/95 border border-dossier-border space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-mono text-dossier-muted">0${idx + 1} · ${esc(ep.name)}</span>
+              <span class="px-2.5 py-1 rounded-xl text-xs font-semibold ${ep.badgeClass}">${esc(ep.status)}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-dossier-blush/55 border border-dossier-border min-w-0">
+                <div class="text-[11px] text-dossier-muted">男方</div>
+                <div class="font-bold text-dossier-wineDeep mt-0.5">${esc(ep.labelM)}</div>
+                ${noteM ? `<div class="text-[11px] text-dossier-muted mt-1 break-words">条件：${esc(noteM)}</div>` : ''}
+              </div>
+              <div class="p-3 rounded-xl bg-dossier-blush/55 border border-dossier-border min-w-0">
+                <div class="text-[11px] text-dossier-muted">女方</div>
+                <div class="font-bold text-dossier-wineDeep mt-0.5">${esc(ep.labelF)}</div>
+                ${noteF ? `<div class="text-[11px] text-dossier-muted mt-1 break-words">条件：${esc(noteF)}</div>` : ''}
+              </div>
+            </div>
+
+            <div class="space-y-1 text-xs sm:text-sm text-dossier-cocoa leading-relaxed break-words">
+              <div><strong class="text-dossier-wine">共同点：</strong>${esc(ep.common)}</div>
+              <div><strong class="text-dossier-wine">不同点：</strong>${esc(ep.diff)}</div>
+              <div><strong class="text-dossier-wine">解读：</strong>${esc(ep.insight)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const ch03 = chapterWrapper(
+        'ch03',
+        'sec-ch03',
+        'CHAPTER 03',
+        '第三章 · 双向心动的探索',
+        '双人卡片对照 · 共同点、不同点与解读',
+        `
+          <div class="p-3.5 rounded-2xl bg-dossier-blush/70 border border-dossier-border text-xs sm:text-sm text-dossier-cocoa leading-relaxed space-y-1">
+            <div><strong>态度层级说明：</strong>「好奇想了解」≠「愿意实践」，「愿意试」≠「已经确定喜欢」；「看情况」不自动视为愿意尝试。</div>
+            <div><strong>边界与私密影像：</strong>任何一方的兴趣都不是另一方的配合义务；私密照片或视频须双方明确同意，同意拍摄不等于同意保存、转发或公开，可随时拒绝或要求删除。</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${exploreHtml}</div>
+        `
+      );
+
+      const diffHtml = diffList.map(d => {
+        const revealed = Boolean(rev.revealedDiffs[d.id]);
+        if (!revealed) {
+          return `
+            <div class="p-4 rounded-2xl bg-dossier-blush/65 border border-dossier-border flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-dossier-roseAsh">待揭晓差异</div>
+                <div class="font-serif text-base font-bold text-dossier-wine">${esc(d.title)}</div>
+              </div>
+              <button
+                type="button"
+                onclick="revealSingleDiff('${d.id}')"
+                class="px-4 py-2 rounded-xl bg-dossier-wine hover:bg-dossier-wineDeep text-dossier-card text-xs font-semibold transition-all"
+              >
+                点击揭晓我们的不同
+              </button>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-4 rounded-2xl bg-white/95 border border-dossier-border space-y-2.5 reveal-anim min-w-0">
+            <div class="text-xs font-semibold text-dossier-roseAsh">${esc(d.title)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-dossier-blush/50 break-words">
+                <div class="text-[11px] text-dossier-muted">男方</div>
+                <div class="font-semibold text-dossier-wineDeep mt-0.5">${esc(d.mVal)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-dossier-blush/50 break-words">
+                <div class="text-[11px] text-dossier-muted">女方</div>
+                <div class="font-semibold text-dossier-wineDeep mt-0.5">${esc(d.fVal)}</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-dossier-cocoa leading-relaxed">${esc(d.desc)}</p>
+            <div class="p-3 rounded-xl bg-dossier-cream border border-dossier-border text-xs text-dossier-wineDeep">
+              <strong>相处小提示：</strong>${esc(d.tip)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const ch04 = chapterWrapper(
+        'ch04',
+        'sec-ch04',
+        'CHAPTER 04',
+        '第四章 · 偏好差异揭晓',
+        '理解彼此的不同习惯，附带相处小提示',
+        `<div class="space-y-3">${diffHtml}</div>`
+      );
+
+      const ch05 = chapterWrapper(
+        'ch05',
+        'sec-ch05',
+        'CHAPTER 05',
+        '第五章 · 日常联系与恋爱期待',
+        '你们的日常恋爱说明书',
+        `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-white/95 border border-dossier-border space-y-2 break-words">
+              <div class="font-bold text-dossier-wine">男朋友的日常习惯与期待</div>
+              <div><strong>联系习惯：</strong>${esc(profM.q11ContactLabel)}</div>
+              <div><strong>心动小事：</strong>${esc(profM.q11Wish)}</div>
+              <div><strong>浪漫幻想：</strong>${esc(profM.q11Scene)}</div>
+              <div><strong>雨夜情境：</strong>${esc(profM.q9Text)}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/95 border border-dossier-border space-y-2 break-words">
+              <div class="font-bold text-dossier-wine">女朋友的日常习惯与期待</div>
+              <div><strong>联系习惯：</strong>${esc(profF.q11ContactLabel)}</div>
+              <div><strong>心动小事：</strong>${esc(profF.q11Wish)}</div>
+              <div><strong>浪漫幻想：</strong>${esc(profF.q11Scene)}</div>
+              <div><strong>雨夜情境：</strong>${esc(profF.q9Text)}</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-dossier-blush/70 border border-dossier-border text-xs sm:text-sm text-dossier-cocoa leading-relaxed">
+            <strong>日常相处建议：</strong>当一个人想靠近、另一个人需要一点时间缓一缓或忙手头的事时，把当下状态说清楚，往往比猜测更让人安心。
+          </div>
+        `
+      );
+
+      const bothConfirmed = Boolean(state.confirmM && state.confirmF);
+      const ch06 = chapterWrapper(
+        'ch06',
+        'sec-ch06',
+        'CHAPTER 06',
+        '第六章 · 私密边界与安全契约',
+        'OUR PRIVATE AGREEMENT',
+        `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-white/95 border border-dossier-wine/35 space-y-1.5 break-words">
+              <div class="font-bold text-dossier-wine">男朋友边界与安全词</div>
+              <div><strong>绝对雷区：</strong>${esc(profM.q12Limit)}</div>
+              <div><strong>专属安全词：</strong><span class="font-bold text-dossier-wineDeep">${esc(profM.q12Safe)}</span></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/95 border border-dossier-wine/35 space-y-1.5 break-words">
+              <div class="font-bold text-dossier-wine">女朋友边界与安全词</div>
+              <div><strong>绝对雷区：</strong>${esc(profF.q12Limit)}</div>
+              <div><strong>专属安全词：</strong><span class="font-bold text-dossier-wineDeep">${esc(profF.q12Safe)}</span></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-dossier-blush/75 border border-dossier-gold/55 space-y-1.5 text-xs sm:text-sm text-dossier-cocoa">
+            <div class="font-serif text-base font-bold text-dossier-wine">OUR PRIVATE AGREEMENT</div>
+            <p>• <strong>即时暂停与重新确认：</strong>一旦说出安全词，立刻暂停当前动作；暂停后<strong>必须重新确认双方意愿</strong>，不得默认继续。</p>
+            <p>• 任何时刻都可以改变想法；不确定时可以暂停、询问；不舒服时不需要解释理由。</p>
+            <p>• 隐私与影像均受尊重：未经明确同意不保存、不分享、不公开，可随时拒绝或要求删除。</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-dossier-border space-y-2.5 text-xs sm:text-sm">
+            <div class="font-semibold text-dossier-wineDeep">
+              双方分别确认（仅记录双方确认状态，不视为未来默认授权）
+            </div>
+            <p class="text-xs text-dossier-muted leading-relaxed">
+              本档案为本地存储，问卷内容与密钥不会因为本地保存而自动加密。请勿在公共设备填写，使用完毕后可清除本地档案。
+            </p>
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input
+                type="checkbox"
+                id="sign-check-M"
+                ${state.confirmM ? 'checked' : ''}
+                onchange="toggleContractSign('M', this.checked)"
+                class="mt-1 w-4 h-4 accent-dossier-wine rounded shrink-0"
+              />
+              <span>男方确认：我已阅读并理解上述安全契约与边界说明，尊重对方边界并保留随时表达边界的权利。</span>
+            </label>
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input
+                type="checkbox"
+                id="sign-check-F"
+                ${state.confirmF ? 'checked' : ''}
+                onchange="toggleContractSign('F', this.checked)"
+                class="mt-1 w-4 h-4 accent-dossier-wine rounded shrink-0"
+              />
+              <span>女方确认：我已阅读并理解上述安全契约与边界说明，尊重对方边界并保留随时表达边界的权利。</span>
+            </label>
+            <div class="pt-1">
+              ${bothConfirmed
+                ? `<span class="inline-block px-3.5 py-1.5 rounded-xl bg-dossier-wine text-dossier-card text-xs font-semibold">我们的契约已确认（男方已确认 · 女方已确认）</span>`
+                : `<span class="inline-block px-3.5 py-1.5 rounded-xl bg-dossier-blush text-dossier-muted text-xs font-medium">尚未双方确认（男方：${state.confirmM ? '男方已确认' : '未确认'} / 女方：${state.confirmF ? '女方已确认' : '未确认'}）</span>`
+              }
+            </div>
+          </div>
+        `
+      );
+
+      const letterParagraphs = composeClosingLetter(recM, recF, profM, profF, overlap);
+      const summaryLetter = letterParagraphs.join('\n\n');
+
+      const ch07 = chapterWrapper(
+        'ch07',
+        'sec-ch07',
+        'FINAL PAGE',
+        '最终页 · 写给你们的总结',
+        '只属于你们的秘密收尾',
+        `
+          <div class="p-5 sm:p-7 rounded-2xl bg-dossier-blush/55 border border-dossier-gold/55 space-y-3.5">
+            <div class="font-display text-xs tracking-[0.22em] uppercase text-dossier-roseAsh font-semibold">
+              A PRIVATE LETTER
+            </div>
+            ${letterParagraphs.map(para => `
+              <p class="font-serif text-sm sm:text-base text-dossier-cocoa leading-relaxed">
+                ${esc(para)}
+              </p>
+            `).join('')}
+            <div class="pt-2 font-display text-xs tracking-[0.22em] uppercase text-dossier-muted">
+              —— END OF PRIVATE ARCHIVE ——
+            </div>
+          </div>
+        `
+      );
+
+      // “逐步揭晓模式”开关置于报告底部操作栏
+      const bottomActionBar = `
+        <div class="dossier-gold-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-dossier-border pb-3">
+            <label class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-dossier-wineDeep cursor-pointer">
+              <input
+                type="checkbox"
+                id="toggle-step-by-step"
+                ${rev.stepByStep ? 'checked' : ''}
+                onchange="toggleStepByStep(this.checked)"
+                class="w-4 h-4 accent-dossier-wine rounded"
+              />
+              <span>逐步揭晓模式</span>
+            </label>
+            <button
+              type="button"
+              onclick="revealAllChapters()"
+              class="px-3.5 py-1.5 rounded-xl bg-dossier-blush hover:bg-dossier-powder text-dossier-wine text-xs font-semibold border border-dossier-border transition-all"
+            >
+              全部展开章节
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onclick="exportFullReportPng()"
+              class="flex-1 py-3.5 px-5 rounded-2xl bg-dossier-wineDeep hover:bg-dossier-wine text-dossier-card text-xs sm:text-sm font-semibold shadow-md transition-all"
+            >
+              导出完整长卷 PNG
+            </button>
+            <button
+              type="button"
+              onclick="exportReportPlainText()"
+              class="flex-1 py-3.5 px-5 rounded-2xl bg-dossier-blush hover:bg-dossier-powder text-dossier-wine text-xs sm:text-sm font-semibold border border-dossier-border transition-all"
+            >
+              导出档案文本（复制）
+            </button>
+          </div>
+        </div>
+      `;
+
+      host.innerHTML = `
+        ${coverHtml}
+        ${ch01}
+        ${ch02}
+        ${ch03}
+        ${ch04}
+        ${ch05}
+        ${ch06}
+        ${ch07}
+        ${bottomActionBar}
+      `;
+
+      state.reportText = [
+        `【双人私密档案 · PRIVATE COLLECTION · 001】日期：${dateText}`,
+        `01 心动偏好重合指数：${overlap.overall}%（基于本次问卷回答计算，仅反映当前偏好重合程度，不代表关系质量或未来相处结果。）`,
+        `02 心动开关：男[${profM.switches.map(x => `${x.keyword}：${x.detail}`).join(' / ')}]；女[${profF.switches.map(x => `${x.keyword}：${x.detail}`).join(' / ')}]`,
+        `03 双向探索：${overlap.explorePairs.map(x => `${x.name}（男:${x.labelM}/女:${x.labelF}）→ ${x.status}`).join('；')}`,
+        `04 偏好差异揭晓：${diffList.map(d => `${d.title}（男:${d.mVal}/女:${d.fVal}）`).join('；')}`,
+        `05 日常联系与期待：男[${profM.q11ContactLabel} | ${profM.q11Wish} | ${profM.q11Scene}]；女[${profF.q11ContactLabel} | ${profF.q11Wish} | ${profF.q11Scene}]`,
+        `06 私密边界与安全契约：男雷区「${profM.q12Limit}」安全词「${profM.q12Safe}」；女雷区「${profF.q12Limit}」安全词「${profF.q12Safe}」；契约确认状态：男${state.confirmM ? '男方已确认' : '未确认'} / 女${state.confirmF ? '女方已确认' : '未确认'}`,
+        `最终页：${summaryLetter}`
+      ].join('\n');
+    }
+
+    function exportReportPlainText() {
+      if (!isDualAuthorized() || !state.reportText) {
+        showToast('需完成双人授权并打开档案后方可导出文本');
+        return;
+      }
+      copyToClipboard(state.reportText, '已复制双人私密档案文本');
+    }
+
+    // =========================================================================
+    // 10. 完整长卷 PNG 导出（完整高度无裁切 · 过滤未揭晓隐藏内容）
+    // =========================================================================
+    function measureWrappedLines(ctx, blocks, maxWidth, lineHeight) {
+      const result = [];
+      blocks.forEach(blk => {
+        if (!blk) {
+          result.push({ text: '', h: lineHeight * 0.45 });
+          return;
+        }
+        String(blk).split('\n').forEach(part => {
+          let line = '';
+          for (let i = 0; i < part.length; i++) {
+            const test = line + part[i];
+            if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+              result.push({ text: line, h: lineHeight });
+              line = part[i];
+            } else {
+              line = test;
+            }
+          }
+          if (line.length > 0) result.push({ text: line, h: lineHeight });
+        });
+      });
+      return result;
+    }
+
+    function renderPngLongScroll(kicker, heading, subheading, sections, filename) {
+      try {
+        const scale = 2;
+        const width = 940;
+        const margin = 56;
+        const innerWidth = width - margin * 2;
+        const helper = document.createElement('canvas');
+        const hCtx = helper.getContext('2d');
+
+        let totalHeight = 182;
+        const laidOut = sections.map(sec => {
+          hCtx.font = 'bold 20px "Noto Sans SC", sans-serif';
+          const titleLines = measureWrappedLines(hCtx, [sec.title], innerWidth - 38, 29);
+          hCtx.font = '16px "Noto Sans SC", sans-serif';
+          const bodyLines = measureWrappedLines(hCtx, sec.lines, innerWidth - 38, 25);
+          const th = titleLines.reduce((s, l) => s + l.h, 0);
+          const bh = bodyLines.reduce((s, l) => s + l.h, 0);
+          const boxHeight = Math.max(88, th + bh + 40);
+          totalHeight += boxHeight + 18;
+          return { ...sec, titleLines, bodyLines, boxHeight };
+        });
+        totalHeight += 56;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width * scale;
+        canvas.height = totalHeight * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = '#FAF7F2';
+        ctx.fillRect(0, 0, width, totalHeight);
+        ctx.strokeStyle = '#B88B4A';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(20, 20, width - 40, totalHeight - 40);
+
+        ctx.fillStyle = '#8D6B67';
+        ctx.font = 'bold 14px "Noto Sans SC", sans-serif';
+        ctx.fillText(kicker, margin, 62);
+
+        ctx.fillStyle = '#4A1925';
+        ctx.font = 'bold 28px "Noto Serif SC", Georgia, serif';
+        ctx.fillText(heading, margin, 102);
+
+        ctx.fillStyle = '#6D524C';
+        ctx.font = '16px "Noto Sans SC", sans-serif';
+        ctx.fillText(subheading, margin, 134);
+
+        let curY = 166;
+        laidOut.forEach(sec => {
+          const isContract = sec.accent === 'contract';
+          ctx.fillStyle = isContract ? '#F4EAE4' : '#FFFDF9';
+          ctx.strokeStyle = isContract ? '#4A1925' : '#E8DCC4';
+          ctx.lineWidth = isContract ? 2 : 1.5;
+
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(margin, curY, innerWidth, sec.boxHeight, 18);
+          else ctx.rect(margin, curY, innerWidth, sec.boxHeight);
+          ctx.fill();
+          ctx.stroke();
+
+          let ty = curY + 32;
+          ctx.fillStyle = '#4A1925';
+          ctx.font = 'bold 19px "Noto Sans SC", sans-serif';
+          sec.titleLines.forEach(tl => {
+            ctx.fillText(tl.text, margin + 18, ty);
+            ty += tl.h;
+          });
+
+          ty += 4;
+          ctx.fillStyle = '#3B2623';
+          ctx.font = '16px "Noto Sans SC", sans-serif';
+          sec.bodyLines.forEach(bl => {
+            ctx.fillText(bl.text, margin + 18, ty);
+            ty += bl.h;
+          });
+
+          curY += sec.boxHeight + 18;
+        });
+
+        ctx.fillStyle = '#6D524C';
+        ctx.font = '14px "Noto Sans SC", sans-serif';
+        ctx.fillText('双人心动实验室 · 双人私密档案 · PRIVATE COLLECTION · 001', margin, totalHeight - 26);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const filenameSafe = filename.replace(/[\\/:*?"<>|]/g, '_');
+        let triggered = false;
+        try {
+          const link = document.createElement('a');
+          link.download = filenameSafe;
+          link.href = dataUrl;
+          link.rel = 'noopener';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          triggered = true;
+        } catch (downloadErr) {
+          triggered = false;
+        }
+
+        if (!triggered) {
+          const win = window.open('', '_blank');
+          if (win && win.document) {
+            win.document.write(
+              `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>${esc(filenameSafe)}</title></head>` +
+              `<body style="margin:0;padding:16px;background:#FAF7F2;text-align:center;">` +
+              `<p style="font-family:sans-serif;color:#3B2623;font-size:14px;">长按或右键下方图片即可保存为 PNG</p>` +
+              `<img src="${dataUrl}" alt="${esc(heading)}" style="max-width:100%;height:auto;border:1px solid #E8DCC4;border-radius:12px;" />` +
+              `</body></html>`
+            );
+            win.document.close();
+          }
+        }
+        showToast(`已生成并导出完整长卷 PNG：${filenameSafe}`);
+      } catch (err) {
+        showToast('导出 PNG 时遇到异常，请使用“导出档案文本（复制）”或稍后重试');
+      }
+    }
+
+    function exportFullReportPng() {
+      if (!isDualAuthorized() || !ensureBundle()) {
+        showToast('需完成双人授权并打开档案后方可导出长卷 PNG');
+        return;
+      }
+      const { dateText, recM, recF, profM, profF, overlap, diffList } = state.bundle;
+      const rev = state.reveal;
+      const chapterVisible = k => !rev.stepByStep || Boolean(rev.chapters[k]);
+
+      const sections = [];
+      const skipped = [];
+
+      if (chapterVisible('ch01')) {
+        const expDim = overlap.dimensions.find(d => d.isQualitativeOnly);
+        const expLines = expDim
+          ? [
+              `关系期待（${expDim.statusLabel}，不计入百分比）：${expDim.entries.map(e => `[${e.tag}] ${e.label} — 男：${e.valM} / 女：${e.valF}`).join('；')}`
+            ]
+          : [];
+        sections.push({
+          title: `第一章 · 心动偏好重合指数（${overlap.overall}%）`,
+          lines: [
+            `心动偏好重合指数：${overlap.overall}%（基于本次问卷回答计算，仅反映当前偏好重合程度，不代表关系质量或未来相处结果。）`,
+            ...overlap.dimensions.filter(d => !d.isQualitativeOnly).map(d => `${d.name} ${d.pct}% — ${d.basis}`),
+            ...expLines
+          ]
+        });
+      } else {
+        skipped.push('第一章 · 心动重合度（未揭晓，已排除导出）');
+      }
+
+      if (chapterVisible('ch02')) {
+        sections.push({
+          title: '第二章 · 彼此的心动开关',
+          lines: [
+            `他的心动开关：${profM.switches.map(x => `${x.keyword}（${x.detail}）`).join('；')}`,
+            `她的心动开关：${profF.switches.map(x => `${x.keyword}（${x.detail}）`).join('；')}`
+          ]
+        });
+      } else {
+        skipped.push('第二章 · 彼此的心动开关（未揭晓，已排除导出）');
+      }
+
+      if (chapterVisible('ch03')) {
+        sections.push({
+          title: '第三章 · 双向心动的探索',
+          lines: overlap.explorePairs.map(
+            ep => `${ep.name}（男:${ep.labelM} / 女:${ep.labelF}）→ ${ep.status}｜${ep.insight}`
+          )
+        });
+      } else {
+        skipped.push('第三章 · 双向心动的探索（未揭晓，已排除导出）');
+      }
+
+      if (chapterVisible('ch04')) {
+        const openedDiffs = diffList.filter(d => Boolean(rev.revealedDiffs[d.id]));
+        if (openedDiffs.length > 0) {
+          sections.push({
+            title: '第四章 · 偏好差异揭晓（已揭晓项）',
+            lines: openedDiffs.map(d => `${d.title}：男[${d.mVal}] vs 女[${d.fVal}] — ${d.desc}`)
+          });
+        } else {
+          skipped.push('第四章差异卡尚处于隐藏状态，已排除导出');
+        }
+      } else {
+        skipped.push('第四章 · 偏好差异揭晓（未揭晓，已排除导出）');
+      }
+
+      if (chapterVisible('ch05')) {
+        sections.push({
+          title: '第五章 · 日常联系与恋爱期待',
+          lines: [
+            `男方：${profM.q11ContactLabel} ｜ 心动小事：${profM.q11Wish} ｜ 浪漫幻想：${profM.q11Scene}`,
+            `女方：${profF.q11ContactLabel} ｜ 心动小事：${profF.q11Wish} ｜ 浪漫幻想：${profF.q11Scene}`
+          ]
+        });
+      } else {
+        skipped.push('第五章 · 日常联系与恋爱期待（未揭晓，已排除导出）');
+      }
+
+      if (chapterVisible('ch06')) {
+        sections.push({
+          title: '第六章 · 私密边界与安全契约',
+          accent: 'contract',
+          lines: [
+            `男方雷区：${profM.q12Limit} ｜ 专属安全词：${profM.q12Safe}`,
+            `女方雷区：${profF.q12Limit} ｜ 专属安全词：${profF.q12Safe}`,
+            `契约确认状态：男方${state.confirmM ? '男方已确认' : '未确认'} / 女方${state.confirmF ? '女方已确认' : '未确认'}`,
+            '安全词具即时暂停效力，暂停后必须重新确认双方意愿，不得默认继续。'
+          ]
+        });
+      } else {
+        skipped.push('第六章 · 私密边界与安全契约（未揭晓，已排除导出）');
+      }
+
+      if (chapterVisible('ch07')) {
+        sections.push({
+          title: '最终页 · 写给你们的总结',
+          lines: composeClosingLetter(recM, recF, profM, profF, overlap)
+        });
+      } else {
+        skipped.push('最终页 · 写给你们的总结（未揭晓，已排除导出）');
+      }
+
+      if (skipped.length > 0) {
+        sections.push({
+          title: '未揭晓内容过滤说明',
+          lines: skipped
+        });
+      }
+
+      if (sections.length === 0) {
+        showToast('当前尚无已揭晓章节，请先打开档案并揭晓章节');
+        return;
+      }
+
+      renderPngLongScroll(
+        'PRIVATE COLLECTION · 001',
+        '双人私密档案 · 完整长卷',
+        `生成日期 ${dateText} · 双方已授权 · 仅导出已揭晓可见内容`,
+        sections,
+        `双人私密档案_完整长卷_${dateText}.png`
+      );
+    }
+
+    // =========================================================================
+    // 11. 页面初始化
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      restoreState();
+      if (!['survey', 'merge', 'report'].includes(state.view)) {
+        state.view = 'survey';
+      }
+      if (state.view === 'report' && !isDualAuthorized()) {
+        state.view = 'merge';
+      }
+      updateNavActive();
+      renderCurrentView();
+      initNoticeModal();
+    });
+  </script>
+</body>
+</html>
