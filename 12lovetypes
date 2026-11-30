@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>恋爱十二系 · 情感人设与相处指南</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // 配置“蕾丝蝴蝶结”温柔粉灰奶油色系与字体体系
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+            script: ['"Caveat"', '"Cormorant Garamond"', 'Georgia', 'cursive'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            ribbon: {
+              bg: '#F9F7FA',
+              frost: '#FAF6F7',
+              blush: '#FDEBEC',
+              rose: '#F0D5DC',
+              mist: '#B0AFB1',
+              card: '#FFFDFD',
+              border: '#EADCE1',
+              berry: '#9A6F7B',
+              berryDark: '#7C5661',
+              ink: '#4A4447',
+              muted: '#7A7176'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-frost: #F9F6F7;
+      --bg-blush-soft: #FAF6F7;
+      --card-ribbon: #FFFDFD;
+      --border-ribbon: #E8D9DF;
+      --accent-rose: #F0D5DC;
+      --accent-petal: #FDEBEC;
+      --accent-mist: #B0AFB1;
+      --accent-berry: #8F6270;
+      --accent-berry-dark: #7C5361;
+      --ink-main: #3D3236;
+      --ink-sub: #74666B;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-frost);
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(240, 213, 220, 0.34), transparent 38%),
+        radial-gradient(circle at 86% 14%, rgba(253, 235, 236, 0.5), transparent 40%),
+        radial-gradient(circle at 52% 88%, rgba(176, 175, 177, 0.14), transparent 46%),
+        linear-gradient(180deg, #F9F6F7 0%, #FAF6F7 56%, #F6EFF2 100%);
+      color: var(--ink-main);
+      font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    }
+
+    /* 手账式细腻蕾丝边与柔和投影，契合韩系奶油 ins 呼吸感 */
+    .ins-card {
+      background-color: var(--card-ribbon);
+      border: 1px solid var(--border-ribbon);
+      box-shadow: 0 12px 28px -16px rgba(124, 86, 97, 0.11);
+    }
+
+    .ins-soft-card {
+      background: linear-gradient(160deg, #FFFDFD 0%, #FAF6F7 100%);
+      border: 1px solid var(--border-ribbon);
+      box-shadow: 0 10px 24px -16px rgba(124, 86, 97, 0.09);
+    }
+
+    .ins-hero-card {
+      background: linear-gradient(145deg, #FFFDFD 0%, #FAF6F7 55%, #FDEBEC 100%);
+      border: 1px solid #E5D3DA;
+      box-shadow: 0 16px 34px -18px rgba(124, 86, 97, 0.13);
+    }
+
+    .fade-up {
+      animation: fadeUpSoft 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeUpSoft {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .option-tap {
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    .option-tap:active {
+      transform: scale(0.992);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-ribbon-rose/50 selection:text-ribbon-ink">
+  <!-- 页面最上方：较小的“双人心动实验室 · 恋爱十二系”系列小标 -->
+  <div class="w-full bg-ribbon-frost/90 border-b border-ribbon-border/70">
+    <div class="max-w-4xl mx-auto px-3.5 sm:px-5 py-1.5 flex items-center justify-between gap-2">
+      <p class="text-[11px] tracking-[0.08em] text-ribbon-muted font-medium whitespace-normal break-words">
+        双人心动实验室 · 恋爱十二系
+      </p>
+      <span class="text-[10px] tracking-widest text-ribbon-mist font-medium shrink-0">
+        TWELVE TYPES
+      </span>
+    </div>
+  </div>
+
+  <!-- 顶栏区域：左上“情感人设与相处指南” + 右上柔和横线与斜体手写感 Heartbeat_lab + 紧凑导航与测试说明胶囊 -->
+  <header class="sticky top-0 z-30 w-full bg-ribbon-bg/95 backdrop-blur-md border-b border-ribbon-border">
+    <div class="max-w-4xl mx-auto px-3.5 sm:px-5 pt-2.5 pb-3">
+      <div id="introDrawerZone" class="rounded-3xl bg-ribbon-card/95 border border-ribbon-border px-3.5 sm:px-6 py-3.5 shadow-sm space-y-3">
+        <!-- 顶行：左侧“情感人设与相处指南”，右侧同排柔和横线 + 较小斜体手写感 Heartbeat_lab -->
+        <div class="flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+          <h1 class="font-serif text-[17px] sm:text-2xl font-bold text-ribbon-ink leading-snug tracking-tight shrink-0">
+            情感人设与相处指南
+          </h1>
+
+          <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 select-none">
+            <span class="h-[1px] w-4 sm:w-9 rounded-full bg-ribbon-rose/90"></span>
+            <span class="font-script italic font-semibold text-sm sm:text-base tracking-wide text-ribbon-berryDark leading-none">
+              Heartbeat_lab
+            </span>
+          </div>
+        </div>
+
+        <!-- 第二行：左侧粉灰浆果色胶囊切换器 + 右侧“测试说明”胶囊同行自然排布 -->
+        <div class="flex items-center justify-between gap-2 min-w-0">
+          <nav aria-label="主导航" class="inline-flex items-center gap-1 bg-ribbon-frost p-1 rounded-full border border-ribbon-rose/80 shadow-inner shrink-0">
+            <button
+              type="button"
+              id="nav-quiz"
+              onclick="switchPage('quiz')"
+              class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all"
+            >
+              20 题测试
+            </button>
+            <button
+              type="button"
+              id="nav-result"
+              onclick="switchPage('result')"
+              class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all"
+            >
+              人设占比报告
+            </button>
+          </nav>
+
+          <button
+            type="button"
+            id="introToggleBtn"
+            onclick="toggleIntroDrawer()"
+            aria-expanded="false"
+            aria-controls="introDrawerPanel"
+            class="py-1.5 px-3 sm:px-3.5 rounded-full bg-ribbon-blush/90 hover:bg-ribbon-blush border border-ribbon-rose text-xs sm:text-sm inline-flex items-center gap-1.5 font-semibold text-ribbon-berryDark whitespace-nowrap transition-all shrink-0"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-ribbon-berry"></span>
+            <span>测试说明</span>
+            <span id="introToggleHint" class="text-[11px] text-ribbon-muted font-medium">
+              ▾
+            </span>
+          </button>
+        </div>
+
+        <!-- 可展开/收起的测试说明卡片 -->
+        <div
+          id="introDrawerPanel"
+          class="hidden p-4 sm:p-5 rounded-2xl bg-ribbon-frost/95 border border-ribbon-rose/80 shadow-sm space-y-2.5 fade-up"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-serif text-base sm:text-lg font-bold text-ribbon-ink leading-snug">
+              你属于哪一系的恋爱情感人设？
+            </h2>
+            <button
+              type="button"
+              onclick="setIntroDrawer(false)"
+              class="text-xs px-3 py-1 rounded-full bg-ribbon-card hover:bg-ribbon-blush text-ribbon-berryDark border border-ribbon-border shrink-0 transition-all"
+            >
+              收起 ▲
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-ribbon-ink/90 leading-relaxed">
+            “恋爱十二系”属于国内网络流行的娱乐化恋爱氛围分型（源自日系二次元属性衍生的十二种情感人设），<strong>并非专业心理学诊断</strong>。这里以情感浓度、依恋模式与相处节奏为线索，涵盖 <strong class="text-ribbon-berryDark">重力系、轻浮系、电波系、深海系、月光系、地雷系、郁娇系、傲沉系、清醒系、守护系、依赖系、浮力系</strong>。全卷共 20 题，不设跳过按钮，“看情况 / 随缘 / 暂时不确定”也会纳入计算；第 20 题是自我认同对照题，不计分。
+          </p>
+          <div class="pt-0.5 text-center text-[11px] text-ribbon-muted select-none">
+            再次点击“测试说明”、点击“收起”或上下滑动即可隐藏
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 站内提示条 -->
+  <div id="creamToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[90%]">
+    <div class="px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 bg-ribbon-berryDark text-ribbon-card border-ribbon-rose/70">
+      <span id="creamToastMsg" class="break-words"></span>
+      <button type="button" onclick="hideCreamToast()" class="text-ribbon-card/80 hover:text-white text-xs px-1.5 shrink-0">知道了</button>
+    </div>
+  </div>
+
+  <!-- 新增：模式入口，原测试内容与评分保留 -->
+  <section id="modeLanding" class="max-w-4xl mx-auto px-4 pt-5 pb-2">
+    <div class="rounded-[2rem] border border-ribbon-border bg-ribbon-card shadow-sm p-5 sm:p-8 space-y-5">
+      <div class="text-center space-y-2"><p class="font-script text-ribbon-berry text-xl">A little love laboratory</p><h2 class="font-serif text-2xl sm:text-3xl font-bold">今天，想了解哪一种关系？</h2><p class="text-sm text-ribbon-muted leading-relaxed">原版 20 题与十二系评分完整保留。选择一种方式，开启你的关系观察。</p></div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <button onclick="startSingleMode()" class="text-left rounded-2xl border border-ribbon-border bg-ribbon-frost hover:bg-ribbon-blush p-5 transition"><span class="text-2xl">♡</span><h3 class="font-serif font-bold text-lg mt-2">单人探索</h3><p class="text-sm text-ribbon-muted mt-1">完成 20 题，查看自己的恋爱十二系画像、占比、相处建议与雷区。</p><span class="inline-block mt-3 text-xs font-semibold text-ribbon-berryDark">进入个人测试 →</span></button>
+        <button onclick="startCoupleMode()" class="text-left rounded-2xl border border-ribbon-rose bg-[#FCF1F3] hover:bg-ribbon-blush p-5 transition"><span class="text-2xl">♡♡</span><h3 class="font-serif font-bold text-lg mt-2">双人关系实验</h3><p class="text-sm text-ribbon-muted mt-1">两人分别作答同一套 20 题，合并后看彼此的需求、差异、默契与关系压力。</p><span class="inline-block mt-3 text-xs font-semibold text-ribbon-berryDark">开始双人测试 →</span></button>
+      </div>
+      <div class="text-center text-xs text-ribbon-muted">支持同设备轮流作答，也支持异地独立作答后通过密钥合档。答卷数据不上传服务器。</div>
+    </div>
+  </section>
+  <!-- 主内容区 -->
+  <main class="max-w-4xl mx-auto w-full px-4 py-5 sm:py-7 space-y-6">
+    <section id="section-quiz" class="hidden space-y-5 w-full min-w-0"></section>
+    <section id="section-result" class="hidden space-y-6 w-full min-w-0"></section>
+  </main>
+
+  <footer class="max-w-4xl mx-auto px-4 pb-9 pt-2 text-center text-xs text-ribbon-muted space-y-1">
+    <p>双人心动实验室系列 · 恋爱十二系属于网络流行娱乐化情感人设分型，仅供轻松探索与沟通参考，并非专业心理学诊断。</p>
+    <p>记录仅保存在当前浏览器本地。</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 恋爱十二系完整档案（特质、温柔相处建议、典型相处雷区）
+    // =========================================================================
+    const STORAGE_KEY = 'heart_lab_twelve_romance_v1';
+
+    const TWELVE_TYPES = [
+      {
+        id: 'gravity',
+        name: '重力系',
+        tag: '高浓度 · 痴迷依恋感',
+        badgeBg: 'bg-ribbon-blush text-ribbon-berryDark border-ribbon-rose',
+        barColor: '#9A6F7B',
+        shortDesc: '爱意自带强引力，一旦认定就全情投入，看重专属感与长久承诺，安全感容易随对方回应起伏。',
+        traits: [
+          '一旦认定就全情投入，极度看重专属感、承诺与长久性，会主动把对方纳入自己的人生轨道。',
+          '安全感高度绑定对方的回应，容易因冷淡、距离感陷入内耗和自我怀疑。',
+          '习惯默默付出、主动扛事，爱得真挚厚重；和病娇不同，不会主动伤害他人，只是情感浓度过高。'
+        ],
+        advice: '当心里开始泛起“是不是不够被需要”的念头时，试着用温柔的话表达渴望而不是压抑成委屈；也给自己留一点不被情绪淹没的喘息空间。',
+        mines: [
+          '突然冷处理、已读不回却不解释，容易让重力系陷入高强度内耗与自我怀疑。',
+          '习惯把“界限感”挂在嘴边或刻意拉开距离，容易让对方感到被推开。',
+          '在对方已经很认真投入时，反复用模棱两可的态度吊着或试探。'
+        ]
+      },
+      {
+        id: 'float_light',
+        name: '轻浮系',
+        tag: '松弛感 · 自由边界',
+        badgeBg: 'bg-ribbon-frost text-ribbon-ink border-ribbon-mist/60',
+        barColor: '#B0AFB1',
+        shortDesc: '待人温和友善、相处自然，重视个人空间与自由节奏；喜欢亲近，但不希望关系变成束缚。',
+        traits: [
+          '待人温和友善，看似好接近、暧昧感强，但内心边界感极强，不会把情绪完全寄托在他人身上。',
+          '反感沉重的关系捆绑，不查岗、不纠缠，主打“顺其自然”的相处节奏。',
+           '并非不在乎，而是更需要关系保留呼吸感；当亲密变成压力时，容易想暂时退回自己的空间。'
+        ],
+        advice: '顺其自然很好，但面对真正喜欢的人时，偶尔给一点明确的温度和预告，会让对方更安心，也能减少不必要的误会。',
+        mines: [
+          '频繁查岗、连环追问“你到底怎么想”，容易让轻浮系产生被困住的窒息感。',
+          '强行索要沉重承诺或过度捆绑日程，可能触发本能退缩甚至体面抽离。',
+          '在对方还没准备好时，用情绪施压逼着立刻给出深刻表态。'
+        ]
+      },
+      {
+        id: 'radio',
+        name: '电波系',
+        tag: '跳脱感 · 奇思妙想',
+        badgeBg: 'bg-ribbon-blush text-ribbon-ink border-ribbon-rose/80',
+        barColor: '#C59AA6',
+        shortDesc: '恋爱思路跳脱难捉摸，有自成一套的情感逻辑，经常不按常理出牌，充满灵气与惊喜。',
+        traits: [
+          '恋爱思路跳脱难捉摸，有自成一套的情感逻辑，经常不按常理出牌。',
+          '表达喜欢的方式往往很特别，可能是突如其来的比喻、小怪癖或冷幽默。',
+          '伴侣有时很难跟上脑回路，但一旦对上频道，相处会格外鲜活有趣。'
+        ],
+        advice: '电波系的世界很迷人，不过在关键时刻把心意说得稍微直白一点，能让伴侣更稳稳地接住你的浪漫。',
+        mines: [
+          '用“你正常一点行不行”否定电波系的脑洞或独特表达。',
+          '强迫电波系按标准答案或常规套路去表达情绪。',
+          '在对方兴致勃勃分享奇思妙想时，敷衍一句“莫名其妙”。'
+        ]
+      },
+      {
+        id: 'deep_sea',
+        name: '深海系',
+        tag: '内敛深沉 · 静水流深',
+        badgeBg: 'bg-ribbon-frost text-ribbon-ink border-ribbon-border',
+        barColor: '#8B7D84',
+        shortDesc: '倾向先在心里整理情绪与想法，不急着表达；需要安静的时间和稳定的信任，才会慢慢打开自己。',
+        traits: [
+          '情绪内敛深沉，心事藏得极深，表面看起来温和安静甚至波澜不惊。',
+           '情绪不一定强烈起伏，而是习惯先思考、回味和消化，表达往往比感受慢一步。',
+          '需要时间与安全感慢慢靠近，一旦敞开心扉，情感往往深沉而持久。'
+        ],
+        advice: '不必总是独自扛下所有心事，挑一个安静的时候把藏在深海里的想法透出一角，伴侣其实很愿意听。',
+        mines: [
+          '在深海系安静沉思时硬要刨根问底、逼着当场表态。',
+          '因为表面平静就忽略深海系藏得很深的委屈或疲惫。',
+          '用急躁、大嗓门或咄咄逼人的方式去撬开对方的心门。'
+        ]
+      },
+      {
+        id: 'moonlight',
+        name: '月光系',
+        tag: '温柔治愈 · 稳定托举',
+        badgeBg: 'bg-ribbon-blush text-ribbon-ink border-ribbon-border',
+        barColor: '#D6B4BE',
+        shortDesc: '温柔治愈型人格，情绪稳定、包容性强，像月光一样温和托住对方，习惯默默陪伴。',
+        traits: [
+          '温柔治愈型人格，情绪稳定、包容性强，相处起来让人觉得松弛、被接住。',
+          '像月光一样温和托住对方，习惯默默陪伴与倾听，不擅长强势表达或争执。',
+          '自带安抚氛围的能力，是很多人心中最容易感到安心的伴侣底色。'
+        ],
+        advice: '月光再温柔也需要休息，你的需求同样重要，偶尔也可以把“我也想被照顾一下”说出口。',
+        mines: [
+          '把月光系的温柔包容当成理所当然、只索取不回应。',
+          '在月光系自己也累的时候，继续把所有情绪垃圾倒给对方。',
+          '习惯性忽略对方的付出，只在需要安慰时才想起靠近。'
+        ]
+      },
+      {
+        id: 'landmine',
+        name: '地雷系',
+        tag: '高敏感度 · 细节感知',
+        badgeBg: 'bg-ribbon-blush text-ribbon-berryDark border-ribbon-rose',
+        barColor: '#DF9EAE',
+        shortDesc: '对语气、细节与关系变化感知敏锐，情绪容易被触动；比起被评价，更需要理解与温柔回应。',
+        traits: [
+           '对语气、细节与态度变化极为敏锐，容易捕捉到别人忽略的情绪信号。',
+           '有时看似只是小事，却可能触碰到在意的感受；情绪波动并不代表故意找麻烦。',
+           '需要清晰、尊重的回应来安定情绪，也希望自己的感受不被轻易否定。'
+        ],
+        advice: '情绪上头时先深呼吸几秒，把模糊的难受拆解成具体的一句话，沟通起来会轻松很多。',
+        mines: [
+          '情绪上头时说重话、冷嘲热讽，或在敏感期用冷暴力惩罚。',
+          '在地雷系脆弱难过时，轻飘飘一句“这有什么好难过的”。',
+          '拿对方的敏感开玩笑，还说“你太玻璃心”。'
+        ]
+      },
+      {
+        id: 'melancholy_tsundere',
+        name: '郁娇系',
+        tag: '自我怀疑 · 渴望确认',
+        badgeBg: 'bg-ribbon-blush text-ribbon-ink border-ribbon-rose/85',
+        barColor: '#C98F9E',
+        shortDesc: '容易把关系中的不确定转化成对自己的怀疑，渴望被明确选择与肯定，慢慢建立对爱与自身价值的信任。',
+        traits: [
+           '关系出现不确定时，容易把原因归到自己身上，陷入自我否定或反复思考。',
+           '即使收到喜欢，也可能担心这份喜欢不够稳定，或自己并没有想象中值得被爱。',
+          '需要反复确认爱意与被坚定选择，才能慢慢建立起相信自己的勇气。'
+        ],
+        advice: '试着相信对方喜欢你并不是施舍，你本身就有值得被温柔对待的地方，哪怕只是平平淡淡的你。',
+        mines: [
+          '敷衍应付、吝啬肯定与偏爱，容易强化“我是不是不够好”的念头。',
+          '拿郁娇系和别人比较，或在对方犹豫时给出模糊回应。',
+          '在对方自我怀疑时冷眼旁观，而不是给一句实在的肯定。'
+        ]
+      },
+      {
+        id: 'proud_sullen',
+        name: '傲沉系',
+        tag: '嘴硬心软 · 外冷内热',
+        badgeBg: 'bg-ribbon-frost text-ribbon-berryDark border-ribbon-border',
+        barColor: '#A87C89',
+        shortDesc: '嘴硬心软的傲娇延伸，嘴上摆架子、说反话，转头就会因为说错话默默消沉后悔。',
+        traits: [
+          '嘴硬心软的傲娇延伸，越在意越容易摆架子、说反话或装作不在乎。',
+          '转头就会因为说错话、态度太硬而默默消沉、后悔，属于外冷内软型。',
+          '心底其实很渴望被看穿和台阶下，只是拉不下脸先低头。'
+        ],
+        advice: '想要靠近的时候，少一点“我才不在乎”的反话，多一点“其实我想你了”的坦诚，甜度会翻倍。',
+        mines: [
+          '把傲沉系的嘴硬反话当真，直接怼回去或顺势走开。',
+          '在傲沉系刚软下来、露出一丝脆弱时，又翻旧账或戳痛处。',
+          '用刻薄的话去回击对方的别扭。'
+        ]
+      },
+      {
+        id: 'clear_headed',
+        name: '清醒系',
+        tag: '高度理性 · 自我锚点',
+        badgeBg: 'bg-ribbon-frost text-ribbon-ink border-ribbon-mist/70',
+        barColor: '#9A979B',
+        shortDesc: '恋爱中极度理性，随时保持旁观者视角，不会被爱情冲昏头脑，拎得清利弊，不丢自我。',
+        traits: [
+          '恋爱中极度理性，随时保持旁观者视角，不会被爱情冲昏头脑。',
+          '拎得清利弊与界限，不会为了感情盲目放弃自我空间、原则与生活节奏。',
+          '沟通时倾向讲道理、看现实适配度，给人一种稳重、有分寸感的感觉。'
+        ],
+        advice: '理性是很好的保护伞，但偶尔也可以关掉分析模式，允许自己在安全的关系里感性一次、撒个娇。',
+        mines: [
+          '用情绪化道德绑架、拿“如果你爱我就应该……”施压。',
+          '要求清醒系为了感情放弃独立空间、朋友或底线原则。',
+          '在冷静沟通时故意翻旧账、带刺挑衅而不是好好说话。'
+        ]
+      },
+      {
+        id: 'guardian',
+        name: '守护系',
+        tag: '行动付出 · 靠谱兜底',
+        badgeBg: 'bg-ribbon-blush text-ribbon-ink border-ribbon-border',
+        barColor: '#8E6772',
+        shortDesc: '典型付出型人格，习惯把对方纳入自己的责任范围，主打“我来处理”的靠谱温柔，靠行动爱人。',
+        traits: [
+          '典型付出型人格，习惯把对方纳入自己的责任范围，遇到事第一反应是帮对方兜底。',
+          '主打“我来处理”的靠谱温柔，比起甜言蜜语，更擅长用实际行动照顾生活细节。',
+          '把守护看作一种认真与担当，希望成为伴侣身边最稳靠的那个人。'
+        ],
+        advice: '守护别人很棒，但别忘了先问问对方需要什么，也允许自己在累的时候卸下“全能大人”的壳。',
+        mines: [
+          '无视守护系的付出，或把对方的关心当作理所当然。',
+          '把“我来处理”变成单方面替伴侣做决定，忽略对方自己的想法。',
+          '在守护系主动想帮忙、想分担时推开对方的好意。'
+        ]
+      },
+      {
+        id: 'dependent',
+        name: '依赖系',
+        tag: '黏人分享 · 害怕被丢下',
+        badgeBg: 'bg-ribbon-blush text-ribbon-berryDark border-ribbon-rose/80',
+        barColor: '#E4B5C2',
+        shortDesc: '黏人属性拉满，事事都想和对方分享商量，高度依赖伴侣的陪伴与意见，极度害怕被丢下。',
+        traits: [
+          '黏人属性拉满，吃饭、选物、日常琐事都想和对方分享、商量。',
+          '高度依赖伴侣的陪伴与意见，喜欢在一起的日常感，极度害怕被丢下或孤立。',
+          '喜欢把生活和情绪连在一起，相处时充满热乎乎的陪伴感。'
+        ],
+        advice: '喜欢黏着伴侣是很可爱的信号，同时培养一点自己独处也能自得其乐的小爱好，会让心里更有底气。',
+        mines: [
+          '长期冷落、突然消失，或长时间不回应消息。',
+          '在依赖系需要陪伴时，只丢下一句“你自己待会儿吧”或“别烦我”。',
+          '让依赖系觉得自己成了多余的麻烦。'
+        ]
+      },
+      {
+        id: 'buoyancy',
+        name: '浮力系',
+        tag: '弹性中间态 · 可近可远',
+        badgeBg: 'bg-ribbon-frost text-ribbon-ink border-ribbon-border',
+        barColor: '#C7B8BD',
+        shortDesc: '介于重力与轻浮之间的中间态，比重力系松弛、比轻浮系更有温度，可近可远，情感弹性强。',
+        traits: [
+          '介于重力与轻浮之间的中间态，比重力系松弛、比轻浮系更有温度。',
+          '可近可远，既能享受亲密靠近的甜，也能自然接受各自的独处与节奏。',
+          '情感弹性强，懂得进退与分寸，不容易走极端，相处起来舒服自在。'
+        ],
+        advice: '情感弹性强是你的优势，当伴侣偏重力或偏轻浮时，用你的温和弹性去调和，很容易找到舒服的平衡点。',
+        mines: [
+          '既要求浮力系像重力系一样全天候黏人，又在对方靠近时突然推开。',
+          '完全不给浮力系留出呼吸与独处的余地，处处管束。',
+          '在沟通时前后矛盾，让对方摸不准你究竟想靠近还是想退开。'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 20 道恋爱十二系测试题（无跳过 · 支持“看情况/随缘/不确定”参与加权）
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 'q1',
+        num: '01',
+        dim: '心动浓度',
+        title: '刚对一个人产生好感时，你通常会是什么状态？',
+        options: [
+          { label: 'A', text: '很容易在心里把ta放得很重，越喜欢越想一直靠近', weights: { gravity: 3, dependent: 2 } },
+          { label: 'B', text: '觉得有好感就顺其自然处着，不想太快给自己或对方加压', weights: { float_light: 3, buoyancy: 2 } },
+          { label: 'C', text: '不太会马上表现出来，但会反复回味互动中的细节，心动往往先发生在心里', weights: { deep_sea: 3, melancholy_tsundere: 1.5 } },
+          { label: 'D', text: '先不急着投入，主动观察对方的言行是否一致、价值观是否合拍', weights: { clear_headed: 2.5, buoyancy: 2, float_light: 1 } }
+        ]
+      },
+      {
+        id: 'q2',
+        num: '02',
+        dim: '消息与回应',
+        title: '如果喜欢的人回消息变慢了，你的第一反应更接近哪一种？',
+        options: [
+          { label: 'A', text: '会忍不住多看几次手机，想确认对方是不是还在聊天', weights: { gravity: 2.5, landmine: 2, melancholy_tsundere: 1.5 } },
+          { label: 'B', text: '放下手机继续手头的事，等对方有空再聊', weights: { float_light: 2.5, clear_headed: 2, buoyancy: 1.5 } },
+          { label: 'C', text: '嘴上说“没事啊忙就忙吧”，其实心里有点小别扭', weights: { proud_sullen: 3, deep_sea: 1.5 } },
+          { label: 'D', text: '会先按正常情况理解，不急着把回复速度当成关系信号', weights: { buoyancy: 2.5, moonlight: 2 } }
+        ]
+      },
+      {
+        id: 'q3',
+        num: '03',
+        dim: '相处节奏',
+        title: '你更向往哪一种日常恋爱节奏？',
+        options: [
+          { label: 'A', text: '朝朝暮暮、分享每件小事，恨不得把生活拼在一起', weights: { dependent: 3, gravity: 2 } },
+          { label: 'B', text: '有来有往、各自精彩，在一起时投入，分开时也自在', weights: { buoyancy: 3, float_light: 2, clear_headed: 1 } },
+          { label: 'C', text: '安静温暖、不吵不闹，哪怕一起发呆也觉得很安心', weights: { moonlight: 3, deep_sea: 2 } },
+          { label: 'D', text: '希望恋爱有新鲜感，喜欢临时起意的约会，不想提前规定固定节奏', weights: { buoyancy: 2, float_light: 1.5, radio: 1.5 } }
+        ]
+      },
+      {
+        id: 'q4',
+        num: '04',
+        dim: '情绪表达',
+        title: '当你心里有点委屈或不开心时，你通常会怎么做？',
+        options: [
+          { label: 'A', text: '很容易情绪上头或瞬间破防，希望立刻被哄、被偏爱', weights: { landmine: 3, dependent: 1.5 } },
+          { label: 'B', text: '喜欢藏在心里自己消化，不太想轻易把情绪丢给别人', weights: { deep_sea: 3, guardian: 1.5 } },
+          { label: 'C', text: '会说反话或硬气一下，其实特别希望对方看穿并来哄我', weights: { proud_sullen: 3, melancholy_tsundere: 1.5 } },
+          { label: 'D', text: '先理清原因再说，尽量用平和的方式把事情讲清楚', weights: { clear_headed: 2.5, moonlight: 2 } }
+        ]
+      },
+      {
+        id: 'q5',
+        num: '05',
+        dim: '关系承诺',
+        title: '对“确定关系”与“长久承诺”，你的态度更偏向？',
+        options: [
+          { label: 'A', text: '非常看重明确的名分与长久规划，模糊关系会让人没底', weights: { gravity: 3, guardian: 1.5 } },
+          { label: 'B', text: '太早把话说死容易有压力，相处舒服比标签更重要', weights: { float_light: 3, buoyancy: 1.5 } },
+          { label: 'C', text: '先评估彼此三观与现实契合度，稳妥再往前走', weights: { clear_headed: 3, buoyancy: 1.5 } },
+          { label: 'D', text: '看情况，如果遇到真的很对的人，也会愿意认真承诺', weights: { buoyancy: 2.5, moonlight: 1.5, gravity: 1 } }
+        ]
+      },
+      {
+        id: 'q6',
+        num: '06',
+        dim: '脑洞与互动',
+        title: '和伴侣相处时，你更常扮演什么角色？',
+        options: [
+          { label: 'A', text: '突发奇想的制造者，经常冒出奇怪又好玩的点子', weights: { radio: 3.5, float_light: 1 } },
+          { label: 'B', text: '默默兜底的照顾者，习惯替对方把麻烦事顺手解决', weights: { guardian: 3.5, moonlight: 1.5 } },
+          { label: 'C', text: '对方难过时，我会耐心听完、理解感受，让ta觉得被接纳', weights: { moonlight: 3.5, buoyancy: 1.5 } },
+          { label: 'D', text: '我不固定扮演某种角色，会直接问对方需要什么，再决定怎么回应', weights: { buoyancy: 2.5, proud_sullen: 1 } }
+        ]
+      },
+      {
+        id: 'q7',
+        num: '07',
+        dim: '自我价值',
+        title: '在亲密关系里，你偶尔会有“我是不是不够好”的念头吗？',
+        options: [
+          { label: 'A', text: '经常会，容易自我怀疑或觉得自己不配被那么认真喜欢', weights: { melancholy_tsundere: 3.5, landmine: 1.5 } },
+          { label: 'B', text: '我会先想是不是自己哪里做得不够好', weights: { gravity: 2.5, landmine: 2 } },
+          { label: 'C', text: '即使遇到挫折，也相信自己的价值，不会因为恋爱中的波动否定自己', weights: { clear_headed: 3, float_light: 1.5 } },
+          { label: 'D', text: '偶尔会有不安，但我通常能靠自己调整，不太需要对方介入安慰', weights: { buoyancy: 2.5, moonlight: 1.5 } }
+        ]
+      },
+      {
+        id: 'q8',
+        num: '08',
+        dim: '边界与空间',
+        title: '对于“个人独处空间”，你心里的真实感受是？',
+        options: [
+          { label: 'A', text: '独处空间很重要，被贴得太紧或查岗会觉得喘不过气', weights: { float_light: 3, clear_headed: 2, buoyancy: 1.5 } },
+          { label: 'B', text: '相比独处，我更喜欢黏在一起，分开太久会觉得空落落的', weights: { dependent: 3, gravity: 2 } },
+          { label: 'C', text: '独处是为了整理情绪和思绪；只要确认关系稳定，我就能安心暂时离开社交', weights: { deep_sea: 2.5, buoyancy: 2, moonlight: 1 } },
+          { label: 'D', text: '我的需求会随状态变化：疲惫时想独处，精神好时会主动黏人，不觉得这矛盾', weights: { buoyancy: 2.5, radio: 1.5 } }
+        ]
+      },
+      {
+        id: 'q9',
+        num: '09',
+        dim: '爱意表达',
+        title: '你更习惯用哪种方式表达“我很喜欢你”？',
+        options: [
+          { label: 'A', text: '用行动和细节去照顾ta，比如记得ta的小习惯、替ta分担', weights: { guardian: 3, moonlight: 2 } },
+          { label: 'B', text: '用浓烈、直接甚至有点“黏糊糊”的方式表达偏爱', weights: { gravity: 2.5, dependent: 2.5 } },
+          { label: 'C', text: '有点别扭或嘴硬，用逗趣、反话或小动作来靠近', weights: { proud_sullen: 3, radio: 2 } },
+          { label: 'D', text: '随缘表达，觉得舒服自然的时候才会自然流露', weights: { float_light: 2.5, deep_sea: 1.5, buoyancy: 1.5 } }
+        ]
+      },
+      {
+        id: 'q10',
+        num: '10',
+        dim: '争执与摩擦',
+        title: '和伴侣发生小争执时，你更容易出现哪种表现？',
+        options: [
+          { label: 'A', text: '情绪一下子冲上来，觉得委屈又委屈，容易陷入崩溃感', weights: { landmine: 3, melancholy_tsundere: 1.5 } },
+          { label: 'B', text: '先抽离冷静一下，不想在情绪上头时互相伤害或纠缠', weights: { clear_headed: 2.5, float_light: 2, deep_sea: 1.5 } },
+          { label: 'C', text: '嘴上不肯认输，说完又在心里偷偷懊悔“我刚刚是不是太凶了”', weights: { proud_sullen: 3.5, melancholy_tsundere: 1 } },
+          { label: 'D', text: '想赶紧把心结解开，怕冷战太久让感情变凉', weights: { gravity: 2, dependent: 2, moonlight: 1.5 } }
+        ]
+      },
+      {
+        id: 'q11',
+        num: '11',
+        dim: '未来规划',
+        title: '聊到未来时，你通常怎么看？',
+        options: [
+          { label: 'A', text: '喜欢把对方放进长远计划里，认真思考以后怎么一起走', weights: { gravity: 3, guardian: 2 } },
+          { label: 'B', text: '现实条件和长期适配度很重要，浪漫也要落地才算数', weights: { clear_headed: 3.5, guardian: 1 } },
+          { label: 'C', text: '现在过得开心最重要，太远的规划容易让人觉得沉重', weights: { float_light: 3, radio: 1.5 } },
+          { label: 'D', text: '暂时不确定，走到哪一步再看彼此的状态', weights: { buoyancy: 2.5, float_light: 1.5 } }
+        ]
+      },
+      {
+        id: 'q12',
+        num: '12',
+        dim: '情绪敏感度',
+        title: '下面哪句话更像你心里偶尔会冒出的念头？',
+        options: [
+          { label: 'A', text: '“我这么认真喜欢你，你可千万别突然变冷淡。”', weights: { gravity: 3, landmine: 2 } },
+          { label: 'B', text: '“我其实很怕被困住，大家轻松一点不好吗？”', weights: { float_light: 3.5, buoyancy: 1.5 } },
+          { label: 'C', text: '“我真的值得被这么偏爱吗？会不会只是暂时的？”', weights: { melancholy_tsundere: 3.5, deep_sea: 1.5 } },
+          { label: 'D', text: '“别管我那么紧，也别离我太远，刚刚好就行。”', weights: { buoyancy: 3.5, clear_headed: 1 } }
+        ]
+      },
+      {
+        id: 'q13',
+        num: '13',
+        dim: '日常分享欲',
+        title: '看到路边一只可爱的小猫或好笑的瞬间，你会怎么做？',
+        options: [
+          { label: 'A', text: '立刻拍下来发给伴侣，甚至想马上打电话分享', weights: { dependent: 3, radio: 1.5 } },
+          { label: 'B', text: '在心里编一段小故事或奇怪联想，觉得太有意思了', weights: { radio: 3.5, deep_sea: 1 } },
+          { label: 'C', text: '会记住这个小细节，等见面时特意用行动回应，比如带ta去看或准备相关的小东西', weights: { moonlight: 2.5, deep_sea: 2, guardian: 1 } },
+          { label: 'D', text: '分享欲没有固定频率：看到有趣的就立刻发，没触发就不会刻意找话题', weights: { float_light: 2.5, buoyancy: 2 } }
+        ]
+      },
+      {
+        id: 'q14',
+        num: '14',
+        dim: '安全感来源',
+        title: '什么最能让你在感情里感到踏实？',
+        options: [
+          { label: 'A', text: '坚定的偏爱、及时的回应，以及“我一直都在”的确定感', weights: { gravity: 2.5, dependent: 2.5, melancholy_tsundere: 1 } },
+          { label: 'B', text: '遇到事时对方靠谱的行动和肩膀，让人觉得不用慌', weights: { guardian: 2.5, moonlight: 2.5 } },
+          { label: 'C', text: '彼此尊重、互不绑架，保留各自独立与体面', weights: { clear_headed: 2.5, float_light: 2, buoyancy: 1.5 } },
+          { label: 'D', text: '不被强迫、不被逼问，能按照自己的节奏慢慢靠近', weights: { deep_sea: 2.5, buoyancy: 2, proud_sullen: 1 } }
+        ]
+      },
+      {
+        id: 'q15',
+        num: '15',
+        dim: '被爱体验',
+        title: '当伴侣对你特别好时，你内心深处往往会怎样？',
+        options: [
+          { label: 'A', text: '特别感动，同时也会更想把全部的温柔都回馈给ta', weights: { gravity: 2.5, guardian: 2, moonlight: 1.5 } },
+          { label: 'B', text: '有点害羞或嘴硬，表面装镇定，心里却乐开了花', weights: { proud_sullen: 3, radio: 1.5 } },
+          { label: 'C', text: '会很开心，但有时不太敢完全相信这份好能持续下去', weights: { melancholy_tsundere: 3, landmine: 1.5 } },
+          { label: 'D', text: '觉得很温暖、很舒服，顺着这份好去回应就好', weights: { moonlight: 2.5, buoyancy: 2 } }
+        ]
+      },
+      {
+        id: 'q16',
+        num: '16',
+        dim: '冷战与距离',
+        title: '如果两个人因为误会一时疏远了，你更倾向哪种走向？',
+        options: [
+          { label: 'A', text: '心里很难受，哪怕别扭也希望赶快把话说开、重新靠近', weights: { gravity: 2.5, dependent: 2 } },
+          { label: 'B', text: '如果勉强纠缠反而更累，不如先冷静或体面地拉开距离', weights: { float_light: 3, clear_headed: 2 } },
+          { label: 'C', text: '容易陷入低气压和自我怀疑，觉得自己是不是搞砸了一切', weights: { melancholy_tsundere: 2.5, deep_sea: 2, landmine: 1.5 } },
+          { label: 'D', text: '我会先判断问题性质：能解释清楚的就沟通，涉及情绪或原则的会等双方冷静后再谈', weights: { buoyancy: 2.5, deep_sea: 1.5, clear_headed: 1 } }
+        ]
+      },
+      {
+        id: 'q17',
+        num: '17',
+        dim: '浪漫想象',
+        title: '你心目中的“浪漫时刻”更接近哪一种？',
+        options: [
+          { label: 'A', text: '雨夜里一起窝在房间里，谁也不用出门，只有彼此的陪伴', weights: { deep_sea: 2, moonlight: 2.5, dependent: 1.5 } },
+          { label: 'B', text: '一场说走就走的随性约会，没有固定剧本，全凭当下心情', weights: { radio: 2.5, float_light: 2.5 } },
+          { label: 'C', text: '对方记住你随口提过的小细节，悄悄替你准备妥当', weights: { guardian: 2.5, gravity: 2, landmine: 1 } },
+          { label: 'D', text: '互相懂分寸、不越界，既有默契又有各自舒展的余地', weights: { buoyancy: 2.5, clear_headed: 2 } }
+        ]
+      },
+      {
+        id: 'q18',
+        num: '18',
+        dim: '人际与暧昧',
+        title: '在还没确定关系前，你的相处态度通常是？',
+        options: [
+          { label: 'A', text: '对谁都挺温和有礼貌，但心里其实划着很清楚的界限', weights: { float_light: 3, clear_headed: 1.5 } },
+          { label: 'B', text: '一旦觉得有戏就会比较认真，不太喜欢长期吊着', weights: { gravity: 2.5, guardian: 2 } },
+          { label: 'C', text: '慢热又谨慎，需要很长时间观察才会真正打开心房', weights: { deep_sea: 3, melancholy_tsundere: 1.5 } },
+          { label: 'D', text: '随缘就好，聊得来就多聊，没感觉也不会勉强', weights: { buoyancy: 2.5, radio: 1.5 } }
+        ]
+      },
+      {
+        id: 'q19',
+        num: '19',
+        dim: '情绪波动',
+        title: '你觉得自己在感情里的情绪波动幅度大概是？',
+        options: [
+          { label: 'A', text: '起伏比较明显，开心时很甜，难过或敏感时也很容易被击中', weights: { landmine: 3, gravity: 2, proud_sullen: 1 } },
+          { label: 'B', text: '整体比较平稳，不太容易被小事带跑情绪', weights: { moonlight: 2.5, clear_headed: 2.5, buoyancy: 1.5 } },
+          { label: 'C', text: '表面稳如老狗，其实暗流涌动，只是不轻易露出来', weights: { deep_sea: 3, melancholy_tsundere: 1.5 } },
+          { label: 'D', text: '情绪来得快也散得快，通常不会长时间陷在某件事里，能很快回到自己的生活', weights: { buoyancy: 2.5, radio: 1.5, float_light: 1 } }
+        ]
+      },
+      {
+        id: 'q20',
+        num: '20',
+        dim: '恋爱底色',
+        title: '如果用一句话形容你在恋爱里的底色，你最认同哪句？',
+        options: [
+          { label: 'A', text: '一旦爱上就倾尽所有，既深情又容易在乎得太多', weights: { gravity: 3.5, dependent: 1.5 } },
+          { label: 'B', text: '温柔清醒、不困于执念，喜欢轻松自在、有呼吸感的爱', weights: { float_light: 2.5, buoyancy: 2.5, clear_headed: 1.5 } },
+          { label: 'C', text: '不太轻易袒露心事；越在意越需要时间确认信任，熟悉后才会展现柔软的一面', weights: { deep_sea: 2, proud_sullen: 2, melancholy_tsundere: 2, landmine: 1.5 } },
+          { label: 'D', text: '我表达爱更多靠具体行动：照顾生活、解决问题、兑现承诺，让对方能放心依赖', weights: { guardian: 2.5, moonlight: 2.5, radio: 1 } }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 状态管理与本地存储
+    // =========================================================================
+    const appState = {
+      page: 'quiz',
+      currentIndex: 0,
+      answers: {},
+      selectedInspectType: 'gravity',
+      introOpen: false,
+      mode: 'single',
+      coupleStep: 0,
+      coupleNames: ['A', 'B'],
+      partnerAnswers: null,
+      coupleAnswers: null
+    };
+
+    function syncIntroDrawerUI() {
+      const panel = document.getElementById('introDrawerPanel');
+      const btn = document.getElementById('introToggleBtn');
+      const hint = document.getElementById('introToggleHint');
+      if (!panel || !btn || !hint) return;
+
+      if (appState.introOpen) {
+        panel.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.classList.add('bg-ribbon-rose/60');
+        hint.textContent = '▴';
+      } else {
+        panel.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.classList.remove('bg-ribbon-rose/60');
+        hint.textContent = '▾';
+      }
+    }
+
+    function setIntroDrawer(open) {
+      appState.introOpen = Boolean(open);
+      syncIntroDrawerUI();
+    }
+
+    function toggleIntroDrawer() {
+      setIntroDrawer(!appState.introOpen);
+    }
+
+    function bindIntroSwipeGestures() {
+      const zone = document.getElementById('introDrawerZone');
+      if (!zone) return;
+
+      let touchStartY = 0;
+      let touchStartX = 0;
+
+      zone.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length === 0) return;
+        touchStartY = e.touches[0].clientY;
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+
+      zone.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || e.changedTouches.length === 0) return;
+        const endY = e.changedTouches[0].clientY;
+        const endX = e.changedTouches[0].clientX;
+        const deltaY = endY - touchStartY;
+        const deltaX = Math.abs(endX - touchStartX);
+
+        // 垂直滑动距离明显且大于横向移动时响应下拉打开 / 上滑隐藏
+        if (Math.abs(deltaY) > 24 && Math.abs(deltaY) > deltaX) {
+          if (deltaY > 0 && !appState.introOpen) {
+            setIntroDrawer(true);
+          } else if (deltaY < 0 && appState.introOpen) {
+            setIntroDrawer(false);
+          }
+        }
+      }, { passive: true });
+
+      // 桌面端在说明区域滚轮向下或向上时也支持顺滑展开/收起
+      zone.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) < 18) return;
+        if (e.deltaY > 0 && !appState.introOpen) {
+          setIntroDrawer(true);
+        } else if (e.deltaY < 0 && appState.introOpen) {
+          setIntroDrawer(false);
+        }
+      }, { passive: true });
+    }
+
+    function saveToLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentIndex: appState.currentIndex,
+          answers: appState.answers,
+          selectedInspectType: appState.selectedInspectType
+        }));
+      } catch (e) {
+        // 存储受限时忽略
+      }
+    }
+
+    function loadFromLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.currentIndex === 'number') {
+          appState.currentIndex = Math.max(0, Math.min(QUESTIONS.length - 1, parsed.currentIndex));
+        }
+        if (parsed.answers && typeof parsed.answers === 'object') {
+          appState.answers = parsed.answers;
+        }
+        if (typeof parsed.selectedInspectType === 'string') {
+          appState.selectedInspectType = parsed.selectedInspectType;
+        }
+      } catch (e) {
+        // 忽略损坏缓存
+      }
+    }
+
+    let creamToastTimer = null;
+    function showCreamToast(msg) {
+      const box = document.getElementById('creamToast');
+      const txt = document.getElementById('creamToastMsg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      if (creamToastTimer) clearTimeout(creamToastTimer);
+      creamToastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    function hideCreamToast() {
+      const box = document.getElementById('creamToast');
+      if (box) box.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4. 页面切换与作答交互
+    // =========================================================================
+    function updateNavStyle() {
+      const quizBtn = document.getElementById('nav-quiz');
+      const resBtn = document.getElementById('nav-result');
+      if (!quizBtn || !resBtn) return;
+
+      if (appState.page === 'quiz') {
+        quizBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#8F6270] text-ribbon-card shadow-sm transition-all';
+        resBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-ribbon-muted hover:text-ribbon-ink transition-all';
+      } else {
+        resBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#8F6270] text-ribbon-card shadow-sm transition-all';
+        quizBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-ribbon-muted hover:text-ribbon-ink transition-all';
+      }
+    }
+
+    function switchPage(targetPage) {
+      if (targetPage === 'result' && Object.keys(appState.answers).length < QUESTIONS.length) {
+        const firstMissing = QUESTIONS.findIndex(q => !appState.answers[q.id]);
+        if (firstMissing > -1) {
+          appState.currentIndex = firstMissing;
+        }
+        appState.page = 'quiz';
+        updateNavStyle();
+        renderQuiz();
+        showCreamToast(`还有 ${QUESTIONS.length - Object.keys(appState.answers).length} 道题未作答，我们先完成它吧`);
+        return;
+      }
+
+      appState.page = targetPage;
+      updateNavStyle();
+
+      const quizSec = document.getElementById('section-quiz');
+      const resSec = document.getElementById('section-result');
+      if (targetPage === 'quiz') {
+        quizSec.classList.remove('hidden');
+        resSec.classList.add('hidden');
+        renderQuiz();
+      } else {
+        quizSec.classList.add('hidden');
+        resSec.classList.remove('hidden');
+        renderResult();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let answerAdvanceTimer = null;
+    function selectAnswer(qId, optionLabel, autoAdvance = true) {
+      if (answerAdvanceTimer) clearTimeout(answerAdvanceTimer);
+      appState.answers[qId] = optionLabel;
+      saveToLocal();
+      renderQuiz();
+
+      if (autoAdvance && appState.currentIndex < QUESTIONS.length - 1) {
+        answerAdvanceTimer = setTimeout(() => {
+          answerAdvanceTimer = null;
+          // 只在仍停留于刚作答的题目时推进，避免快速点击或返回修改造成错跳。
+          if (appState.currentIndex < QUESTIONS.length - 1 && appState.answers[QUESTIONS[appState.currentIndex].id]) {
+            appState.currentIndex += 1;
+            saveToLocal();
+            renderQuiz();
+          }
+        }, 190);
+      }
+    }
+
+    function prevQuestion() {
+      if (answerAdvanceTimer) { clearTimeout(answerAdvanceTimer); answerAdvanceTimer = null; }
+      if (appState.currentIndex > 0) {
+        appState.currentIndex -= 1;
+        saveToLocal();
+        renderQuiz();
+      }
+    }
+
+    function nextQuestion() {
+      if (answerAdvanceTimer) { clearTimeout(answerAdvanceTimer); answerAdvanceTimer = null; }
+      const curQ = QUESTIONS[appState.currentIndex];
+      if (!appState.answers[curQ.id]) {
+        showCreamToast('这道题还没有选择哦，选一个最贴近你当下状态的选项吧');
+        return;
+      }
+      if (appState.currentIndex < QUESTIONS.length - 1) {
+        appState.currentIndex += 1;
+        saveToLocal();
+        renderQuiz();
+      }
+    }
+
+    function submitAndShowResult() {
+      if (appState.mode === 'couple') { submitCoupleRound(); return; }
+      if (appState.mode === 'keySolo') { submitKeySolo(); return; }
+      if (answerAdvanceTimer) { clearTimeout(answerAdvanceTimer); answerAdvanceTimer = null; }
+      const missing = QUESTIONS.filter(q => !appState.answers[q.id]);
+      if (missing.length > 0) {
+        const idx = QUESTIONS.findIndex(q => q.id === missing[0].id);
+        appState.currentIndex = idx;
+        saveToLocal();
+        renderQuiz();
+        showCreamToast(`还有 ${missing.length} 道题未作答（已定位到第 ${idx + 1} 题）`);
+        return;
+      }
+
+      const top = computeTwelveScores().ranked[0];
+      if (top) appState.selectedInspectType = top.id;
+      saveToLocal();
+      switchPage('result');
+    }
+
+    // =========================================================================
+    // 5. 渲染 20 题蕾丝蝴蝶结粉灰奶油测试界面
+    // =========================================================================
+    function renderQuiz() {
+      const host = document.getElementById('section-quiz');
+      if (!host) return;
+      if (appState.mode === 'couple' && appState.coupleStep >= 0 && appState.currentIndex === 0 && !appState._roundStarted && !appState.answers[QUESTIONS[0].id]) { coupleRoundIntro(); return; }
+
+      const answeredCount = QUESTIONS.filter(q => Boolean(appState.answers[q.id])).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      const q = QUESTIONS[appState.currentIndex];
+      const chosen = appState.answers[q.id] || '';
+
+      const optionsHtml = q.options.map(opt => {
+        const picked = chosen === opt.label;
+        return `
+          <button
+            type="button"
+            onclick="selectAnswer('${q.id}', '${opt.label}', true)"
+            class="option-tap w-full text-left p-4 rounded-2xl border flex items-start gap-3.5 ${
+              picked
+                ? 'bg-ribbon-blush border-ribbon-berry shadow-sm'
+                : 'bg-ribbon-card border-ribbon-border hover:bg-ribbon-frost hover:border-ribbon-rose'
+            }"
+          >
+            <span class="w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border ${
+              picked
+                ? 'bg-ribbon-berry text-ribbon-card border-ribbon-berry'
+                : 'bg-ribbon-frost text-ribbon-ink border-ribbon-border'
+            }">
+              ${opt.label}
+            </span>
+            <span class="text-xs sm:text-sm text-ribbon-ink leading-relaxed flex-1 ${picked ? 'font-semibold' : ''}">
+              ${opt.text}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      host.innerHTML = `
+        <!-- 简洁进度条 -->
+        <div class="ins-card rounded-3xl p-4 sm:p-5 space-y-2.5">
+          <div class="flex items-center justify-between text-xs text-ribbon-muted">
+            <span>第 ${appState.currentIndex + 1} / ${QUESTIONS.length} 题</span>
+            <span>已完成 ${answeredCount} / ${QUESTIONS.length} 题 · ${pct}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-ribbon-frost border border-ribbon-border/70 overflow-hidden">
+            <div
+              class="h-full rounded-full transition-all duration-300"
+              style="width: ${pct}%; background: linear-gradient(90deg, #F0D5DC 0%, #9A6F7B 68%, #B0AFB1 100%);"
+            ></div>
+          </div>
+        </div>
+
+        <!-- 当前题目卡片 -->
+        <div class="ins-soft-card rounded-3xl p-5 sm:p-7 space-y-4 fade-up">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-ribbon-blush text-ribbon-ink border border-ribbon-rose/80">
+              第 ${q.num} 题 · ${q.dim}
+            </span>
+            <span class="text-xs text-ribbon-muted">
+              ${chosen ? `已选 ${chosen} 项` : '请选择一个选项'}
+            </span>
+          </div>
+
+          <h2 class="font-serif text-base sm:text-xl font-bold text-ribbon-ink leading-relaxed">
+            ${q.num}. ${q.title}
+          </h2>
+          ${q.id === 'q20' ? `<p class="text-xs text-ribbon-muted leading-relaxed bg-ribbon-frost border border-ribbon-border rounded-xl p-3">这道题记录你对自己的主观认同，不参与前面 19 题的类型得分。</p>` : ''}
+
+          <div class="space-y-2.5 pt-1">${optionsHtml}</div>
+
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-ribbon-border">
+            <button
+              type="button"
+              onclick="prevQuestion()"
+              ${appState.currentIndex === 0 ? 'disabled' : ''}
+              class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium border transition-all ${
+                appState.currentIndex === 0
+                  ? 'bg-ribbon-bg text-ribbon-muted/50 border-ribbon-border cursor-not-allowed'
+                  : 'bg-ribbon-card text-ribbon-ink border-ribbon-border hover:bg-ribbon-frost'
+              }"
+            >
+              ← 上一题
+            </button>
+
+            ${appState.currentIndex < QUESTIONS.length - 1 ? `
+              <button
+                type="button"
+                onclick="nextQuestion()"
+                class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-ribbon-berry hover:bg-ribbon-berryDark text-ribbon-card shadow-sm transition-all"
+              >
+                下一题 →
+              </button>
+            ` : `
+              <button
+                type="button"
+                onclick="submitAndShowResult()"
+                class="px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-ribbon-berry hover:bg-ribbon-berryDark text-ribbon-card shadow-md transition-all"
+              >
+                查看人设占比报告 →
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 十二系加权占比演算
+    // =========================================================================
+    function computeTwelveScores() {
+      const rawScores = {};
+      const opportunity = {};
+      TWELVE_TYPES.forEach(t => {
+        rawScores[t.id] = 0;
+        opportunity[t.id] = 0;
+      });
+
+      // 每一系先按“在每道计分题中可能获得的最高分”计算机会值，
+      // 再用实际得分 / 机会值归一化，减少类型被题目覆盖数量影响的偏差。
+      const scoredQuestions = QUESTIONS.filter(q => q.id !== 'q20');
+      scoredQuestions.forEach(q => {
+        TWELVE_TYPES.forEach(type => {
+          const maxForType = Math.max(0, ...q.options.map(opt => Number(opt.weights?.[type.id] || 0)));
+          opportunity[type.id] += maxForType;
+        });
+      });
+
+      scoredQuestions.forEach(q => {
+        const pickedLabel = appState.answers[q.id];
+        if (!pickedLabel) return;
+        const opt = q.options.find(o => o.label === pickedLabel);
+        if (!opt || !opt.weights) return;
+        Object.entries(opt.weights).forEach(([typeId, w]) => {
+          if (typeof rawScores[typeId] === 'number') rawScores[typeId] += Number(w) || 0;
+        });
+      });
+
+      const normalized = {};
+      TWELVE_TYPES.forEach(t => {
+        normalized[t.id] = opportunity[t.id] > 0 ? rawScores[t.id] / opportunity[t.id] : 0;
+      });
+      const normalizedTotal = Object.values(normalized).reduce((sum, v) => sum + v, 0);
+
+      const ranked = TWELVE_TYPES.map(t => {
+        const score = rawScores[t.id] || 0;
+        const normalizedScore = normalized[t.id] || 0;
+        const exactPct = normalizedTotal > 0 ? (normalizedScore / normalizedTotal) * 100 : 0;
+        return {
+          ...t,
+          score,
+          opportunity: opportunity[t.id],
+          normalizedScore,
+          percent: Math.round(exactPct * 10) / 10,
+          intPercent: Math.round(exactPct)
+        };
+      }).sort((a, b) => b.normalizedScore - a.normalizedScore);
+
+      return {
+        totalWeight: normalizedTotal,
+        ranked,
+        primary: ranked[0],
+        secondary: ranked[1]
+      };
+    }
+
+    function getSelfImageText() {
+      const selected = appState.answers.q20;
+      const q20 = QUESTIONS.find(q => q.id === 'q20');
+      const option = q20?.options.find(o => o.label === selected);
+      return option ? `你选择的是「${option.text}」` : '尚未选择。完成第 20 题后，这里会显示你对自己恋爱底色的描述。';
+    }
+
+    function inspectTypeDetail(typeId) {
+      appState.selectedInspectType = typeId;
+      saveToLocal();
+      renderResult();
+    }
+
+    // =========================================================================
+    // 7. 渲染结果页（主系别、副系别、十二系占比条、相处建议与典型相处雷区）
+    // =========================================================================
+    function renderResult() {
+      const host = document.getElementById('section-result');
+      if (!host) return;
+
+      const { ranked, primary, secondary } = computeTwelveScores();
+      const activeType = ranked.find(item => item.id === appState.selectedInspectType) || primary;
+      const maxPct = Math.max(...ranked.map(r => r.percent), 1);
+
+      const allBarsHtml = ranked.map((item, idx) => {
+        const widthRatio = Math.min(100, Math.max(3, (item.percent / maxPct) * 100));
+        const isSelected = item.id === activeType.id;
+        return `
+          <button
+            type="button"
+            onclick="inspectTypeDetail('${item.id}')"
+            class="w-full text-left p-3 rounded-2xl border transition-all space-y-1.5 ${
+              isSelected
+                ? 'bg-ribbon-blush border-ribbon-berry shadow-sm'
+                : 'bg-ribbon-card border-ribbon-border hover:bg-ribbon-frost'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-5 text-[11px] font-mono text-ribbon-muted shrink-0">#${idx + 1}</span>
+                <span class="font-bold text-ribbon-ink truncate">${item.name}</span>
+                <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full border ${item.badgeBg}">
+                  ${item.tag}
+                </span>
+              </div>
+              <span class="font-serif font-bold text-ribbon-berryDark shrink-0">${item.percent.toFixed(1)}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-ribbon-frost overflow-hidden">
+              <div
+                class="h-full rounded-full transition-all duration-300"
+                style="width: ${widthRatio}%; background-color: ${item.barColor};"
+              ></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const quickChipsHtml = ranked.map(item => {
+        const selected = item.id === activeType.id;
+        return `
+          <button
+            type="button"
+            onclick="inspectTypeDetail('${item.id}')"
+            class="px-3 py-1.5 rounded-full text-xs border transition-all ${
+              selected
+                ? 'bg-ribbon-berry text-ribbon-card border-ribbon-berry font-semibold shadow-sm'
+                : 'bg-ribbon-card text-ribbon-ink border-ribbon-border hover:border-ribbon-rose'
+            }"
+          >
+            ${item.name} · ${item.percent.toFixed(1)}%
+          </button>
+        `;
+      }).join('');
+
+      host.innerHTML = `
+        <!-- 主系别与副系别总览 -->
+        <div class="ins-hero-card rounded-3xl p-5 sm:p-7 space-y-5 fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-ribbon-card text-ribbon-berryDark border border-ribbon-rose">
+                Heartbeat_lab
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-ribbon-blush text-ribbon-berryDark border border-ribbon-rose">
+                恋爱十二系 · 个人氛围占比解析
+              </span>
+            </div>
+            <button
+              type="button"
+              onclick="switchPage('quiz')"
+              class="text-xs font-medium text-ribbon-berry hover:text-ribbon-berryDark underline underline-offset-4"
+            >
+              ← 返回修改作答
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <div class="md:col-span-7 p-5 rounded-2xl bg-ribbon-card border border-ribbon-border space-y-2.5">
+              <div class="text-xs font-semibold text-ribbon-berry">主系别 · 第一顺位</div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ribbon-ink">${primary.name}</h2>
+                <span class="font-serif text-xl sm:text-2xl font-bold text-ribbon-berryDark">${primary.percent.toFixed(1)}%</span>
+              </div>
+              <span class="inline-block text-xs px-2.5 py-0.5 rounded-full border ${primary.badgeBg}">${primary.tag}</span>
+              <p class="text-xs sm:text-sm text-ribbon-ink leading-relaxed pt-1">${primary.shortDesc}</p>
+            </div>
+
+            <div class="md:col-span-5 p-5 rounded-2xl bg-ribbon-frost border border-ribbon-border space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="text-xs font-semibold text-ribbon-muted">副系别 · 第二顺位</div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-serif text-xl font-bold text-ribbon-ink">${secondary.name}</h3>
+                  <span class="font-serif text-lg font-bold text-ribbon-berryDark">${secondary.percent.toFixed(1)}%</span>
+                </div>
+                <span class="inline-block text-xs px-2.5 py-0.5 rounded-full border ${secondary.badgeBg}">${secondary.tag}</span>
+                <p class="text-xs text-ribbon-ink leading-relaxed pt-1">${secondary.shortDesc}</p>
+              </div>
+              <div class="text-[11px] text-ribbon-muted pt-2 border-t border-ribbon-border">
+                主系别与副系别共同勾勒出你当前较明显的恋爱底色。
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-ribbon-card/80 border border-ribbon-border space-y-1.5">
+          <div class="text-xs font-bold text-ribbon-berryDark">第 20 题 · 自我认同对照（不计分）</div>
+          <p class="text-xs sm:text-sm text-ribbon-ink leading-relaxed">${getSelfImageText()}</p>
+          <p class="text-[11px] text-ribbon-muted leading-relaxed">这道题记录的是你对自己的主观描述；它与测验得分相同或不同，都可以作为理解自己的一个小线索。</p>
+        </div>
+        <p class="text-xs text-ribbon-muted leading-relaxed">
+            温和说明：恋爱十二系属于网络流行娱乐化情感人设分型，并非专业心理学诊断；占比是对各类型得分进行机会归一化后形成的相对倾向分布，不代表人格比例或概率。第 20 题用于自我认同对照，不计入分数。实际相处仍以双方沟通与当下心意为准。
+          </p>
+        </div>
+
+        <!-- 选中系别深度解析：特质、温柔相处建议、典型相处雷区 -->
+        <div class="ins-card rounded-3xl p-5 sm:p-7 space-y-4 fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ribbon-border pb-3">
+            <div>
+              <span class="text-xs text-ribbon-muted block">点击下方任意系别切换查看详情</span>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ribbon-ink mt-0.5">
+                ${activeType.name} · 人设特质与相处指南（占比 ${activeType.percent.toFixed(1)}%）
+              </h3>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full border ${activeType.badgeBg}">${activeType.tag}</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">${quickChipsHtml}</div>
+
+          <div class="space-y-2.5 pt-1">
+            <div class="text-xs sm:text-sm font-bold text-ribbon-ink">核心特质</div>
+            ${activeType.traits.map(tr => `
+              <div class="p-3.5 rounded-2xl bg-ribbon-bg border border-ribbon-border text-xs sm:text-sm text-ribbon-ink leading-relaxed">
+                • ${tr}
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="p-4 rounded-2xl bg-ribbon-frost border border-ribbon-border space-y-1.5">
+            <div class="text-xs sm:text-sm font-bold text-ribbon-ink">温柔相处建议</div>
+            <p class="text-xs sm:text-sm text-ribbon-ink leading-relaxed">${activeType.advice}</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-ribbon-blush border border-ribbon-rose space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-ribbon-berryDark">典型相处雷区</div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-ribbon-ink leading-relaxed">
+              ${activeType.mines.map(mn => `<li>• ${mn}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <!-- 全部 12 系占比分布 -->
+        <div class="ins-card rounded-3xl p-5 sm:p-7 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-ribbon-ink">
+              十二系相对倾向分布
+            </h3>
+            <span class="text-xs text-ribbon-muted">共 12 系 · 归一化相对分布</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">${allBarsHtml}</div>
+        </div>
+
+        <!-- 本地存储说明与整张结果长图 PNG 导出 -->
+        <div class="ins-soft-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="space-y-1">
+            <div class="text-xs sm:text-sm font-bold text-ribbon-ink">本地存储与长图保存</div>
+            <p class="text-xs text-ribbon-muted leading-relaxed">
+              你的作答与占比结果保存在当前浏览器本地（非云端同步，也未做额外加密），请勿在公共设备留存；需要留念时可一键导出整张结果长图 PNG。
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              onclick="exportResultLongPng()"
+              class="flex-1 py-3 px-5 rounded-2xl bg-ribbon-berry hover:bg-ribbon-berryDark text-ribbon-card text-xs sm:text-sm font-semibold shadow-sm transition-all"
+            >
+              导出结果长图 PNG
+            </button>
+            <button
+              type="button"
+              onclick="switchPage('quiz')"
+              class="px-5 py-3 rounded-2xl bg-ribbon-card hover:bg-ribbon-frost text-ribbon-ink text-xs sm:text-sm font-medium border border-ribbon-border transition-all"
+            >
+              返回答题页
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. 导出整张结果长图 PNG
+    // =========================================================================
+    function wrapCanvasText(ctx, text, maxWidth, lineHeight) {
+      const lines = [];
+      String(text || '').split('\n').forEach(para => {
+        let cur = '';
+        for (let i = 0; i < para.length; i++) {
+          const test = cur + para[i];
+          if (ctx.measureText(test).width > maxWidth && cur.length > 0) {
+            lines.push({ text: cur, h: lineHeight });
+            cur = para[i];
+          } else {
+            cur = test;
+          }
+        }
+        if (cur.length > 0) lines.push({ text: cur, h: lineHeight });
+      });
+      return lines;
+    }
+
+    function exportResultLongPng() {
+      try {
+        const { ranked, primary, secondary } = computeTwelveScores();
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+
+        const blocks = [
+          {
+            title: `主系别：${primary.name}（${primary.percent.toFixed(1)}%） · 副系别：${secondary.name}（${secondary.percent.toFixed(1)}%）`,
+            bg: '#FFFDF9',
+            border: '#D89A8E',
+            lines: [
+              `${primary.name}：${primary.shortDesc}`,
+              `${secondary.name}：${secondary.shortDesc}`,
+              '注：恋爱十二系属于网络流行娱乐化情感人设分型，并非专业心理学诊断。'
+            ]
+          },
+          {
+            title: `${primary.name} · 核心特质与温柔相处建议`,
+            bg: '#FFFDF9',
+            border: '#EDE3D5',
+            lines: [
+              ...primary.traits.map(t => `• ${t}`),
+              `相处建议：${primary.advice}`
+            ]
+          },
+          {
+            title: `${primary.name} · 典型相处雷区`,
+            bg: '#F7ECE6',
+            border: '#D89A8E',
+            lines: primary.mines.map(m => `• ${m}`)
+          },
+          {
+            title: '第 20 题 · 自我认同对照（不计分）',
+            bg: '#FFFDF9',
+            border: '#EDE3D5',
+            lines: [getSelfImageText(), '自我认同与测验结果一致或不同，都可以作为理解自己的线索。']
+          },
+          {
+            title: '十二系相对倾向分布',
+            bg: '#FFFDF9',
+            border: '#EDE3D5',
+            lines: ranked.map((r, i) => `#${i + 1} ${r.name}（${r.tag}）—— ${r.percent.toFixed(1)}%`)
+          }
+        ];
+
+        const scale = 2;
+        const width = 900;
+        const margin = 52;
+        const innerW = width - margin * 2;
+        const probe = document.createElement('canvas');
+        const pCtx = probe.getContext('2d');
+
+        let height = 165;
+        const measured = blocks.map(b => {
+          pCtx.font = 'bold 19px "Noto Sans SC", sans-serif';
+          const tLines = wrapCanvasText(pCtx, b.title, innerW - 36, 28);
+          pCtx.font = '15px "Noto Sans SC", sans-serif';
+          const bLines = wrapCanvasText(pCtx, b.lines.join('\n'), innerW - 36, 24);
+          const tH = tLines.reduce((s, x) => s + x.h, 0);
+          const bH = bLines.reduce((s, x) => s + x.h, 0);
+          const boxH = Math.max(82, tH + bH + 38);
+          height += boxH + 16;
+          return { ...b, tLines, bLines, boxH };
+        });
+        height += 48;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+        // 蕾丝蝴蝶结粉灰奶油底色与柔和边框
+        ctx.fillStyle = '#F9F7FA';
+        ctx.fillRect(0, 0, width, height);
+        ctx.strokeStyle = '#EADCE1';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(18, 18, width - 36, height - 36);
+
+        ctx.fillStyle = '#9A6F7B';
+        ctx.font = 'bold 13px "Noto Sans SC", sans-serif';
+        ctx.fillText(`双人心动实验室 · ${dateStr}`, margin, 56);
+
+        ctx.fillStyle = '#7C5661';
+        ctx.font = 'bold 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+        ctx.fillText('Heartbeat_lab', width - margin - ctx.measureText('Heartbeat_lab').width, 56);
+
+        ctx.fillStyle = '#4A4447';
+        ctx.font = 'bold 26px "Noto Serif SC", Georgia, serif';
+        ctx.fillText('恋爱十二系 · 情感人设与相处指南', margin, 94);
+
+        ctx.fillStyle = '#7A7176';
+        ctx.font = '15px "Noto Sans SC", sans-serif';
+        ctx.fillText(`主系别 ${primary.name}（${primary.percent.toFixed(1)}%） · 19 题计分 + 1 题自我对照`, margin, 124);
+
+        let y = 150;
+        measured.forEach(item => {
+          const isMineBlock = item.title.includes('典型相处雷区');
+          ctx.fillStyle = isMineBlock ? '#FDEBEC' : '#FFFDFD';
+          ctx.strokeStyle = isMineBlock ? '#F0D5DC' : '#EADCE1';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(margin, y, innerW, item.boxH, 18);
+          else ctx.rect(margin, y, innerW, item.boxH);
+          ctx.fill();
+          ctx.stroke();
+
+          let ty = y + 30;
+          ctx.fillStyle = isMineBlock ? '#7C5661' : '#4A4447';
+          ctx.font = 'bold 18px "Noto Sans SC", sans-serif';
+          item.tLines.forEach(l => {
+            ctx.fillText(l.text, margin + 18, ty);
+            ty += l.h;
+          });
+
+          ty += 4;
+          ctx.fillStyle = '#4A4447';
+          ctx.font = '15px "Noto Sans SC", sans-serif';
+          item.bLines.forEach(l => {
+            ctx.fillText(l.text, margin + 18, ty);
+            ty += l.h;
+          });
+
+          y += item.boxH + 16;
+        });
+
+        ctx.fillStyle = '#7A7176';
+        ctx.font = '13px "Noto Sans SC", sans-serif';
+        ctx.fillText('双人心动实验室 · 娱乐化情感人设分型，仅供轻松沟通参考', margin, height - 22);
+
+        ctx.fillStyle = '#9A6F7B';
+        ctx.font = 'bold 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+        ctx.fillText('Heartbeat_lab', width - margin - ctx.measureText('Heartbeat_lab').width, height - 22);
+
+        const url = canvas.toDataURL('image/png');
+        const fname = `恋爱十二系_${primary.name}_${dateStr}.png`;
+        const link = document.createElement('a');
+        link.download = fname;
+        link.href = url;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showCreamToast(`已导出结果长图：${fname}`);
+      } catch (err) {
+        showCreamToast('导出长图时遇到一点问题，请稍后再试');
+      }
+    }
+
+    // =========================================================================
+    // 8. 双人关系实验（原题、原权重、原个人报告保持不变）
+    // =========================================================================
+    function startSingleMode() {
+      appState.mode = 'single';
+      document.getElementById('modeLanding').classList.add('hidden');
+      document.getElementById('section-quiz').classList.remove('hidden');
+      document.getElementById('section-result').classList.add('hidden');
+      appState.page = 'quiz';
+      renderQuiz();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function startCoupleMode() {
+      const landing = document.getElementById('modeLanding');
+      landing.innerHTML = `<div class="rounded-[2rem] border border-ribbon-border bg-ribbon-card shadow-sm p-5 sm:p-8 space-y-5"><div class="text-center"><p class="font-script text-ribbon-berry text-xl">Together, separately</p><h2 class="font-serif text-2xl font-bold">双人关系实验</h2><p class="text-sm text-ribbon-muted mt-2">选择你们的作答方式：同设备轮流，或各自在手机完成后交换密钥。</p></div><div class="grid sm:grid-cols-2 gap-3"><button onclick="beginCoupleRound()" class="text-left rounded-2xl border border-ribbon-border bg-ribbon-frost p-4"><b>同设备轮流作答</b><p class="text-xs text-ribbon-muted mt-1">两人依次完成，答案会在交接时隐藏。</p></button><button onclick="startKeySolo()" class="text-left rounded-2xl border border-ribbon-rose bg-[#FCF1F3] p-4"><b>独立设备作答 · 生成密钥</b><p class="text-xs text-ribbon-muted mt-1">各自完成测试，生成专属密钥，之后交换合档。</p></button></div><div class="rounded-2xl bg-ribbon-frost border border-ribbon-border p-4 space-y-3"><h3 class="font-serif font-bold">已有双方密钥？直接合档</h3><label class="block text-xs text-ribbon-muted">第一份密钥<textarea id="mergeKeyA" rows="3" placeholder="粘贴第一位的 LOVE12- 密钥" class="mt-1 w-full rounded-xl border border-ribbon-border bg-white p-3 text-xs font-mono"></textarea></label><label class="block text-xs text-ribbon-muted">第二份密钥<textarea id="mergeKeyB" rows="3" placeholder="粘贴第二位的 LOVE12- 密钥" class="mt-1 w-full rounded-xl border border-ribbon-border bg-white p-3 text-xs font-mono"></textarea></label><button onclick="mergeKeysNow()" class="w-full rounded-full bg-[#8F6270] text-white py-3 font-semibold">验证密钥并生成双人报告</button><p class="text-[11px] text-ribbon-muted leading-relaxed">密钥是可读数据编码，并非加密；请只与信任的人交换。</p></div><button onclick="returnToLanding()" class="w-full text-sm text-ribbon-muted py-2">返回首页</button></div>`;
+      landing.classList.remove('hidden');
+      document.getElementById('section-quiz').classList.add('hidden');
+      document.getElementById('section-result').classList.add('hidden');
+    }
+    function returnToLanding(){ location.reload(); }
+    // 独立设备密钥：携带版本、昵称与完整答题数据；使用 UTF-8 Base64 编码，不是加密。
+    const COUPLE_KEY_PREFIX='LOVE12-';
+    function encodeKeyPayload(obj){return COUPLE_KEY_PREFIX+btoa(unescape(encodeURIComponent(JSON.stringify(obj))));}
+    function decodeKeyPayload(raw){
+      try{const value=String(raw||'').trim();if(!value.startsWith(COUPLE_KEY_PREFIX))throw new Error('密钥前缀不正确');const json=decodeURIComponent(escape(atob(value.slice(COUPLE_KEY_PREFIX.length))));const obj=JSON.parse(json);if(obj.v!==1||!obj.answers||typeof obj.answers!=='object')throw new Error('密钥版本或数据结构不正确');for(const q of QUESTIONS){if(!obj.answers[q.id]||!q.options.some(o=>o.label===obj.answers[q.id]))throw new Error(`答题数据不完整：${q.num}题`);}return obj;}catch(e){throw new Error(e.message||'无法解析密钥');}
+    }
+    function startKeySolo(){
+      const name=prompt('请输入你的昵称（只显示在报告中）','我');if(name===null)return;
+      appState.mode='keySolo';appState.keySoloName=(name.trim()||'我');appState.answers={};appState.currentIndex=0;appState.page='quiz';appState._roundStarted=true;
+      document.getElementById('modeLanding').classList.add('hidden');document.getElementById('section-result').classList.add('hidden');document.getElementById('section-quiz').classList.remove('hidden');renderQuiz();window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function submitKeySolo(){
+      const missing=QUESTIONS.filter(q=>!appState.answers[q.id]);if(missing.length){appState.currentIndex=QUESTIONS.findIndex(q=>!appState.answers[q.id]);renderQuiz();showCreamToast(`还有 ${missing.length} 道题未作答`);return;}
+      const payload={v:1,kind:'恋爱十二系双人合档',name:appState.keySoloName||'匿名',createdAt:new Date().toISOString(),answers:{...appState.answers}};
+      const key=encodeKeyPayload(payload);const host=document.getElementById('section-result');
+      host.innerHTML=`<div class="space-y-4"><div class="rounded-[2rem] border border-ribbon-border bg-ribbon-card p-6 sm:p-8 text-center"><p class="font-script text-ribbon-berry text-xl">Your key is ready</p><h2 class="font-serif text-2xl font-bold mt-2">答卷完成 · 专属合档密钥</h2><p class="text-sm text-ribbon-muted mt-2">请复制或保存这份密钥，发送给伴侣。对方完成测试后，你们任一人都可以输入双方密钥合档。</p></div><div class="rounded-3xl border border-ribbon-border bg-ribbon-frost p-4"><label class="text-xs font-semibold text-ribbon-berryDark">${escapeHtml(payload.name)} 的密钥</label><textarea id="generatedLoveKey" readonly rows="7" class="mt-2 w-full rounded-xl border border-ribbon-border bg-white p-3 text-xs font-mono break-all">${key}</textarea><div class="grid sm:grid-cols-2 gap-2 mt-3"><button onclick="copyLoveKey()" class="rounded-full bg-[#8F6270] text-white py-3 font-semibold">复制密钥</button><button onclick="downloadLoveKey()" class="rounded-full border border-ribbon-border bg-white py-3 font-semibold">保存为 TXT</button></div></div><button onclick="startCoupleMode()" class="w-full rounded-full bg-[#8F6270] text-white py-3 font-semibold">去输入双方密钥，合档</button><button onclick="returnToLanding()" class="w-full text-sm text-ribbon-muted py-2">返回首页</button><p class="text-xs text-ribbon-muted text-center">隐私提醒：密钥只是编码，不是加密。它包含你的答题选项，请勿公开分享。</p></div>`;
+      document.getElementById('section-quiz').classList.add('hidden');host.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function copyLoveKey(){const el=document.getElementById('generatedLoveKey');if(!el)return;el.select();if(navigator.clipboard?.writeText)navigator.clipboard.writeText(el.value).then(()=>showCreamToast('密钥已复制')).catch(()=>{document.execCommand('copy');showCreamToast('已尝试复制密钥')});else{document.execCommand('copy');showCreamToast('密钥已复制');}}
+    function downloadLoveKey(){const key=document.getElementById('generatedLoveKey')?.value;if(!key)return;const blob=new Blob([key],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='恋爱十二系_合档密钥.txt';a.click();URL.revokeObjectURL(a.href);}
+    function mergeKeysNow(){
+      const rawA=document.getElementById('mergeKeyA')?.value,rawB=document.getElementById('mergeKeyB')?.value;
+      try{const a=decodeKeyPayload(rawA),b=decodeKeyPayload(rawB);appState.coupleNames=[a.name||'第一位',b.name||'第二位'];appState.coupleAnswers=[a.answers,b.answers];renderCoupleReport();}
+      catch(e){showCreamToast(e.message||'密钥校验失败，请检查粘贴内容');}
+    }
+    function beginCoupleRound(){
+      const a=(document.getElementById('coupleNameA')?.value||'A').trim()||'A';
+      const b=(document.getElementById('coupleNameB')?.value||'B').trim()||'B';
+      appState.coupleNames=[a,b]; appState.mode='couple'; appState.coupleStep=0;
+      appState.partnerAnswers=null; appState.coupleAnswers=null;
+      appState.answers={}; appState.currentIndex=0; appState.page='quiz';
+      document.getElementById('modeLanding').classList.add('hidden');
+      document.getElementById('section-result').classList.add('hidden');
+      document.getElementById('section-quiz').classList.remove('hidden');
+      renderQuiz(); window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function coupleRoundIntro(){
+      const name=appState.coupleNames[appState.coupleStep];
+      const host=document.getElementById('section-quiz');
+      host.innerHTML=`<div class="rounded-3xl border border-ribbon-border bg-ribbon-card p-6 sm:p-8 text-center space-y-4"><div class="font-script text-ribbon-berry text-xl">Round ${appState.coupleStep+1} / 2</div><div class="text-3xl">♡</div><h2 class="font-serif text-2xl font-bold">现在交给「${escapeHtml(name)}」</h2><p class="text-sm leading-relaxed text-ribbon-muted">请由${escapeHtml(name)}独立完成 20 题。另一位暂时不要查看或讨论答案，完成后会自动进入下一轮。</p><button onclick="beginRoundQuiz()" class="rounded-full bg-[#8F6270] text-white px-8 py-3 font-semibold">我准备好了</button><button onclick="returnToLanding()" class="block mx-auto text-xs text-ribbon-muted">退出本次双人测试</button></div>`;
+    }
+    function escapeHtml(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function beginRoundQuiz(){appState._roundStarted=true;appState.answers={};appState.currentIndex=0;renderQuiz();}
+    function submitCoupleRound(){
+      const missing=QUESTIONS.filter(q=>!appState.answers[q.id]);
+      if(missing.length){appState.currentIndex=QUESTIONS.findIndex(q=>!appState.answers[q.id]);renderQuiz();showCreamToast(`还有 ${missing.length} 道题未完成`);return;}
+      const copy={...appState.answers};
+      if(appState.coupleStep===0){appState.partnerAnswers=copy;appState.coupleStep=1;appState._roundStarted=false;appState.answers={};appState.currentIndex=0;coupleRoundIntro();window.scrollTo({top:0,behavior:'smooth'});}
+      else {appState.coupleAnswers=[appState.partnerAnswers,copy];renderCoupleReport();}
+    }
+    function calculateForAnswers(answerMap){const old=appState.answers;appState.answers=answerMap;const result=computeTwelveScores();appState.answers=old;return result;}
+    const AXES=[
+      {name:'聯絡與分享',qs:['q2','q13'],desc:'回應節奏、日常分享與聯絡感'},
+      {name:'親密與表達',qs:['q1','q9','q17'],desc:'心動方式、愛意表達與浪漫期待'},
+      {name:'空間與相處節奏',qs:['q3','q6','q8'],desc:'日常節奏、互動角色與個人空間'},
+      {name:'溝通與衝突',qs:['q4','q10','q16'],desc:'委屈表達、摩擦反應與誤會修復'},
+      {name:'承諾與安全感',qs:['q5','q11','q14'],desc:'關係承諾、未來想像與踏實感'},
+      {name:'情緒與自我價值',qs:['q7','q12','q15','q18','q19'],desc:'敏感度、自我價值、被愛感與情緒波動'}
+    ];
+    function getSelectedText(ans,qid){const q=QUESTIONS.find(x=>x.id===qid);return q?.options.find(o=>o.label===ans[qid])?.text||'未作答';}
+    function renderCoupleReport(){
+      const [ansA,ansB]=appState.coupleAnswers, [nameA,nameB]=appState.coupleNames;
+      const resA=calculateForAnswers(ansA),resB=calculateForAnswers(ansB);
+      const shared=QUESTIONS.filter(q=>q.id!=='q20'&&ansA[q.id]===ansB[q.id]).length;
+      const diff=QUESTIONS.filter(q=>q.id!=='q20'&&ansA[q.id]!==ansB[q.id]);
+      const axisCards=AXES.map(axis=>{const matched=axis.qs.filter(q=>ansA[q]===ansB[q]).length;return `<div class="rounded-2xl bg-ribbon-frost border border-ribbon-border p-4"><div class="flex justify-between gap-2"><b>${axis.name}</b><span class="text-xs text-ribbon-berryDark">${matched}/${axis.qs.length} 題相近</span></div><p class="text-xs text-ribbon-muted mt-1">${axis.desc}</p><div class="mt-3 h-2 rounded-full bg-ribbon-rose/50 overflow-hidden"><div class="h-full bg-[#9A6F7B] rounded-full" style="width:${matched/axis.qs.length*100}%"></div></div><p class="text-xs mt-2">${matched===axis.qs.length?'這個面向的回答傾向相近。':matched===0?'回答差異較明顯，適合把各自期待說清楚。':'有部分共識，也有值得互相理解的不同。'}</p></div>`}).join('');
+      const typeRelation=`${resA.primary.name} × ${resB.primary.name}`;
+      const commonTop=TWELVE_TYPES.filter(t=>resA.ranked.slice(0,4).some(x=>x.id===t.id)&&resB.ranked.slice(0,4).some(x=>x.id===t.id)).map(t=>t.name);
+      const differences=diff.slice(0,8).map(q=>{const a=getSelectedText(ansA,q.id),b=getSelectedText(ansB,q.id);return `<div class="border-b border-ribbon-border/70 py-3"><p class="text-xs text-ribbon-muted">${q.num} · ${q.dim}｜${q.title}</p><div class="grid sm:grid-cols-2 gap-2 mt-2"><div class="rounded-xl bg-ribbon-frost p-3"><b>${escapeHtml(nameA)}</b><p class="text-sm mt-1">${escapeHtml(a)}</p></div><div class="rounded-xl bg-[#FCF1F3] p-3"><b>${escapeHtml(nameB)}</b><p class="text-sm mt-1">${escapeHtml(b)}</p></div></div></div>`}).join('');
+      const host=document.getElementById('section-result');
+      host.innerHTML=`<div class="space-y-5"><div class="rounded-[2rem] bg-ribbon-card border border-ribbon-border p-5 sm:p-8 text-center shadow-sm"><p class="font-script text-ribbon-berry text-xl">Two hearts, two languages</p><h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">双人关系观察报告</h2><p class="text-sm text-ribbon-muted mt-2">${escapeHtml(nameA)} & ${escapeHtml(nameB)}</p><div class="grid grid-cols-2 gap-3 mt-5"><div class="rounded-2xl bg-ribbon-frost p-4"><p class="text-xs text-ribbon-muted">回答相同</p><strong class="text-2xl text-ribbon-berryDark">${shared}/19</strong><p class="text-xs">计分题答案一致度（非关系评分）</p></div><div class="rounded-2xl bg-[#FCF1F3] p-4"><p class="text-xs text-ribbon-muted">主要类型组合</p><strong class="text-lg">${typeRelation}</strong><p class="text-xs">不是匹配分数，而是两种恋爱表达</p></div></div></div>
+      <div class="grid sm:grid-cols-2 gap-3"><div class="rounded-3xl bg-ribbon-card border border-ribbon-border p-5"><p class="text-xs text-ribbon-muted">${escapeHtml(nameA)}的主系 / 副系</p><h3 class="font-serif text-xl font-bold mt-2">${resA.primary.name} · ${resA.secondary.name}</h3><p class="text-sm mt-2">${resA.primary.shortDesc}</p><p class="text-xs mt-3 text-ribbon-berryDark">相处提醒：${resA.primary.advice}</p></div><div class="rounded-3xl bg-ribbon-card border border-ribbon-border p-5"><p class="text-xs text-ribbon-muted">${escapeHtml(nameB)}的主系 / 副系</p><h3 class="font-serif text-xl font-bold mt-2">${resB.primary.name} · ${resB.secondary.name}</h3><p class="text-sm mt-2">${resB.primary.shortDesc}</p><p class="text-xs mt-3 text-ribbon-berryDark">相处提醒：${resB.primary.advice}</p></div></div>
+      <div class="rounded-3xl bg-ribbon-card border border-ribbon-border p-5 sm:p-6"><h3 class="font-serif text-xl font-bold">你们的相似区域</h3><p class="text-sm text-ribbon-muted mt-2">双方前四倾向中共同出现：${commonTop.length?commonTop.join('、'):'暂未出现明显共同类型'}。相似可能让你们更容易理解彼此，但并不代表每件事都会自动一致。</p><h3 class="font-serif text-xl font-bold mt-5">关系中的六个观察面向</h3><p class="text-xs text-ribbon-muted mt-1">依据对应题目的选择一致性整理；不评判谁对谁错，也不把差异当作不合适。</p><div class="grid sm:grid-cols-2 gap-3 mt-4">${axisCards}</div></div>
+      <div class="rounded-3xl bg-ribbon-card border border-ribbon-border p-5 sm:p-6"><h3 class="font-serif text-xl font-bold">回答不同的地方，可能藏着需要翻译的心意</h3><p class="text-sm text-ribbon-muted mt-2">以下列出回答不一致的题目，展示原题与双方选项。差异不是冲突预言，建议把“我选这个是因为……”说出来。</p>${differences||'<p class="mt-3 text-sm">计分题回答完全相同，仍可聊聊第 20 题各自的自我认同。</p>'}</div>
+      <div class="rounded-3xl bg-[#FCF1F3] border border-ribbon-rose p-5 sm:p-6"><h3 class="font-serif text-xl font-bold">你们可以试试这样相处</h3><ul class="text-sm leading-relaxed list-disc pl-5 mt-3 space-y-2"><li>联系频率不同：先约定一个彼此都舒服的基础节奏，不把回消息速度直接等同于爱意。</li><li>情绪表达不同：一方需要说出来，另一方需要整理时间时，可以约定“我会回来继续聊”的明确时间。</li><li>照顾方式不同：问清楚对方此刻需要陪伴、倾听，还是实际帮忙，不用猜测对方想要哪一种。</li><li>出现摩擦时：讨论具体行为与需求，避免用类型标签概括或责怪对方。</li></ul></div>
+      <div class="rounded-3xl border border-ribbon-border bg-ribbon-frost p-5"><h3 class="font-serif text-lg font-bold">报告说明</h3><p class="text-xs text-ribbon-muted leading-relaxed mt-2">本报告使用双方实际作答与原版十二系权重计算。回答一致度仅描述本次选项的相似程度，不是恋爱适配率；六个面向是题目分组观察，不是临床量表。类型不能替代沟通，也不能预测关系成败。第 20 题为自我认同对照，不计分。</p><button onclick="restartCouple()" class="mt-4 rounded-full bg-[#8F6270] text-white px-5 py-2.5 text-sm font-semibold">重新进行双人测试</button><button onclick="returnToLanding()" class="ml-2 mt-4 rounded-full border border-ribbon-border px-5 py-2.5 text-sm">返回首页</button></div></div>`;
+      document.getElementById('section-quiz').classList.add('hidden');document.getElementById('section-result').classList.remove('hidden');document.getElementById('modeLanding').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function restartCouple(){appState.answers={};appState.partnerAnswers=null;appState.coupleAnswers=null;appState.coupleStep=0;startCoupleMode();}
+
+    // =========================================================================
+    // 9. 初始化
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFromLocal();
+      appState.introOpen = false;
+      syncIntroDrawerUI();
+      bindIntroSwipeGestures();
+      updateNavStyle();
+      if (appState.page === 'result' && Object.keys(appState.answers).length >= QUESTIONS.length) {
+        document.getElementById('modeLanding').classList.add('hidden');
+        document.getElementById('section-quiz').classList.add('hidden');
+        document.getElementById('section-result').classList.remove('hidden');
+        renderResult();
+      } else {
+        appState.page = 'quiz';
+        updateNavStyle();
+        document.getElementById('modeLanding').classList.remove('hidden');
+        document.getElementById('section-quiz').classList.add('hidden');
+        renderQuiz();
+      }
+    });
+  </script>
+</body>
+</html>
